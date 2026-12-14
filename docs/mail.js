@@ -11,25 +11,25 @@ const messages=[
  ['thesis','宋老师','回复：论文终稿（已改目录）','05-13 18:26','小沈，数据来源在表下面写一遍。','song.j@ycu.edu.cn','campus','',`小沈，数据来源在表下面写一遍。第 13 页右边那列总数你再算算。<p>上次你说回老家找人的事，有消息了吗？周五赶不回来的话，我跟答辩组商量一下。先顾好自己。</p>宋老师`],
  ['apply','投递助手','投递成功｜海禾食品已收到您的简历','05-12 15:36','本月累计投递 63 个岗位，查看最新进展。','push@joblist.example','work','海投 洄津 63 行政管理岗',`<h3>简历已投递</h3>沈沐清，本月累计投递 63 个职位，已有 18 家查看。<p>最近投递记录</p><ul><li>洄津海禾食品股份有限公司　行政管理岗　已查看</li><li>北堤海运代理　业务内勤　已投递</li><li>鹤林百货　管理培训生　已投递</li></ul>`],
  ['room','何小雨','拍完毕业照了！！！','05-11 12:09','你的学士帽还在我柜子里，下周给你带过去哈','xiaoyu11@stu.ycu.edu.cn','campus','',`你要借我那件衬衫就拿走。对了，帽子上有别人写的名字，是学院的，别给我洗掉了啊。<p>等你回来一起吃顿火锅吧，南门那家快关了。</p>`],
- ['paper','洄津日报 · 读者来信','关于您反映的北堤夜班用工情况','05-09 08:41','沈女士，来信收悉。我们已联系另外两户家属。','letters@hjrb.example','other','表姐 记者 北堤 失联 B6',`沈女士：<p>来信收悉。我们已联系另外两户家属。三家人说的是同一趟车，但还没人能说清在哪儿下车。</p><p><a href="#paper/missing">报纸刊出后的电子版在这里</a>。陶记者在跟这件事。派工单和签领记录请留好，尤其是能说明下车地点和人为什么没回家的材料。录音请发原件，便于核对时间。</p>读者部　吴编辑`],
+ ['paper','洄津新闻 · 采访组','回复：北堤夜班人员失联的情况','05-09 08:41','沈女士，昨天的报道发出后，有人认出了照片里的候车点。','tao@newsdesk.example','other','表姐 陶敏 记者 北堤 失联 B6',`沈女士，您好。<p>昨天《去北堤上夜班后，三人先后失联》在洄津新闻客户端上线。有人认出了照片里的候车点，暂时还没人能说清这趟车最后停在哪儿。</p><p>我会继续跟进。您之前提到的派工单和签领记录，麻烦留一下原件。如果有录音，请尽量保留完整文件，我们还得核对时间和地点，弄清楚人为什么没能回来。</p>陶敏<br>洄津新闻　调查组`],
  ['store','榆川大学图书馆','图书归还提醒','05-06 07:30','您借阅的《组织行为学》即将到期。','lib@ycu.edu.cn','campus','',`读者沈沐清，您好。<p>您借阅的《组织行为学》将于 2026 年 5 月 20 日到期。毕业生离校前请还清全部图书。</p>本邮件由系统自动发出，请勿直接回复。`],
  ['grad','管理学院办公室','2026 届毕业生信息核对','04-02 10:24','工商管理专业同学请于本周完成学籍核对。','biz@ycu.edu.cn','campus','学号 沈沐清 籍贯 洄津',`<h3>学籍登记摘要</h3><p>姓名　沈沐清　　性别　女<br>出生年月　2004 年 2 月<br>籍贯　洄津市北堤区<br>学号　2022040719<br>院系　管理学院　工商管理专业</p>核对状态　本人已确认`],
  ['fair','东禾物流校园招聘','春招宣讲会席位预约成功','03-20 09:30','请于 3 月 23 日在大学生活动中心签到。','join@donghe.example','work','',`沈沐清同学，您已成功预约东禾物流 2026 春招宣讲会。现场可提交纸质简历，应聘岗位不限专业。<p>管理培训生面谈安排在次日上午 9 点，地点另行通知。</p>`]
 ]
-const addrs=[['press','陶记者','tao@newsdesk.example'],['hr','海禾人力资源部','campus@haihe-food.cn']]
+const addrs=[['press','陶敏（洄津新闻）','tao@newsdesk.example'],['hr','海禾人力资源部','campus@haihe-food.cn']]
 const proof=[
- ['location','旧站定位图','archive/plan','带台号的旧园舍位置图'],['signature','两次签领原件对照','hr/check','4 月 6 日和 5 月 15 日'],['jiang','B6 派工单','chat/jiang','表姐保留的原件'],['glyph','夜班原带（27 秒）','board/work','恢复帖子附件'],['record','07-19 复听批注','hr/file','翻看移交档案背面'],['senior','长辈版截图','sea/history','官网改版存图'],['code','单独的三位台号','archive/code','电码翻译结果']
+ ['location','旧站定位图','archive/plan','带台号的旧园舍位置图'],['signature','两次签领原件对照','hr/check','4 月 6 日和 5 月 15 日'],['jiang','B6 派工单','chat/jiang','表姐保留的原件'],['glyph','夜班原带（27 秒）','board/work','恢复帖子附件'],['record','07-19 复听批注','mail/doc-file','翻看移交档案背面'],['senior','长辈版截图','sea/history','官网改版存图'],['code','单独的三位台号','archive/code','电码翻译结果']
 ]
 const folderDefs=[['inbox','Inbox','收件箱'],['stars','Star','星标邮件'],['draft','FileText','草稿箱'],['sent','Send','已发送'],['deleted','Trash2','已删除'],['work','Folder','校园招聘'],['campus','Folder','学校通知']]
 function attachment(href,title,tip,type='PDF'){
- return `<a class="attachment" href="#${href}"><span class="fileType ${type}">${type}</span><span><b>${title}</b><small>${tip}</small></span>${ic('ChevronRight')}</a>`
+ return `<button type="button" class="attachment" data-doc="${href}"><span class="fileType ${type}">${type}</span><span><b>${title}</b><small>${tip}</small></span>${ic('ChevronRight')}</button>`
 }
 function body(m){
  switch(m[0]){
- case 'update':return `沈沐清同学，你好！<p>今早发给你的交接清单中，有一份历史登记表尚未完成扫描。电子版现已补齐，请以本次发送的版本为准。</p><p>纸质原件由北堤档案室留存，到岗当天一并签收。</p><p>综合管理部　薛洋<br>2026 年 5 月 18 日</p><div class="attachRow">${attachment('hr/file','01  行政岗待移交材料.pdf','4.1 MB')}</div>`
+ case 'update':return `沈沐清同学，你好！<p>今早发给你的交接清单中，有一份历史登记表尚未完成扫描。电子版现已补齐，请以本次发送的版本为准。</p><p>纸质原件由北堤档案室留存，到岗当天一并签收。</p><p>综合管理部　薛洋<br>2026 年 5 月 18 日</p><div class="attachRow">${attachment('mail/doc-file','01  行政岗待移交材料.pdf','4.1 MB')}</div>`
  case 'offer':return `<div class="offerletter"><div class="offerPic"><div class="mailLogo">${logo()}海禾食品</div><div>录用通知书</div><small>OFFER OF EMPLOYMENT</small></div>
  <div class="offerText"><p>沈沐清同学，你好！</p><p>经综合评估，我司决定<b>免除面试</b>，正式录用你担任<b>行政管理岗</b>。</p><p class="mailTerms"><span>工作地点<b>洄津市 · 北堤区</b></span><span>税前月薪<b>7,800 元</b></span><span>住宿安排<b>提供周转房</b></span></p><p>请先核对附件 02 中的钥匙交接记录。如上一位领用人尚未归还钥匙，请暂缓报到，核实签领情况。交接须由本人办理，请勿代签。</p>
- <div class="mailSign"><span></span><span>洄津海禾食品股份有限公司　人力资源部</span></div></div></div><div class="attachCap">${ic('Paperclip')} 附件（2）</div><div class="attachRow">${attachment('hr/guide','01  行政岗待移交材料.pdf','416 KB') }${attachment('hr/key','02  周转房钥匙交接单.pdf','128 KB')}</div>`
+ <div class="mailSign"><span></span><span>洄津海禾食品股份有限公司　人力资源部</span></div></div></div><div class="attachCap">${ic('Paperclip')} 附件（2）</div><div class="attachRow">${attachment('mail/doc-guide','01  行政岗待移交材料.pdf','416 KB') }${attachment('mail/doc-key','02  周转房钥匙交接单.pdf','128 KB')}</div>`
  default:return m[8]||''
  }}
 function readPane(m,idx,rows){
@@ -102,6 +102,7 @@ function navMail(){
 }
 window.mailPage=p=>{
  refreshDelivery()
+ if(/^mail\/doc-(key|guide|file)$/.test(p))return companyPage('hr/'+p.slice(9))
  const composing=p==='compose'
  selected=p.split('/')[1]||''
  if(selected==='update'&&!S.seen.update){q='';S.folder='inbox';S.inboxScroll=0}
@@ -146,8 +147,7 @@ function send(){
  S.draft={to:[],items:[]};save()
  if(checkRescue())return
  render()
- const ready=proof.slice(0,5).every(([k])=>S.submitted?.includes(k))
- popup('已发送　·　收到回信',replies.map(r=>`<p>${esc(r)}</p>`).join('')+`<div class="dlgRow"><button class="dBtn" data-u="close">关闭</button>${ready?'<a href="#chat/aunt">联系姨妈</a>':''}</div>`)
+ popup('已发送　·　收到回信',replies.map(r=>`<p>${esc(r)}</p>`).join('')+`<div class="dlgRow"><button class="dBtn" data-u="close">关闭</button></div>`)
 }
 function chooseFolder(id){
  if(id==='draft')return go('compose')
@@ -164,6 +164,9 @@ document.addEventListener('input',e=>{
  save()
 })
 document.addEventListener('click',e=>{
+ const doc=e.target.closest('[data-doc]')
+ if(doc)return go(doc.dataset.doc)
+ if(e.target.closest('[data-close-preview]'))return go(route==='mail/doc-file'?'mail/update':'mail/offer')
  const b=e.target.closest('[data-em],[data-to],[data-folder],[data-nav]');if(!b)return
  let d=b.dataset,m=activeMail()
  if(d.to){S.draft.to=[...new Set([...S.draft.to,d.to])];save();return}

@@ -51,7 +51,7 @@
       <figure><img src="img/factory.webp" alt="北堤旧园门楣上有一只纸船"><figcaption>北堤旧园　水产二厂附属幼儿园</figcaption></figure>
       <section><h1>历届</h1>
         <p>1983 年秋，水产二厂附属幼儿园开办三年制实验班，招收了 36 名职工子女。</p>
-        <p>历届毕业纪念照由老师和家长提供，经本人同意后刊登。感谢各位校友对老照片征集活动的支持。</p>
+        <p>历届毕业纪念照由老师和家长提供，经本人同意后公开。感谢各位校友对老照片征集活动的支持。</p>
         <form id="classSearch" role="search" aria-label="查找毕业纪念照">
           <input id="classYear" name="year" type="search" aria-label="输入毕业年份或届别" placeholder="输入毕业年份或届别" maxlength="24" autocomplete="off" value="${S.classYear==='1986'?'1986':''}">
           <button class="mt-primary" type="submit">查询</button>
@@ -95,7 +95,7 @@
       <section><h1>1986 届毕业纪念照</h1>
         <p>水产二厂附幼实验班　顾老师供图</p>
         <p>毕业典礼散场后，顾老师请照相馆的师傅到楼上补拍了这张照片。桌上的小船是汪海宁、何清、高泽和林渊四位毕业生留给她的。</p>
-        <p>2026 年 5 月 15 日，《洄津日报》刊发了这四位明汀校友的专访。</p>
+        <p>2026 年 5 月 15 日，洄津新闻客户端发布了四位明汀校友的专访《一张迟到四十年的毕业照》。</p>
       </section>
     </article>`;
   }

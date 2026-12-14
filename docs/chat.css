@@ -204,3 +204,6 @@
  .site-chat .dm-action button,.site-chat .dm-action a:first-child{padding:8px 11px}
  .site-chat .dm-action>*:last-child{margin-left:4px}
 }
+.site-chat .dm-slip{width:min(410px,100%);max-width:100%}
+.site-chat .dm-slip small{color:#61696b;font-size:12px}
+.site-chat .dm-slip svg{width:100%;display:block;margin-top:4px}

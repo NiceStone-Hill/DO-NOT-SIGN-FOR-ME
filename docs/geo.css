@@ -11,7 +11,6 @@
 .gj-masthead .gj-container{position:relative;min-height:120px;justify-content:space-between;gap:20px;z-index:1}
 .gj-waves{position:absolute;width:100%;height:100%;inset:0;stroke:#4998bb42;fill:none;stroke-width:.92;pointer-events:none}
 .gj-title{display:flex;gap:16px;align-items:center}
-.gj-title:hover{text-decoration:none}
 .gj-logo{width:74px;height:74px}
 .gj-title span{font:700 36px/1.3 SimSun,"Songti SC",serif;letter-spacing:3px;color:#0e4872}
 .gj-title small{display:block;font:12px/1.8 Arial,sans-serif;letter-spacing:2.2px;color:#33719b}
@@ -20,9 +19,7 @@
 .gj-search button,.gj-archive .gj-action{background:#0b6192;color:white;border:1px solid #0b6192;display:inline-block;padding:5px 20px;font-size:15px;line-height:1.65;min-height:36px;white-space:nowrap}
 .gj-search button:hover,.gj-archive .gj-action:hover{background:#104d71;text-decoration:none}
 .gj-archive .gj-action:disabled{opacity:.55}
-.gj-nav{background:#0e6092;color:#d4e9f5;font-size:14px}
-.gj-nav a{color:white;padding:8px 0;letter-spacing:1px}
-.gj-nav a:hover{text-decoration:underline}
+.gj-nav{background:#0e6092;color:white;font-size:14px;padding:8px 0;letter-spacing:1px}
 .gj-content{padding-bottom:50px;min-height:calc(100dvh - 345px - var(--trail-h,0px))}
 .gj-front{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:start;margin:30px 0}
 .gj-feature{position:relative;display:block}
@@ -118,13 +115,12 @@
 .gj-atlas{display:flex;flex-direction:column;height:calc(100vh - 34px - var(--trail-h,0px));height:calc(100dvh - 34px - var(--trail-h,0px));min-height:510px;background:#f8f9fa;font-size:14px;color:#253749}
 .gj-at-head{display:flex;gap:18px;align-items:center;background:#fff;min-height:68px;border-bottom:1px solid #c4cdd5;padding:12px 24px;box-shadow:0 1px 4px #142c4017;z-index:2}
 .gj-at-logo{color:#1c4e89;font-size:21px;display:flex;align-items:center;font-weight:700;gap:8px;line-height:1.2;letter-spacing:.06em;flex:none}
-.gj-at-logo:hover{text-decoration:none}
 .gj-at-logo svg{width:28px;height:32px}
 .gj-at-city{font-size:14px;color:#5c6b75;flex:none}
 .gj-at-head form{display:flex;flex:1;max-width:475px;min-width:0}
 .gj-at-head input{min-width:0;flex:1;border:1px solid #b5c4d1;border-right:none;padding:7px 12px}
-.gj-at-head button,.gj-selected a{background:#2266ca;padding:7px 22px;color:white;font-size:14px;border:0}
-.gj-at-head button:hover,.gj-selected a:hover{background:#114d9b;text-decoration:none}
+.gj-at-head button{background:#2266ca;padding:7px 22px;color:white;font-size:14px;border:0}
+.gj-at-head button:hover{background:#114d9b}
 .gj-at-body{flex:1;display:flex;min-height:0}
 .gj-side{width:315px;flex:none;position:relative;z-index:1;box-shadow:2px 0 9px #29445120;background:white;overflow:auto;border-right:1px solid #bfcdd6;padding:22px 0 10px}
 .gj-side h1{font-size:20px;line-height:1.35;margin:0 22px 11px;font-weight:600}
@@ -141,7 +137,7 @@
 .gj-at-details p{margin:4px 0 8px;font-size:14px;color:#506373}
 .gj-at-details strong{color:#914826}
 .gj-at-details .matched strong{color:#166044}
-.gj-selected a{display:inline-block;margin-top:3px;padding:6px 13px}
+.gj-selected .gj-source{border-top:1px dashed #c3d3e1;padding-top:6px;color:#405972;font-size:13px}
 .gj-sidefoot{font-size:12px;margin:24px 22px 0;border-top:1px solid #d8e2ef;padding:12px 0;color:#647686}
 .gj-mapstage{position:relative;overflow:hidden;min-width:0;flex:1;background:#b2dedd;isolation:isolate}
 #gj-world{display:block;touch-action:none;cursor:grab;position:absolute;inset:0;user-select:none}
@@ -186,7 +182,6 @@
  .gj-front{gap:22px}
  .gj-container{padding-inline:20px}
  .gj-feature img{min-height:290px}
- .gj-nav a{font-size:15px;letter-spacing:.6px}
  .gj-glyphs{gap:4px}
  .gj-glyphs i.long{width:14px}
  .gj-digits button{gap:7px}
@@ -203,7 +198,6 @@
  .gj-title span{font-size:27px;letter-spacing:2px}
  .gj-title small{font-size:9px;letter-spacing:1.5px}
  .gj-search{width:100%}
- .gj-nav a{padding:8px 0;font-size:14px}
  .gj-container{padding-inline:14px}
  .gj-content{padding-bottom:30px}
  .gj-article{font-size:15px;line-height:1.82;margin-top:20px}
@@ -257,7 +251,7 @@
  .gj-at-details{padding:8px 13px 3px}
  .gj-at-details p{font-size:13px;margin:0}
  .gj-selected strong{font-size:13px}
- .gj-selected a{font-size:13px;margin-top:6px}
+ .gj-selected .gj-source{margin-top:5px;padding-top:5px}
  .gj-at-head{padding:10px 12px;gap:10px;min-height:auto}
  .gj-at-head input{padding:5px 9px;font-size:13px}
  .gj-at-head button{padding:5px 10px;font-size:13px}

@@ -20,7 +20,7 @@ body.with-folio{--trail-h:24px;padding-bottom:24px}
 #matches small{font-size:12px;color:#637880}
 #matches b{display:block;font-size:16px;line-height:1.6;font-weight:500;color:#1647a0}
 #matches a:hover b{text-decoration:underline}
-#dmAlert{position:absolute;top:39px;right:12px;font-size:14px;padding:15px 24px;background:white;color:#26333e;border:1px solid #ced6dd;box-shadow:0 5px 20px #18253629}
+#dmAlert{pointer-events:none;position:absolute;top:39px;right:12px;font-size:14px;padding:15px 24px;background:white;color:#26333e;border:1px solid #ced6dd;box-shadow:0 5px 20px #18253629}
 #dmAlert .ico{color:#29845a;margin-right:6px}
 @media(max-width:900px){#siteCaption,.barTime{display:none}#lookup{max-width:none}}
 @media(max-width:650px){#bar{gap:0}#bar .appIcon{width:25px}#bar button[data-u=next],#lookup>.ico{display:none}#lookup{margin:0 4px;padding-left:6px;gap:1px}#bar #lookup>button{padding:0 7px}#lookup input::placeholder{font-size:11px}#matches{position:fixed;top:33px;left:0;right:0}}

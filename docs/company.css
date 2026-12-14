@@ -25,3 +25,8 @@
 .hc details>summary{cursor:pointer}
 .hc details[open]>summary{font-weight:bold}
 @media(max-width:620px){.hc header span:first-child{font-size:15px;gap:4px}.hc header span:first-child svg{width:29px}.hc header span:nth-child(2){display:none}}
+.hc header.docHeader{background:#414951}
+.hc header.docHeader>div{max-width:970px;height:48px;font-size:14px;gap:8px}
+.hc .docHeader button{color:white;font-size:13px;white-space:nowrap}
+.hc .docHeader button:hover{text-decoration:underline}
+@media(max-width:450px){.hc header.docHeader>div{padding:0 10px;font-size:12px;gap:4px}}

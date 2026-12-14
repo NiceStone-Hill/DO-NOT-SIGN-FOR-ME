@@ -49,4 +49,4 @@
 @media(min-width:781px){.offerPic{background-position:center 40%}}
 @media(min-width:781px) and (max-height:900px){.mailTop{height:64px}.letterInside{padding-top:14px}.letterInside h1{margin-bottom:10px}.mailMeta{margin-bottom:14px;padding-bottom:13px}.offerPic{height:clamp(135px,19vh,170px)}.offerText{padding:5px 4% 15px;font-size:14px}.offerText p{margin:9px 0}.mailSign{margin-top:10px}.mailTerms{padding:7px 0}.attachCap{margin-top:9px}.mlTitle,.mailTools{height:45px}}
 @media(min-width:781px) and (max-height:790px){.mailTerms{padding:5px 0}.offerText p{margin:6px 0}.mailSign{margin-top:6px}.mailMeta{margin-bottom:10px}.attachRow{margin-top:3px}.attachment{padding:6px 9px}}
-
+button.attachment{text-align:left;font:inherit}

@@ -12,8 +12,8 @@ const nav = [
 const files = [
  ['GX-81/016','archive/ship','“归汛”号冰缘联测 · 返航录音（摘录）','1981.04.27','极地　船医　冰下　漂冰'],
  ['BD-86/007','archive/grad','二厂附幼首届毕业典礼','1986.07.10','北堤　明汀　汪海宁　幼儿园　典礼'],
- ['SH-91/024','archive/water','船上旧规矩 · 名册中的“水记”','1991.11.03','习俗　回航　船员　名字　偏旁'],
- ['JB-12/017','archive/plan','北堤站西翼 · 园舍移交图与改建图','2012.08.19','钥匙　K-17　K17　幼儿园　西翼　改建　竣工'],
+ ['SH-91/024','archive/water','罗燕口述 · 船员名册里的“水记”','1991.11.03','事务长罗燕　习俗　回航　船员　名字　偏旁'],
+ ['JB-12/017','archive/plan','北堤站西翼房屋移交图与改建图','2012.08.19','钥匙　K-17　K17　幼儿园　西翼　改建　竣工　园舍移交图　房屋图纸'],
  ['KF-26/002','archive/code','旧水听站台号表','2026.05.09','摩斯　电码　台号　长短音　摩尔斯　编号　原带　音频']
 ];
 function portal(route,section) {
@@ -21,18 +21,23 @@ function portal(route,section) {
  return `<div class="gj-archive">
  <header class="gj-head">
  <div class="gj-top"><div class="gj-container"><span>洄津市海洋调查所　·　数据资料中心</span>声像资料室</div></div>
- <div class="gj-masthead"><div class="gj-container"><a href="#archive" class="gj-title">${logo}<span>洄津海洋声档馆<small>HUIJIN MARINE SOUND ARCHIVE</small></span></a>
- ${route==='archive'?'<form class="gj-search" data-geo-form="search" role="search"><input name="term" type="search" placeholder="题名或档号" aria-label="检索馆藏" maxlength="36"><button>检索</button></form>':''}</div>
+ <div class="gj-masthead"><div class="gj-container"><div class="gj-title">${logo}<span>洄津海洋声档馆<small>HUIJIN MARINE SOUND ARCHIVE</small></span></div>
+ <form class="gj-search" data-geo-form="search" role="search"><input name="term" type="search" placeholder="馆藏题名或档号" aria-label="检索馆藏" maxlength="36" required><button>检索</button></form></div>
  <svg class="gj-waves" aria-hidden="true" viewBox="0 0 1440 126" preserveAspectRatio="none">${Array.from({length:19},(_,i)=>`<path d="M0 ${86+i*2}Q260 ${167-i*2} 560 ${88+i*2}T890 ${72+i*3}T1440 ${12+i*3}"/>`).join('')}</svg></div>
- <nav class="gj-nav"><div class="gj-container"><a href="#archive">馆藏目录</a>${route==='archive'?'':'　/　'+active}</div></nav></header>
+ <div class="gj-nav"><div class="gj-container">${active}</div></div></header>
  <main class="gj-container gj-content">${section}</main>
  <footer class="gj-footer">洄津市海洋调查所数据资料中心　主办　　|　　站内录音按档案授权范围开放</footer></div>`;
 }
-function results(query='') {
- const normalize=s=>s.replace(/[“”\s]/g,'').toLowerCase();
- const v=normalize(query);
- const list = files.filter(row=>canVisit(row[1]) && normalize(row.join(' ')).includes(v));
- return `<div class="gj-sectiontitle"><strong>${query?`检索“${escape(query)}”`:'馆藏索引'}</strong><span>共 ${list.length} 件</span></div>${list.length?`<div class="gj-list"><div class="gj-row gj-labels"><span>档号</span><span>题名</span><span>形成日期</span></div>${list.map(([num,url,label,date])=>`<a class="gj-row" href="#${url}"><span>${num}</span><span>${label}</span><span>${date}</span></a>`).join('')}</div>`:'<div class="gj-advice">未找到相关馆藏。</div>'}`;
+function results(query) {
+ const normalize=s=>s.toLowerCase().replace(/[^a-z0-9\u3400-\u9fff]/g,'');
+ const words=query.split(/\s+/).map(normalize).filter(Boolean);
+ if(!words.length)return '<div class="gj-advice">请输入题名或档号。</div>';
+ const list = files.filter(([id,url,title,date,tags])=>{
+   if(!canVisit(url))return false;
+   const text=normalize([id,title,date,tags].join(' '));
+   return words.every(w=>text.includes(w));
+ });
+ return `<div class="gj-sectiontitle"><strong>检索“${escape(query)}”</strong><span>共 ${list.length} 件</span></div>${list.length?`<div class="gj-list"><div class="gj-row gj-labels"><span>档号</span><span>题名</span><span>形成日期</span></div>${list.map(([num,url,label,date])=>`<a class="gj-row" href="#${url}"><span>${num}</span><span>${label}</span><span>${date}</span></a>`).join('')}</div>`:'<div class="gj-advice">未找到相关馆藏。</div>'}`;
 }
 function home() {
  return `<div class="gj-front">
@@ -40,15 +45,14 @@ function home() {
  <div><div class="gj-sectiontitle"><strong>馆讯</strong><span>2026 年 5 月</span></div>
  <h2>海洋开放日　北堤站录音上线</h2>
  <p>资料室完成了北堤站首批录音的数字化工作，原带由市海洋调查所和船员家属提供。</p>
- <div class="gj-note">本站提供分轨试听和录音文字稿。</div></div></div>
- ${results()}`;
+ <div class="gj-note">本站提供分轨试听和录音文字稿。</div></div></div>`;
 }
 function catalogArticle(idx,category,main) {
  const [id,,title,date]=files[idx];
  return `<article class="gj-article"><div class="gj-series">${category}　 /　${id}</div><h1>${title}</h1><div class="gj-meta">形成日期　${date}　　　整理　声像资料室</div>${main}</article>`;
 }
 function shipRecord() {
- return has('hear-ship-1')&&canVisit('archive/water')?'<p class="gj-footnote">同船口述　<a href="#archive/water">事务长罗燕谈船员名册里的“水记” ›</a></p>':'';
+ return has('hear-ship-1')?'<p class="gj-footnote">同船口述资料　事务长罗燕《船员名册里的“水记”》，1991 年 11 月。</p>':'';
 }
 document.addEventListener('clue-change',e=>{
  const related=$('#gj-ship-record');
@@ -89,7 +93,7 @@ const say = s => [...s].map(v=>v==='-'?'长':'短').join(' ');
 function lookupSuccess() {
  return `<div class="gj-point"><strong>302 台　北堤东端旧水听站</strong>
  <p>西翼站房北窗外有两棵杨树，正东是红灯桩。</p>
- <a class="gj-action" href="#atlas">查看站区地图　›</a></div>`;
+ <p class="gj-footnote">地名登记　《洄津地图》北堤站区，302 台。</p></div>`;
 }
 function code() {
  return catalogArticle(4,'台站资料',`
@@ -243,13 +247,13 @@ function mapDetail(id) {
  if(!site)return '';
  const correct=site[0]==='B'&&has('code');
  return `<div class="gj-selected ${correct?'matched':''}"><strong>${site[0]}　${site[3]}</strong><p>${site[5]}</p>
- ${correct?'<a href="#archive/plan">调阅房屋图纸　›</a>':''}</div>`;
+ ${correct?'<p class="gj-source">图档来源　北堤站西翼房屋移交图<br>洄津海洋声档馆　JB-12/017</p>':''}</div>`;
 }
 function atlas(){
  const choice=has('map')?'B':'';
  const info=has('code')?'302 台旧址　北窗外两棵杨树，正东为红灯桩。':'旧址地籍查询';
  const markup=`<div class="gj-atlas">
- <header class="gj-at-head"><a href="#atlas" class="gj-at-logo">${pin}洄津地图</a><span class="gj-at-city">北堤区</span>
+ <header class="gj-at-head"><div class="gj-at-logo">${pin}洄津地图</div><span class="gj-at-city">北堤区</span>
  <form role="search" data-geo-form="poi"><input autocomplete="off" type="search" name="place" placeholder="找地点、道路、接驳线" aria-label="地图搜地点" maxlength="30"><button>搜索</button></form>
  </header>
  <div class="gj-at-body">

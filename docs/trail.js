@@ -1,11 +1,11 @@
 'use strict'
 // Pages in reading order. Optional page numbers are kept outside the simulated sites.
 const trailSteps=[
- ['mail/offer','offer'],['hr/key','key'],['chat/jiang','jiang'],['hr/check','signature'],
+ ['mail/offer','offer'],['mail/doc-key','key'],['chat/jiang','jiang'],['hr/check','signature'],
  ['board/work','glyph'],['archive/code','code'],['atlas','map'],['archive/plan','location'],
- ['sea/history','senior'],['garden/history','gardenHistory'],['garden/album','cabinet'],
+ ['sea/history','history'],['garden/history','gardenHistory'],['garden/album','cabinet'],
  ['paper/people','people'],['archive/grad','hear-grad-1'],['chat/home','home'],
- ['archive/ship','hear-ship-1'],['archive/water','water'],['hr/file','record'],
+ ['archive/ship','hear-ship-1'],['archive/water','water'],['mail/doc-file','record'],
  ['chat/aunt','alerted'],['compose','complete']
 ]
 const stepDone=s=>!!S.flags[s[1]]
@@ -20,6 +20,7 @@ function resumeRoute(){
 }
 const oldFamily=/^mail\/(lost|jiang|home|aunt)$/
 function normalizeRoute(p){
+ if(/^hr\/(key|file|guide)$/.test(p))return p.replace('hr/','mail/doc-')
  if(p==='garden/vote')return 'garden/history'
  if(oldFamily.test(p))return p.replace('mail/','chat/')
  return /^(mail|chat|compose|sea|hr|paper|board|garden|archive|atlas|end)(\/[\w-]+)?$/.test(p)?p:'mail/offer'
@@ -32,12 +33,13 @@ function canVisit(p){
  if(i>=0)return i<=nextIndex()
  const required={
    'hr/receipt':'jiang','hr/sign':'record','chat/home':'hear-grad-1',
-   'chat':'key','board':'signature','archive':'glyph','atlas':'code','sea':'location','garden':'senior'
+   'chat':'key','board':'signature','archive':'glyph','atlas':'code','sea':'location','garden':'history'
  }
  const req=required[p]||required[p.split('/')[0]]
  return !req||!!S.flags[req]
 }
 function migrateProgress(){
+ if(S.flags.senior||S.flags.gardenHistory||S.flags.cabinet)S.flags.history=true
  if(S.folder==='family')S.folder='inbox'
  if(oldFamily.test(S.tabs.mail))S.tabs.mail='mail/offer'
  S.draft.to=S.draft.to.filter(k=>!['mom','aunt'].includes(k))
@@ -82,14 +84,14 @@ function syncChatIcon(){
 document.addEventListener('clue-change',e=>{
  updateTrail()
  if(e.detail==='water'&&!S.seen.update){
-   const a=document.createElement('a')
-   a.id='dmAlert';a.href='#mail/update';a.innerHTML=ic('Mail')+' 海禾人事　交接材料已更新'
+   const a=document.createElement('div')
+   a.id='dmAlert';a.role='status';a.innerHTML=ic('Mail')+' 海禾人事　交接材料已更新'
    $id('bar').append(a)
    setTimeout(()=>a.remove(),8500)
  }
  if(e.detail==='hear-grad-1'&&!S.flags.home||e.detail==='record'&&!S.flags.alerted){
-   const a=document.createElement('a')
-   a.id='dmAlert';a.href=e.detail==='record'?'#chat/aunt':'#chat/home';a.innerHTML=ic('Users')+(e.detail==='record'?' 姨妈　沐沐，你方便说话吗？':' 妈妈　[视频]')
+   const a=document.createElement('div')
+   a.id='dmAlert';a.role='status';a.innerHTML=ic('Users')+(e.detail==='record'?' 姨妈　沐沐，你方便说话吗？':' 妈妈　[视频]')
    $id('bar').append(a)
    setTimeout(()=>a.remove(),8500)
  }
