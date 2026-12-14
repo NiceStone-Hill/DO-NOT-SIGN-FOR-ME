@@ -2,7 +2,7 @@
 
 沈沐清收到一封免面试的录用信。六周前，她的表姐在同一家公司上夜班时失联了。
 
-**[在线试玩](https://nicestone-hill.github.io/DO-NOT-SIGN-FOR-ME/)**　[学生邮箱](https://nicestone-hill.github.io/DO-NOT-SIGN-FOR-ME/mail.html)　[微信](https://nicestone-hill.github.io/DO-NOT-SIGN-FOR-ME/wechat.html)
+**[在线试玩《请勿代签》](https://nicestone-hill.github.io/DO-NOT-SIGN-FOR-ME/)**　点击封面上的“打开录用信”开始。
 
 中文单人网页悬疑解谜游戏，预计首次游玩约 30–60 分钟。支持电脑和手机，建议佩戴耳机并先调低音量。部分线索需要对比不同声道的录音。
 
@@ -10,7 +10,7 @@
 
 ## 存档与离线游玩
 
-进度和便笺保存在当前浏览器中。在线版可以在同一浏览器的两个标签页分别打开邮箱和微信，自动同步调查进度。切换浏览器、设备或从离线版转到在线版时，存档不会自动迁移。
+进度和便笺保存在当前浏览器中。在线版可以在同一浏览器的两个标签页分别打开[学生邮箱](https://nicestone-hill.github.io/DO-NOT-SIGN-FOR-ME/mail.html)和[微信](https://nicestone-hill.github.io/DO-NOT-SIGN-FOR-ME/wechat.html)，自动同步调查进度。切换浏览器、设备或从离线版转到在线版时，存档不会自动迁移。
 
 下载并解压仓库后，用 Chrome 或 Edge 打开 `docs/index.html` 即可离线游玩。离线时请在同一个窗口内切换邮箱和微信。源码包含谜底，建议通关后再阅读。
 
