@@ -4,11 +4,8 @@
 .hhUpper{background:#eff4f6;border-bottom:1px solid #e2e8ec;color:#516672;font-size:.82em}
 .hhUpper>div,.hhHead>div,.hh footer .hhWrap{display:flex;align-items:center;justify-content:space-between;gap:14px}
 .hhUpper>div{min-height:36px}
-.hhTools{display:flex;align-items:center;gap:clamp(12px,2vw,24px);white-space:nowrap}
-.hhTools a{display:inline-flex;align-items:center;gap:5px;min-height:36px;color:var(--ocean);text-decoration:none}
-.hhUpper .hhTools a:hover{text-decoration:underline;text-underline-offset:3px}
-.hhUpper button{border:0;background:#bd5a0b;color:white;padding:2px 14px;white-space:nowrap}
-.hhUpper button:hover{background:#9e4f12}
+.hhUpper a{white-space:nowrap;display:inline-flex;align-items:center;gap:5px;min-height:36px;color:var(--ocean);text-decoration:none}
+.hh .hhUpper a:hover{text-decoration:underline;text-underline-offset:3px}
 .hhHead{border-bottom:3px solid var(--ocean)}
 .hhHead>div{min-height:86px}
 .hhBrand{display:flex;align-items:center;color:#00658b;font-size:25px;font-weight:700;line-height:1.2;letter-spacing:3px;flex-shrink:0}
@@ -80,7 +77,7 @@
 .hhArticle{display:flow-root}
 .hhArticle h2:first-of-type,.hhText h2:first-child{margin-top:0}
 .hhPhoto{float:right;width:49%;margin:4px 0 20px 44px}
-.hhPhoto img{display:block;width:100%;aspect-ratio:3.4/1;object-fit:cover;object-position:center bottom}
+.hhPhoto img{display:block;width:100%;height:auto}
 .hhPhoto figcaption{padding:10px;background:#f1f4f4;color:#425863;font-size:.9em;text-align:center}
 .hhWorks{width:100%;display:block;color:#48809d;margin:1.3em 0 .8em}
 .hhList{display:grid;grid-template-columns:auto 1fr;border-bottom:1px solid var(--line);margin-top:14px}
@@ -101,10 +98,6 @@
 .hhHomeInfo .hhNews summary span{display:none}
 .hh footer{background:#0b3f56;color:#e0edf4;font-size:.9em;padding:25px 0;margin-top:56px;line-height:2.1}
 .hh footer b{font-size:1.1em;color:#fff}
-.hhLarge{font-size:20px;color:#17282f}
-.hhLarge .hhPhoto img{aspect-ratio:auto}
-.hhLarge .hhPhoto figcaption,.hhLarge .hhGrid>article>small,.hhLarge .hhCaption{color:#273940}
-.hhLarge .hhHead nav a{padding-inline:clamp(7px,1vw,16px)}
 @media(max-width:1080px){
  .hhHead>div{flex-direction:column;padding-top:14px;gap:8px}
  .hhHead nav a{padding:9px 10px}
@@ -113,7 +106,6 @@
 }
 @media(max-width:790px){
  .hh{font-size:15px}
- .hhLarge{font-size:18px}
  .hhHead nav{display:grid;grid-template-columns:repeat(3,1fr)}
  .hhHead nav a:first-child{display:none}
  .hhHead nav a{padding:5px}
@@ -131,7 +123,6 @@
  .hh footer .hhWrap>div:first-child{margin-bottom:10px}
 }
 @media(max-width:640px){
- .hhUpper button{padding:2px 9px}
  .hhGrid{display:block}
  .hhGrid article+article{margin-top:25px}
  .hhTeam article{display:block;min-height:125px}
@@ -155,14 +146,6 @@
  .hhList{display:block}
  .hhList dt{padding:6px 12px}
  .hhList dd{padding:8px 0 14px;border-top:0}
-}
-@media(max-width:420px){
- .hhSuffix{display:none}
-}
-@media(max-width:380px){
- .hhLarge .hhHead nav a{font-size:16px;padding-inline:2px}
- .hhLarge .hhUpper{font-size:13px}
- .hhUpper .hhWrap{gap:5px}
 }
 
 .hc header>div{max-width:1190px;margin:auto;display:flex;align-items:center;padding:0 25px}

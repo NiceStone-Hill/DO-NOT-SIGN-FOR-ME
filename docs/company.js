@@ -114,8 +114,9 @@ function team(){
 }
 function historyPage(){
  mark('history')
- if(S.big)mark('senior')
- return `<article class="hhArticle"><figure class="hhPhoto"><img src="img/factory.webp" alt="${S.big?'老厂附幼门楣是波纹上的纸船':'二厂旧照局部'}"><figcaption>${S.big?'1983 年秋　洄津市水产二厂附属幼儿园。纸船门徽沿用至今。<br>照片由洄津市明汀幼儿园提供，原址北堤旧站西翼。':'1983 年　老厂旧照（局部）<br>海禾食品档案室藏'}</figcaption></figure>
+ return `<article class="hhArticle"><figure class="hhPhoto">
+ <img src="img/factory.webp" width="1672" height="941" alt="水产二厂附属幼儿园，门楣上的园徽是一只浮在波纹上的纸船">
+ <figcaption>1983 年秋，北堤旧站西翼的水产二厂附属幼儿园<br>洄津市明汀幼儿园供图</figcaption></figure>
  <h2>1983 年　北堤建厂初期</h2><p>原市水产二厂与市海洋调查所共同开展海鱼加工试验。同年九月，水产二厂附属幼儿园在旧站西翼开园，首批接收 36 名适龄幼儿。二厂从小罐头车间单独开出一条线，供应园内午餐。</p>
  <h2>1991 年　第一座冷库投用</h2><p>二厂在临港大道建起第一座冷库。过去靠碎冰和木箱短途运送的鱼货，从这一年起开始分级冷冻，发往内陆市场。</p>
  <h2>1998 年　改制更名</h2><p>企业正式启用“海禾”品牌，与原厂办园续签定点供餐协议。专用玻璃罐上依旧印着那只小纸船。</p>
@@ -176,13 +177,10 @@ function sea(p){
  const sections={'sea/history':historyPage,'sea/product':products,'sea/factory':factory,'sea/team':team,'sea/news':newsRows,'sea/service':service}
  const section=sections[p],name=seaNav.find(([key])=>key===p)?.[1]
  const inside=section?`<div class="hhBand"><div class="hhWrap"><h1>${name}</h1></div></div><div class="hhWrap hhInner">${section()}</div>`:homepage()
- return `<div class="hh ${S.big?'hhLarge':''}">
+ return `<div class="hh">
  <div class="hhUpper"><div class="hhWrap">
-  <span>洄津海禾食品<span class="hhSuffix">股份有限公司</span></span>
-  <div class="hhTools">
-   <a href="#team" title="海禾协作 · 员工办公平台">${ic('UserRound')}员工登录</a>
-   <button data-hh="theme">${S.big?'返回标准版':'长辈版'}</button>
-  </div>
+  <span>洄津海禾食品股份有限公司</span>
+  <a href="#team" title="海禾协作 · 员工办公平台">${ic('UserRound')}员工登录</a>
  </div></div>
  <header class="hhHead"><div class="hhWrap"><a href="#sea" class="hhBrand">${hhIcon()}<span>海禾食品<small>HAIHE FOODS</small></span></a><nav aria-label="海禾食品">${seaNav.map(([key,label])=>`<a ${p===key?'aria-current="page"':''} href="#${key}">${label}</a>`).join('')}</nav></div></header>
  <main>${inside}</main><footer><div class="hhWrap"><div><b>洄津海禾食品股份有限公司</b><br>洄津市北堤区临港大道 18 号</div>
@@ -270,13 +268,12 @@ document.addEventListener('click',e=>{
  const d=b.dataset
  if(d.person){
    const [name,role,job,bio]=identities[d.person]
-   popup(name+'　'+role,`<article class="hhProfile ${S.big?'hhLarge':''}">${portrait(d.person)}<p>${job}</p><p>${bio}</p></article>`)
+   popup(name+'　'+role,`<article class="hhProfile">${portrait(d.person)}<p>${job}</p><p>${bio}</p></article>`)
    return
  }
  if(d.line){if(d.line!=='B6')return $id('lineInfo').textContent='该线路暂无临 2716 的签领记录。';S.line='B6';save();render();return}
  if(d.cardid){if(d.cardid!=='19')return $id('fileInfo').textContent=d.cardid==='14'?'水记不符。':'班别与原始记录不符。';S.card='19';save();render();return}
  switch(d.hh){
- case 'theme':$id('drawer').close();S.big=!S.big;save();render();break
  case 'other':S.card='';save();render();break
  case 'align':$id('shiftBar').value=0;align();break
  case 'reverse':
