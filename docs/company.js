@@ -174,8 +174,8 @@ function homepage(){
  <section>${title('公司动态','NEWS')}${newsRows(3)}</section></div></div>`
 }
 function sea(p){
- const sections={'sea/history':historyPage,'sea/product':products,'sea/factory':factory,'sea/team':team,'sea/news':newsRows,'sea/service':service}
- const section=sections[p],name=seaNav.find(([key])=>key===p)?.[1]
+ const sections={'sea/register':window.hhRegistration,'sea/history':historyPage,'sea/product':products,'sea/factory':factory,'sea/team':team,'sea/news':newsRows,'sea/service':service}
+ const section=sections[p],name=p==='sea/register'?'新员工注册':seaNav.find(([key])=>key===p)?.[1]
  const inside=section?`<div class="hhBand"><div class="hhWrap"><h1>${name}</h1></div></div><div class="hhWrap hhInner">${section()}</div>`:homepage()
  return `<div class="hh">
  <div class="hhUpper"><div class="hhWrap">

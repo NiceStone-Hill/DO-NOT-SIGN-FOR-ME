@@ -17,6 +17,24 @@ const meetings=[
  ['work','行政例会','05/11','09:30','09:52','薛洋']
 ]
 const stamp=()=>`<span class="hx-mark">${hhIcon()}海禾协作</span>`
+function identityFields(){
+ return `<label for="hxID">工号</label><input id="hxID" name="employee" type="text" placeholder="请输入工号" spellcheck="false" autocapitalize="characters" maxlength="16" required>
+  <label for="hxSchool">身份核验</label><input id="hxSchool" name="school" type="text" inputmode="numeric" placeholder="入职登记的学号后四位" maxlength="4" required>`
+}
+window.hhRegistration=()=>{
+ const registered=S.workAccount||S.workRegistered
+ return `<section class="hhRegister">
+ <h2>海禾协作账号${registered?'已开通':'注册'}</h2>
+ ${registered?`<p>沈沐清　综合管理部　HH-26184</p>
+ <a class="hhSubmit" href="#team">${S.workAccount?'进入海禾协作':'员工登录'}</a>`:`
+ <p>2026 届校园招聘人员请使用录用通知书中的预入职工号办理注册。每个工号仅需注册一次。</p>
+ <form id="hxLogin" autocomplete="off">
+ ${identityFields()}
+ <div role="alert"></div><button class="hhSubmit" type="submit">注册并进入海禾协作</button>
+ </form>`}
+ <small>登记信息如有误，请直接回复人力资源部发来的录用邮件。</small>
+ </section>`
+}
 function login(){
  return `<main class="hx-login">
  <header>${stamp()}<span>洄津海禾食品股份有限公司</span></header>
@@ -24,8 +42,7 @@ function login(){
  <div class="hx-cover"><span>HAIHE FOODS</span><div><p>北堤 · 洄津</p><strong>海禾食品<br>统一身份认证</strong></div></div>
  <form id="hxLogin" autocomplete="off">
   <h1>工号登录</h1><p>校园招聘　/　预入职人员</p>
-  <label for="hxID">工号</label><input id="hxID" name="employee" type="text" placeholder="请输入工号" spellcheck="false" autocapitalize="characters" maxlength="16" required>
-  <label for="hxSchool">身份核验</label><input id="hxSchool" name="school" type="text" inputmode="numeric" placeholder="入职登记的学号后四位" maxlength="4" required>
+  ${identityFields()}
   <div role="alert"></div><button class="hx-go" type="submit">登 录</button>
   <small>${ic('LockKeyhole')} 仅限本企业成员使用</small>
  </form></section></div>
@@ -174,7 +191,9 @@ document.addEventListener('submit',e=>{
   if(employee!=='HH26184'||school!=='0719'){
    e.target.querySelector('[role=alert]').textContent='工号与校招登记信息不符。';return
   }
-  S.workAccount='HH-26184';save();render()
+  S.workAccount='HH-26184';S.workRegistered=true;save()
+  if(current==='sea')go('team')
+  else render()
  }else if(e.target.id==='hxAccess'){
   e.preventDefault();openMinutes($id('hxCode').value.normalize('NFKC').replace(/[:\s]/g,''))
  }
@@ -197,7 +216,7 @@ document.addEventListener('page-ready',()=>{
 document.addEventListener('game-sync',e=>{
  if(!e.detail.changed.some(k=>k==='workAccount'||k==='workMinutes'))return
  if(!S.workAccount||!S.workMinutes)forget()
- if(current==='team')render()
+ if(current==='team'||route==='sea/register')render()
 })
 document.addEventListener('game-reset',forget)
 })()

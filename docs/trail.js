@@ -56,6 +56,7 @@ function migrateProgress(){
  for(const [k,v] of Object.entries(S.tabs)){
    if(!canVisit(v)||tabOf(v)!==k)delete S.tabs[k]
  }
+ if(S.tabs.mail?.startsWith('mail/doc-'))S.tabs.mail=S.tabs.mail==='mail/doc-file'?'mail/update':'mail/offer'
  S.tabs.mail??='mail/offer'
  save()
 }
@@ -76,7 +77,7 @@ function syncChatIcon(){
  if(!msg)return
  const latest=chatUnread('aunt')?'aunt':chatUnread('mom')?'mom':''
  msg.classList.toggle('pending',!!latest)
- msg.href=latest?'#chat/'+latest:'#chat'
+ setTabTarget(msg,latest?'chat/'+latest:S.tabs.chat||'chat')
 }
 document.addEventListener('clue-change',e=>{
  updateTrail()

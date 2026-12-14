@@ -1,5 +1,5 @@
 /* Employee portal and desktop work client */
-.site-team{--hx-blue:#2362c9;--hx-light:#edf3ff;--hx-fade:#68768b;--hx-bdr:#e5e9ee;--hx-h:calc(100dvh - 34px - var(--trail-h,0px));font:14px/1.65 "Microsoft YaHei","PingFang SC",sans-serif;color:#19273b;background:#fff}
+.site-team{--hx-blue:#2362c9;--hx-light:#edf3ff;--hx-fade:#68768b;--hx-bdr:#e5e9ee;--hx-h:calc(100dvh - var(--bar-h) - var(--trail-h,0px));font:14px/1.65 "Microsoft YaHei","PingFang SC",sans-serif;color:#19273b;background:#fff}
 .site-team button{border:0;background:none;padding:0}
 .site-team button:hover{color:var(--hx-blue)}
 .site-team input{display:block;font-size:15px;width:100%;min-width:0;padding:10px 13px;border:1px solid #cbd3df;border-radius:3px;background:white}

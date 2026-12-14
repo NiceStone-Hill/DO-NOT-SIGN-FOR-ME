@@ -10,7 +10,7 @@
 
 ## 存档与离线游玩
 
-进度和便笺保存在当前浏览器中。在线版可以在同一浏览器的两个标签页分别打开[学生邮箱](https://nicestone-hill.github.io/DO-NOT-SIGN-FOR-ME/mail.html)和[微信](https://nicestone-hill.github.io/DO-NOT-SIGN-FOR-ME/wechat.html)，自动同步调查进度。切换浏览器、设备或从离线版转到在线版时，存档不会自动迁移。
+进度和便笺保存在当前浏览器中。在线版点顶部的“微信”可单独打开聊天，[学生邮箱](https://nicestone-hill.github.io/DO-NOT-SIGN-FOR-ME/mail.html)和[微信](https://nicestone-hill.github.io/DO-NOT-SIGN-FOR-ME/wechat.html)两个标签页自动同步进度。切换浏览器、设备或从离线版转到在线版时，存档不会自动迁移。
 
 下载并解压仓库后，用 Chrome 或 Edge 打开 `docs/index.html` 即可离线游玩。离线时请在同一个窗口内切换邮箱和微信。源码包含谜底，建议通关后再阅读。
 

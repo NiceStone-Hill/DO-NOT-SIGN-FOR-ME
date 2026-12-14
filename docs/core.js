@@ -84,6 +84,7 @@ function notifySync(previous){
    document.querySelector('[data-chat-find]')?.dispatchEvent(new Event('input',{bubbles:true}))
   }
  }
+ if(changed.includes('tabs'))refreshTabs()
  if(changed.includes('notes')&&$id('pad')&&document.activeElement!==$id('pad'))$id('pad').value=S.notes
  if($id('showPages'))$id('showPages').checked=!!S.showPages
  updateTrail()
@@ -171,22 +172,6 @@ const sites={
  team:['海禾协作','Users','#2060b8'],chat:['微信','Users','#277757'],mail:['榆川大学邮箱','Mail','#165c9b'],hr:['入职报到','ClipboardList','#3577a7'],sea:['海禾食品','Waves','#047b93'],garden:['明汀幼儿园','Trees','#286452'],paper:['洄津新闻','Newspaper','#ae3031'],notice:['政务公开','Landmark','#af4535'],board:['当晚结','Users','#ad5508'],archive:['声档馆','Ship','#075d88'],atlas:['洄津地图','Map','#227552'],end:['请勿代签','MailOpen','#21262c']
 }
 function tabOf(p){let id=p.split('/')[0];return p==='paper/notice'?'notice':id in sites?id:'mail'}
-function tabs(){
- const bar=$id('bar'),[name,icon,color]=sites[current]
- if(!bar.querySelector('#lookup')){
-  bar.innerHTML=`<button title="上一页" data-u="back">${ic('ArrowLeft')}</button><button title="下一页" data-u="next">${ic('ArrowRight')}</button>
-   <a class="appIcon" id="mailApp" href="#mail/offer" title="学生邮箱" aria-label="学生邮箱">${ic('Mail')}</a>
-   <a class="appIcon" id="msgApp" href="#chat" title="微信" aria-label="微信">${ic('Users')}</a>
-   <span id="siteCaption"></span>
-   <form role="search" id="lookup">${ic('Search')}<input type="search" name="query" aria-label="搜索网页、邮件和聊天记录" placeholder="搜索网页、邮件和聊天记录" maxlength="80" autocomplete="off"><button type="submit">搜索</button><section id="matches" aria-live="polite" hidden></section></form>
-   <span class="barTime"></span><button data-u="notes" title="便笺">${ic('NotebookPen')}<span class="barLabel">便笺</span></button><button title="设置" data-u="settings">${ic('Settings')}</button>`
- }
- $id('siteCaption').innerHTML=`<span style="color:${color}">${ic(icon)}</span>${name}`
- bar.querySelector('.barTime').textContent=current==='end'&&route!=='end/wait'?'5 月 19 日　星期二':'5 月 18 日　星期一'
- bar.querySelector('[data-u=back]').disabled=navIndex===0
- bar.querySelector('[data-u=next]').disabled=navIndex===navEnd
- syncChatIcon()
-}
 function navigate(){
  if(history.state?.session===navID)navIndex=history.state.index
  else{
@@ -202,7 +187,8 @@ function navigate(){
  if(route&&route!==next&&document.querySelector('.mailList'))S.inboxScroll=document.querySelector('.mailList').scrollTop
  pendingChat=''
  route=next;current=tabOf(route)
- S.tabs[current]=route
+ // An attachment is a preview; the mail tab should still reopen its message.
+ S.tabs[current]=route.startsWith('mail/doc-')?(route==='mail/doc-file'?'mail/update':'mail/offer'):route
  if($id('matches')){$id('matches').hidden=true;$id('lookup').reset()}
  S.last=route;save()
  $id('drawer').close();window.scrollTo(0,0);tabs();render()
@@ -223,6 +209,7 @@ function settings(){
 }
 function initGame(){
  migrateProgress()
+ setupWindow()
  restoreNavigation()
  window.addEventListener('storage',e=>{if(e.key===KEY)syncGame()})
  document.addEventListener('visibilitychange',()=>{
@@ -232,7 +219,7 @@ function initGame(){
  })
  window.addEventListener('pageshow',e=>{
   if(!e.persisted)return
-  restoreNavigation();syncGame()
+  setupWindow();restoreNavigation();syncGame()
   if(route)tabs()
  })
  if('scrollRestoration'in history)history.scrollRestoration='manual'
@@ -240,6 +227,7 @@ function initGame(){
  document.addEventListener('change',e=>{if(e.target.id==='showPages'){S.showPages=e.target.checked;save();updateTrail()}})
  document.addEventListener('click',e=>{
  const b=e.target.closest('[data-u]'),a=e.target.closest('a[href^="#"]')
+ if(handleTabClick(e))return
  if(a&& !e.ctrlKey && !e.metaKey && !e.defaultPrevented && a.getAttribute('href').length>1){e.preventDefault();go(a.getAttribute('href'));return}
  if(e.target===$id('drawer')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close()}
  if(!b)return

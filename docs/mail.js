@@ -5,7 +5,7 @@ const logo=()=>window.hhIcon?hhIcon():'海'
 const student='2022040719@stu.ycu.edu.cn'
 const update=['update','海禾食品人力资源部','交接材料已更新','05-18 10:48','您名下的电子卷宗已导出。','campus@haihe-food.cn','work','水记 移交 登记 待移交材料']
 const messages=[
- ['offer','海禾食品人力资源部','行政管理岗录用通知书','05-18 09:12','沈同学，你表姐江澄的寻人启事我转给车队了。','campus@haihe-food.cn','work','免面试 钥匙 交接单 offer 待移交材料 洄津 K17 海禾协作 工号 HH-26184 公司官网 www.haihe-food.cn'],
+ ['offer','海禾食品人力资源部','行政管理岗录用通知书','05-18 09:12','沈同学，你表姐江澄的寻人启事我转给车队了。','campus@haihe-food.cn','work','免面试 钥匙 交接单 offer 待移交材料 洄津 K17 海禾协作 新员工注册 预入职工号 HH-26184 公司官网 www.haihe-food.cn'],
  ['jobs','榆川大学就业指导中心','关于毕业生三方协议集中盖章的通知','05-17 16:45','各学院毕业生，现将本周办理时间通知如下。','career@ycu.edu.cn','campus','',`各学院毕业生：<p>本周二、周四下午 14:00 至 17:00 在学生活动中心一楼集中办理。请携带协议原件及本人学生证。还未确定就业去向的同学无需排队。</p><p>用人单位如安排异地报到，请先核实岗位、地点及联系人，保留书面录用材料。</p>学生就业指导中心<br>2026 年 5 月 17 日`],
  ['reject','宜联商贸招聘组','关于您应聘运营助理岗位的反馈','05-16 10:20','很遗憾，本次未能进入下一轮面试。','jobs@yilian.example','work','',`沈同学好，<p>谢谢你上周三抽空来我们这边。业务部门最终决定优先考虑有门店轮岗经验的同学，这次就不约复试啦。</p>春招还在继续，预祝一切顺利！<p>小吕　宜联商贸招聘组</p>`],
  ['apply','投递助手','投递成功｜海禾食品已收到您的简历','05-12 15:36','本月累计投递 63 个岗位，查看最新进展。','push@joblist.example','work','海投 洄津 63 行政管理岗',`<h3>简历已投递</h3>沈沐清，本月累计投递 63 个职位，已有 18 家查看。<p>最近投递记录</p><ul><li>洄津海禾食品股份有限公司　行政管理岗　已查看</li><li>北堤海运代理　业务内勤　已投递</li><li>鹤林百货　管理培训生　已投递</li></ul>`],
@@ -27,8 +27,9 @@ function body(m){
  case 'update':return `沈沐清同学，你好！<p>早上那份交接材料里只附了清单，少了一份历史登记表。我从员工报到系统里重新导出了一份，麻烦以这封邮件的附件为准。</p><p>纸质原件由北堤档案室留存，到岗当天一并签收。</p><p>综合管理部　薛洋<br>2026 年 5 月 18 日</p><div class="attachRow">${attachment('mail/doc-file','01  行政岗待移交材料.pdf','4.1 MB')}</div>`
  case 'offer':return `<div class="mailNote">沈同学，你表姐江澄的寻人启事我转给车队了。4 月 6 号那晚开车的师傅已经离职了，电话还没打通。<br>你上次说想趁面试过来问问，名单今天定了，你这个岗免面试，别白跑一趟。<br>薛洋</div><div class="offerletter"><div class="offerPic"><div class="mailLogo">${logo()}海禾食品</div><div>录用通知书</div><small>OFFER OF EMPLOYMENT</small></div>
  <div class="offerText"><p>沈沐清同学，你好！</p><p>经综合评估，我司决定<b>免除面试</b>，正式录用你担任<b>行政管理岗</b>。</p><p class="mailTerms"><span>工作地点<b>洄津市 · 北堤区</b></span><span>税前月薪<b>7,800 元</b></span><span>住宿安排<b>提供周转房</b></span></p><p>请先核对附件 02 中的钥匙交接记录。如上一位领用人尚未归还钥匙，请暂缓报到，核实签领情况。交接须由本人办理，请勿代签。</p>
- <p class="hireID">预入职工号　<b>HH-26184</b><br>海禾协作账号已开通。报到前可凭工号登录，查阅本部门的交接资料。</p>
- <div class="mailSign"><span>公司官网　<bdi>www.haihe-food.cn</bdi></span><span>洄津海禾食品股份有限公司　人力资源部</span></div></div></div><div class="attachCap">${ic('Paperclip')} 附件（2）</div><div class="attachRow">${attachment('mail/doc-guide','01  行政岗待移交材料.pdf','416 KB') }${attachment('mail/doc-key','02  周转房钥匙交接单.pdf','128 KB')}</div>`
+ <div class="hireID"><span>预入职工号　<b>HH-26184</b><br>请凭工号注册海禾协作账号。报到前即可查阅本部门的交接资料。</span>
+ <a class="hireRegister" href="#sea/register">新员工注册</a></div>
+ <div class="mailSign"><span>公司官网　<a href="#sea"><bdi>www.haihe-food.cn</bdi></a></span><span>洄津海禾食品股份有限公司　人力资源部</span></div></div></div><div class="attachCap">${ic('Paperclip')} 附件（2）</div><div class="attachRow">${attachment('mail/doc-guide','01  行政岗待移交材料.pdf','416 KB') }${attachment('mail/doc-key','02  周转房钥匙交接单.pdf','128 KB')}</div>`
  default:return m[8]||''
  }}
 function readPane(m,idx,rows){
@@ -59,7 +60,7 @@ function refreshDelivery(){
  if(icon){
    const pending=S.flags.water&&isUnread('update')
    icon.classList.toggle('pending',!!pending)
-   icon.href=pending?'#mail/update':'#mail/offer'
+   window.setTabTarget(icon,pending?'mail/update':S.tabs.mail||'mail/offer')
  }
 }
 document.addEventListener('clue-change',refreshDelivery)

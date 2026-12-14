@@ -8,8 +8,8 @@
 .site-chat .dm-shell{
  display:grid;
  grid-template-columns:clamp(225px,23%,325px) minmax(0,1fr);
- height:calc(100vh - 34px - var(--trail-h,0px));
- height:calc(100dvh - 34px - var(--trail-h,0px));
+ height:calc(100vh - var(--bar-h) - var(--trail-h,0px));
+ height:calc(100dvh - var(--bar-h) - var(--trail-h,0px));
  min-height:310px;
 }
 .site-chat .dm-side{

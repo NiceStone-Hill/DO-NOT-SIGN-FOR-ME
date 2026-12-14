@@ -1,4 +1,4 @@
-/* Voice messages share the chat bubble. Other recordings retain their time code. */
+/* Audio attachments share the chat bubble. Other recordings retain their time code. */
 .hj-rec{--tp-active:#175e84;max-width:100%;color:#2b414d;font:14px/1.5 "Microsoft YaHei","PingFang SC",sans-serif;text-align:left;letter-spacing:0;text-indent:0;white-space:normal}
 .hj-rec audio{display:none}
 .hj-rec button{display:inline-flex;align-items:center;justify-content:center;color:inherit;padding:0;margin:0;border:0;background:none;font:inherit;cursor:pointer}
@@ -6,21 +6,23 @@
 .hj-rec button:hover{color:var(--tp-active);background:#e4ebef}
 .hj-rec .tp-error:not(:empty){display:block;color:#ab3324;font-size:13px;padding:4px 8px}
 .site-chat .dm-bubble:has(>.hj-rec[data-tape=home]){padding:0}
-.hj-rec[data-tape=home]{width:168px;background:transparent;color:#151515}
-.hj-rec[data-tape=home] button{
-  justify-content:flex-start;gap:7px;width:100%;min-height:41px;padding:0 12px;
-  color:inherit;font:16px Arial,"Microsoft YaHei",sans-serif;border-radius:4px;
-}
-.hj-rec[data-tape=home] button:hover{background:#f0f0f0}
-.hj-rec[data-tape=home] button:active{background:#e5e5e5}
-.hj-rec[data-tape=home] button svg{width:22px;height:22px;stroke-width:2.2}
-.hj-rec[data-tape=home].tp-playing path:nth-child(2){animation:voice-mid 1s step-end infinite}
-.hj-rec[data-tape=home].tp-playing path:nth-child(3){animation:voice-outer 1s step-end infinite}
-@keyframes voice-mid{0%{opacity:0}33%{opacity:1}}
-@keyframes voice-outer{0%{opacity:0}66%{opacity:1}}
-@media(prefers-reduced-motion:reduce){
-  .hj-rec[data-tape=home].tp-playing path{animation:none}
-  .hj-rec[data-tape=home].tp-playing button{color:#147647}
+.hj-rec[data-tape=home]{--tp-active:#148559;width:282px;color:#191919}
+.tp-file{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 12px 10px}
+.tp-file>svg{width:43px;flex:none}
+.tp-name{font-size:15px;overflow-wrap:anywhere}
+.tp-meta{display:flex;align-items:center;flex-wrap:wrap;gap:1px 13px;color:#747474;margin-top:5px;font:12px/1.5 Arial,sans-serif}
+.hj-rec .tp-meta .tp-time{font:inherit;color:inherit;font-variant-numeric:tabular-nums}
+.hj-rec[data-tape=home] .tp-controls{margin:0 10px;border-top:1px solid #ededed;gap:12px}
+.hj-rec[data-tape=home] .tp-play{margin-left:-7px;color:#444}
+.hj-rec[data-tape=home] .tp-play:hover{color:var(--tp-active);background:none}
+.hj-rec[data-tape=home] .tp-art{top:calc(50% - 1.5px);height:3px;background:linear-gradient(to right,var(--tp-active) var(--played),#dedede var(--played))}
+.hj-rec[data-tape=home] .tp-art i{background:var(--tp-active);border:0;border-radius:50%;height:9px;width:9px;top:-3px;margin-left:-4.5px}
+.tp-download{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:40px;font-size:13px;color:#405f85;text-decoration:none;white-space:nowrap}
+.tp-download:hover{text-decoration:underline}
+@media(max-width:367px){
+ .tp-file{padding-inline:10px;gap:4px}
+ .tp-file>svg{width:32px}
+ .tp-name{font-size:14px}
 }
 
 .hj-rec:not([data-tape=home]){container-type:inline-size;margin:14px 0;padding:10px 14px;background:#f4f7f9;border:1px solid #dce3e6}

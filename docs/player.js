@@ -3,7 +3,7 @@
   'use strict';
   const traces = {"night":"WKJaVYbZfZdfUIHHIffVfdZfZdfUffIIIIUYbZfZdfVffIHVOIMNKJJJIMOIIIII17zprOwpR7swSlZKW6zypxlSJIJJMNMKIHHWJJIJJJIOJIIIHIIWOIIg8kv0ehrxyzgt0jJt51itSMIfy+18x3/w1pmPr/23/1qe1XII1jzzi1g5vZ6kfNVN","preview":"P1vgRTQSVQSw+3UT7+qUo+7SR2++++++bPw++++++pQSRRPOQOPOPQOPQx/+++++pSp+++/++wSb++++++2QR7+++++7QQ3++++++YQQOQQQRPQPROQRS2+xTa++ZRx++++/+pQp++++++xSX++++++3QQPOQPRPzvmUSQRQRVXbceXXURQSRROE","pen":"JKKL273npx4uvkQ/ywk18vyl0igLKTT/yzstyjoiexWw7lqTKKx+00ny4wpvPKociy4su5zoTJNKcVPQMQPMLabYMKKJ46hvznwxPKJNJKKKKKKJJJJKKKKKJJJzzlstPJJJd04plursSJJJJKKLMKJKJJKKKx+vQ1y7lwgg/0ytpqiKKKJJRPJJ","pen-class":"GGGGGGGGGGGGGGGFGGGGGGGGGGFFGXW/+/23+syql9a7/t0WDCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC","pen-wall":"IIJKKJIKJIIJJIKJJIJJKIJKJJJKKIHJKIJJJJJJHJJJJJJKKJIIJJJKIJJIJJIIJJKKJKJHHJJKKKJKIJJIIJKJKKJI//q8/y9+TJJPIJKJKKKIIJJJKJJLJJIJJKKJJKJIHJIJKJKJJJJJJJJJJKJKIJIJKJKJKJJIKJKJIKKKIJJJJIJJJJIJ","ship":"TSLKKw/2gqxbmyZNOy1eevVfQSKKLKLKJp78souTKk/xiaNu/4ZNKcxuYQjYUPMMNMMMNLSNLNLMLLKLKKLe+6nwnrqhjkWOdNNKKNMKKLJLKg2m8aPupdsXbkXmezUngqNMKJLLLMMLLLPKOLMd2yjsgroQKJIJKLMx3fVOvkPMLMNNNMLJLKLH","ship-ice":"JMOOLQNNMPPNPLQNOPOPNNMNOLLMLMNNLNNNOMPNPLPNNQLLNMNNOOONMMNPOLPQ//9/8251l1kZiaSPPNPPMMONONOOOQNNOOLONNLONNLLNNNQPOMPNOLNMQOOQMMLMKMLMQPLJNPLPNQNNQPNQPNONONMNOOLNMNNQMNRNMMMRPPNMMMMKMMJ","grad":"HHIHHIKu42/2vYxkbU6ki74nXQNZ+5odzvfs5pYstYcnw33wkTPMSs40bbw4114nx5qudVTSTVSRTTVVRTSUTPROKIIIIIJu/u64ztwqkYNLJIIOOPURRNRURSVNTSRQQPNNQUTOUSTSTOOKIIHIIIHHb/60tpvsnbf1mf2qhtmdPMKIHHIHHHHE","grad-pool":"ILKKLKJJLLKKKLKJMJKKLMNKMKIKKJJJKKLLMLJLOMJMJMJLKMKIJKKJNLLMJKMKKIKJOLKKLMKJJMMNJJKKJIJKIJKKLLs0v24fTPNLJMu6l7xjV+40rmWRPONT//pwzk/5omdwr1xp2ungscSPNLMLJKLLNLLLKKJJKKLJLJLNLKJKMJJMKKKI","end":"JGNLJLJKKNJIaROMLLJJKKKJNLIJNUTMNNMMJNJLKIJMOOMILLNNMKJLIKKHKJIIK45//3uriu5/+7maYq2omhXXYio10lfcbf23yzhdhfzujfdky3tifcWXTSRPPNOMLNNLKLJLNLJMONIKKKJJKKJGKKLMONLIKIMJKKLMLKLILMIILMMLJJFC"};
   const tapes = {
-    home:    {title:'语音消息', length:16, tracks:[['home']]},
+    home:    {title:'20080613_家庭录像.mp3', bytes:99744, length:16, tracks:[['home']]},
     preview: {title:'B6_0517 试听', length:8, tracks:[['preview']]},
     night:   {title:'B6_0517 原带', length:27, tracks:[['night']]},
     end:     {title:'4 号间 · 水听器', length:8, tracks:[['end']]},
@@ -18,7 +18,7 @@
     ]}
   };
   const svg = art => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${art}</svg>`;
-  const voice = svg('<path fill="currentColor" stroke="none" d="M4 12l3-3a4.25 4.25 0 0 1 0 6Z"/><path d="M10 6.5a8 8 0 0 1 0 11"/><path d="M13.4 3.4a12.4 12.4 0 0 1 0 17.2"/>');
+  const musicFile = svg('<path fill="#ed9345" stroke="none" d="M2 0h13l7 7v15a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Z"/><path fill="#ffc787" stroke="none" d="M15 0v7h7Z"/><path stroke="white" d="M13 16V9l3 1.5"/><ellipse fill="white" stroke="none" cx="10.7" cy="16.5" rx="3.2" ry="2.6"/>');
   const play = svg('<path fill="currentColor" d="M6 4 20 12 6 20Z"/>');
   const pause = svg('<path stroke-width="4" d="M8 5v14M16 5v14"/>');
   const replay = svg('<path d="M4 4v6h6M4 10a8.6 8.6 0 1 1 1 7"/>');
@@ -48,21 +48,33 @@
         <button type="button" class="tp-replay" aria-label="从头重听" title="从头重听">${replay}</button>
       </div>`;
   }
+  function fileCard(t,source){
+    return `<div class="tp-file">
+      <div><div class="tp-name">${t.title}</div>
+       <div class="tp-meta"><span>${(t.bytes/1024).toFixed(1)} KB</span><span class="tp-time">${stamp(t,0)}</span></div>
+      </div>${musicFile}
+    </div>
+    <div class="tp-controls">
+      <button type="button" class="tp-play" aria-label="播放录音">${play}</button>
+      <div class="tp-wave"><div class="tp-art"><i></i></div>
+        <input type="range" min="0" max="${t.length}" value="0" step="0.05" aria-label="录音进度" aria-valuetext="${stamp(t,0)}">
+      </div>
+      <a class="tp-download" href="${source}" download="${t.title}">${ic('Download')}下载原文件</a>
+    </div>`;
+  }
   window.tape = id => {
     const t=tapes[id];
     if(!t)return '';
-    const content=id==='home'
-      ? `<button type="button" class="tp-play" aria-label="播放语音，${t.length} 秒">${voice}${t.length}″</button>`
-      : recording(t);
+    const source='audio/'+t.tracks[0][0]+'.mp3';
+    const content=id==='home'?fileCard(t,source):recording(t);
     return `<div class="hj-rec" role="group" data-tape="${id}" data-chan="0" aria-label="${t.title}">
-      <audio preload="metadata" src="audio/${t.tracks[0][0]}.mp3"></audio>
+      <audio preload="metadata" src="${source}"></audio>
       ${content}<span class="tp-error" role="status"></span>
     </div>`;
   };
 
   let active=null;
   function display(root,at){
-    if(root.dataset.tape==='home')return;
     const t=tapes[root.dataset.tape];
     at=Math.max(0,Math.min(at,t.length));
     const time=stamp(t,at);
@@ -76,12 +88,8 @@
     root.classList.toggle('tp-playing',playing);
     const b=root.querySelector('.tp-play');
     const label=playing?'暂停':'播放';
-    if(root.dataset.tape==='home'){
-      b.setAttribute('aria-label',label+'语音，'+tapes.home.length+' 秒');
-    }else{
-      b.innerHTML=playing?pause:play;
-      b.setAttribute('aria-label',label);
-    }
+    b.innerHTML=playing?pause:play;
+    b.setAttribute('aria-label',root.dataset.tape==='home'?label+'录音':label);
   }
   function start(root){
     const media=root.querySelector('audio');
@@ -116,14 +124,59 @@
     jump(root,at);
     if(playing)start(root);
   }
+  // file: documents may play a sibling MP3 but ignore the download attribute.
+  // Only the local player's download button needs an embedded copy of the bytes.
+  let localRecording;
+  function readLocalRecording(){
+    if(!localRecording)localRecording=new Promise((resolve,reject)=>{
+      const script=document.createElement('script');
+      script.src='audio/home-file.js';
+      script.onload=()=>{
+        script.remove();
+        resolve(window.hhHomeFile);
+        delete window.hhHomeFile;
+      };
+      script.onerror=()=>{script.remove();reject(new Error('Missing recording'))};
+      document.head.append(script);
+    });
+    return localRecording;
+  }
+  async function downloadLocal(link){
+    const error=link.closest('.hj-rec').querySelector('.tp-error');
+    error.textContent='';
+    try{
+      const data=Uint8Array.from(atob(await readLocalRecording()),c=>c.charCodeAt(0));
+      const url=URL.createObjectURL(new Blob([data],{type:'audio/mpeg'}));
+      const save=document.createElement('a');
+      save.download=link.download;
+      save.href=url;
+      try{save.click()}finally{setTimeout(()=>URL.revokeObjectURL(url),1000)}
+    }catch{
+      localRecording=null;
+      error.textContent='下载失败，请重试';
+    }
+  }
   document.addEventListener('click',e=>{
+    const link=e.target.closest('.tp-download');
+    if(link&&location.protocol==='file:'){
+      e.preventDefault();
+      downloadLocal(link);
+      return;
+    }
     const b=e.target.closest('.hj-rec button');
     if(!b)return;
     e.preventDefault();
     const root=b.closest('.hj-rec'), a=root.querySelector('audio');
     if(b.hasAttribute('data-trk'))channel(root,+b.dataset.trk);
     else if(b.classList.contains('tp-play')){
-      if(a.paused){if(a.ended)jump(root,0);start(root)}else a.pause();
+      if(a.paused){
+        if(a.ended)jump(root,0);
+        start(root);
+      }else{
+        a.pause();
+        display(root,a.currentTime);
+        playState(root,false);
+      }
     }else if(b.classList.contains('tp-replay')){
       jump(root,0);start(root);
     }

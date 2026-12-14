@@ -1,0 +1,68 @@
+[data-enlarge]{cursor:zoom-in}
+[data-enlarge]:focus-visible{outline:2px solid #3596e8;outline-offset:3px}
+.gj-feature>span{pointer-events:none}
+html:has(#imagePreview[open]){overflow:hidden}
+#imagePreview{
+ position:fixed;inset:0;margin:0;padding:0;border:0;
+ width:100%;height:100%;height:100dvh;max-width:none;max-height:none;
+ color:#f0f0f0;background:#111315;overflow:hidden;overscroll-behavior:contain;
+}
+#imagePreview[open]{display:flex;flex-direction:column}
+#imagePreview::backdrop{background:#0009}
+#imagePreview .pv-head,#imagePreview .pv-tools{
+ flex:none;display:flex;align-items:center;user-select:none;
+}
+#imagePreview .pv-head{
+ padding:calc(6px + env(safe-area-inset-top)) 8px 6px 20px;
+ justify-content:space-between;gap:10px;color:#d6d9dd;
+}
+#pvTitle{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#imagePreview button{
+ display:grid;place-items:center;border:0;background:none;color:inherit;
+ padding:0;width:44px;height:44px;flex:none;touch-action:manipulation;
+}
+#imagePreview button:hover:not(:disabled){background:#ffffff18}
+#imagePreview button:disabled{opacity:.32}
+#imagePreview .ico{width:22px;height:22px}
+#imagePreview .pv-tools{
+ padding:10px 0 calc(12px + env(safe-area-inset-bottom));justify-content:center;gap:6px;
+}
+#imagePreview .pv-tools button:nth-child(2){
+ width:68px;font-variant-numeric:tabular-nums;color:#ddd;
+}
+#imagePreview .pv-stage{
+ display:flex;align-items:center;justify-content:center;
+ flex:1;min-height:0;overflow:hidden;overflow:clip;
+ touch-action:none;user-select:none;-webkit-user-select:none;
+}
+#imagePreview .pv-content{
+ flex:none;cursor:zoom-in;color:#202322;background:transparent;
+}
+#imagePreview .pv-enlarged{cursor:grab}
+#imagePreview .pv-enlarged:active{cursor:grabbing}
+#imagePreview .pv-content>*{pointer-events:none;-webkit-user-drag:none}
+#imagePreview .pv-content>img{display:block;max-width:none;width:auto;height:auto}
+#imagePreview .dm-film{max-width:none;width:max-content}
+#imagePreview .dm-film img{width:auto;max-width:none;aspect-ratio:auto;max-height:none}
+#imagePreview .dm-film span{font-size:52px}
+#imagePreview .dm-paper{width:576px;max-width:none;padding:22px 32px 28px;font-size:25px}
+#imagePreview .dm-paper small{font-size:20px}
+#imagePreview .dm-paper h3{font-size:30px;margin:10px 0 14px;padding-bottom:9px}
+#imagePreview .dm-paper b{font-size:28px}
+#imagePreview .dm-pin{width:390px;max-width:none;background:white;font-size:20px}
+#imagePreview .dm-pin span{font-size:17px}
+#imagePreview .dm-slip{width:840px;max-width:none;background:white;padding:18px 24px 24px}
+#imagePreview .dm-slip small{font-size:22px}
+#imagePreview .dm-slip svg{margin-top:10px}
+#imagePreview .pv-content>.hhSlip{width:840px}
+#imagePreview .hcOverlay{width:840px;margin:0}
+#imagePreview .hcOverlay .pv-layer{position:absolute;inset:0;opacity:.52}
+#imagePreview .mt-back{width:800px;font:32px/1.55 'STKaiti','KaiTi','Kaiti SC',serif}
+#imagePreview .hhFace,#imagePreview .hx-staff{width:512px}
+#imagePreview .foodImg{width:590px}
+#imagePreview .hhWorks{width:1100px;background:white;padding:30px;margin:0}
+#imagePreview .keyFob{width:128px;height:203px;margin:0;zoom:2.5}
+@media(max-height:480px){
+ #imagePreview .pv-head{padding-block:0}
+ #imagePreview .pv-tools{padding-block:0}
+}

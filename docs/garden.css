@@ -3,7 +3,7 @@
   --pine:#133e33; --brass:#926832; --hair:#d8d6c8;
   --ivory:#fcfbf7; --song:"STZhongsong","Songti SC","SimSun",serif;
   --kai:"STKaiti","KaiTi","Kaiti SC",serif;
-  background:var(--ivory);color:#35443d;min-height:calc(100dvh - 34px - var(--trail-h,0px));
+  background:var(--ivory);color:#35443d;min-height:calc(100dvh - var(--bar-h) - var(--trail-h,0px));
   display:flex;flex-direction:column;line-height:1.9;font-size:15px;
 }
 .mt-site a{color:#135945}

@@ -1,6 +1,6 @@
 /* 数据资料中心 */
 .gj-archive,.gj-atlas{font-family:"Microsoft YaHei","PingFang SC",Arial,sans-serif;color:#253746;font-size:15px;line-height:1.72;background:#fff;-webkit-text-size-adjust:100%}
-.site-archive .gj-archive{min-height:calc(100dvh - 34px - var(--trail-h,0px))}
+.site-archive .gj-archive{min-height:calc(100dvh - var(--bar-h) - var(--trail-h,0px))}
 .gj-archive button,.gj-archive input,.gj-atlas button,.gj-atlas input{border-radius:0}
 .gj-archive a{color:#0e6497}
 .gj-container{max-width:1136px;padding:0 28px;margin:auto}
@@ -112,7 +112,7 @@
 .gj-marker:focus-visible{outline:2px solid #204d82}
 
 /* 洄津图志 */
-.gj-atlas{display:flex;flex-direction:column;height:calc(100vh - 34px - var(--trail-h,0px));height:calc(100dvh - 34px - var(--trail-h,0px));min-height:510px;background:#f8f9fa;font-size:14px;color:#253749}
+.gj-atlas{display:flex;flex-direction:column;height:calc(100vh - var(--bar-h) - var(--trail-h,0px));height:calc(100dvh - var(--bar-h) - var(--trail-h,0px));min-height:510px;background:#f8f9fa;font-size:14px;color:#253749}
 .gj-at-head{display:flex;gap:18px;align-items:center;background:#fff;min-height:68px;border-bottom:1px solid #c4cdd5;padding:12px 24px;box-shadow:0 1px 4px #142c4017;z-index:2}
 .gj-at-logo{color:#1c4e89;font-size:21px;display:flex;align-items:center;font-weight:700;gap:8px;line-height:1.2;letter-spacing:.06em;flex:none}
 .gj-at-logo svg{width:28px;height:32px}

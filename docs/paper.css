@@ -1,5 +1,5 @@
 /* 洄津新闻 */
-.rb-site,.bgov-site{min-height:calc(100dvh - 34px - var(--trail-h,0px));background:#fff;color:#212529;font:16px/1.75 "PingFang SC","Microsoft YaHei",sans-serif}
+.rb-site,.bgov-site{min-height:calc(100dvh - var(--bar-h) - var(--trail-h,0px));background:#fff;color:#212529;font:16px/1.75 "PingFang SC","Microsoft YaHei",sans-serif}
 .rb-site{--red:#d22427}
 .rb-wrap{width:min(760px,calc(100% - 36px));margin-inline:auto}
 .rb-site h1,.rb-site h2,.bgov-site h1,.bgov-site h3{margin:0;line-height:1.45}
