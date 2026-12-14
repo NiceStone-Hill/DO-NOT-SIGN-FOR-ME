@@ -5,7 +5,7 @@ const logo=()=>window.hhIcon?hhIcon():'海'
 const student='2022040719@stu.ycu.edu.cn'
 const update=['update','海禾食品人力资源部','交接材料已更新','05-18 10:48','您名下的电子卷宗已导出。','campus@haihe-food.cn','work','水记 移交 登记 待移交材料']
 const messages=[
- ['offer','海禾食品人力资源部','行政管理岗录用通知书','05-18 09:12','沈同学，你表姐江澄的寻人启事我转给车队了。','campus@haihe-food.cn','work','免面试 钥匙 交接单 offer 待移交材料 洄津 K17'],
+ ['offer','海禾食品人力资源部','行政管理岗录用通知书','05-18 09:12','沈同学，你表姐江澄的寻人启事我转给车队了。','campus@haihe-food.cn','work','免面试 钥匙 交接单 offer 待移交材料 洄津 K17 海禾协作 工号 HH-26184'],
  ['jobs','榆川大学就业指导中心','关于毕业生三方协议集中盖章的通知','05-17 16:45','各学院毕业生，现将本周办理时间通知如下。','career@ycu.edu.cn','campus','',`各学院毕业生：<p>本周二、周四下午 14:00 至 17:00 在学生活动中心一楼集中办理。请携带协议原件及本人学生证。还未确定就业去向的同学无需排队。</p><p>用人单位如安排异地报到，请先核实岗位、地点及联系人，保留书面录用材料。</p>学生就业指导中心<br>2026 年 5 月 17 日`],
  ['reject','宜联商贸招聘组','关于您应聘运营助理岗位的反馈','05-16 10:20','很遗憾，本次未能进入下一轮面试。','jobs@yilian.example','work','',`沈同学好，<p>谢谢你上周三抽空来我们这边。业务部门最终决定优先考虑有门店轮岗经验的同学，这次就不约复试啦。</p>春招还在继续，预祝一切顺利！<p>小吕　宜联商贸招聘组</p>`],
  ['apply','投递助手','投递成功｜海禾食品已收到您的简历','05-12 15:36','本月累计投递 63 个岗位，查看最新进展。','push@joblist.example','work','海投 洄津 63 行政管理岗',`<h3>简历已投递</h3>沈沐清，本月累计投递 63 个职位，已有 18 家查看。<p>最近投递记录</p><ul><li>洄津海禾食品股份有限公司　行政管理岗　已查看</li><li>北堤海运代理　业务内勤　已投递</li><li>鹤林百货　管理培训生　已投递</li></ul>`],
@@ -16,7 +16,7 @@ const messages=[
 ]
 const addrs=[['press','陶敏（洄津新闻）','tao@newsdesk.example'],['hr','海禾人力资源部','campus@haihe-food.cn']]
 const proof=[
- ['location','旧站定位图','archive/plan','带台号的旧园舍位置图'],['signature','两张签领原件','hr/check','4 月领餐回单、5 月钥匙签单'],['jiang','B6 派工单','chat/jiang','表姐保留的原件'],['glyph','夜班原带（27 秒）','board/work','恢复帖子附件'],['record','07-19 复听批注','mail/doc-file','翻看移交档案背面'],['senior','长辈版截图','sea/history','官网改版存图'],['code','单独的三位台号','archive/code','电码翻译结果']
+ ['location','旧站定位图','archive/plan','带台号的旧园舍位置图'],['signature','两张签领原件','hr/check','4 月领餐回单、5 月钥匙签单'],['jiang','B6 派工单','chat/jiang','表姐保留的原件'],['glyph','夜班原带（27 秒）','board/work','恢复帖子附件'],['record','07-19 复听批注','mail/doc-file','翻看移交档案背面'],['rollcall','夜班会议签到记录','team/meetings','5 月 17 日　北堤站'],['code','单独的三位台号','archive/code','电码翻译结果']
 ]
 const folderDefs=[['inbox','Inbox','收件箱'],['stars','Star','星标邮件'],['draft','FileText','草稿箱'],['sent','Send','已发送'],['deleted','Trash2','已删除'],['work','Folder','校园招聘'],['campus','Folder','学校通知']]
 function attachment(href,title,tip,type='PDF'){
@@ -27,6 +27,7 @@ function body(m){
  case 'update':return `沈沐清同学，你好！<p>早上那份交接材料里只附了清单，少了一份历史登记表。我从员工报到系统里重新导出了一份，麻烦以这封邮件的附件为准。</p><p>纸质原件由北堤档案室留存，到岗当天一并签收。</p><p>综合管理部　薛洋<br>2026 年 5 月 18 日</p><div class="attachRow">${attachment('mail/doc-file','01  行政岗待移交材料.pdf','4.1 MB')}</div>`
  case 'offer':return `<div class="mailNote">沈同学，你表姐江澄的寻人启事我转给车队了。4 月 6 号那晚开车的师傅已经离职了，电话还没打通。<br>你上次说想趁面试过来问问，名单今天定了，你这个岗免面试，别白跑一趟。<br>薛洋</div><div class="offerletter"><div class="offerPic"><div class="mailLogo">${logo()}海禾食品</div><div>录用通知书</div><small>OFFER OF EMPLOYMENT</small></div>
  <div class="offerText"><p>沈沐清同学，你好！</p><p>经综合评估，我司决定<b>免除面试</b>，正式录用你担任<b>行政管理岗</b>。</p><p class="mailTerms"><span>工作地点<b>洄津市 · 北堤区</b></span><span>税前月薪<b>7,800 元</b></span><span>住宿安排<b>提供周转房</b></span></p><p>请先核对附件 02 中的钥匙交接记录。如上一位领用人尚未归还钥匙，请暂缓报到，核实签领情况。交接须由本人办理，请勿代签。</p>
+ <p class="hireID">预入职工号　<b>HH-26184</b><br>海禾协作账号已开通，报到前可查阅所在部门的交接资料。</p>
  <div class="mailSign"><span></span><span>洄津海禾食品股份有限公司　人力资源部</span></div></div></div><div class="attachCap">${ic('Paperclip')} 附件（2）</div><div class="attachRow">${attachment('mail/doc-guide','01  行政岗待移交材料.pdf','416 KB') }${attachment('mail/doc-key','02  周转房钥匙交接单.pdf','128 KB')}</div>`
  default:return m[8]||''
  }}
@@ -73,14 +74,15 @@ function syncReadState(){
 }
 document.addEventListener('page-ready',syncReadState)
 document.addEventListener('game-reset',()=>{q='';selected=''})
-window.addEventListener('storage',e=>{
- if(e.key!==KEY||!e.newValue)return
- const other=loadGame()
- Object.assign(S.seen,other.seen)
+document.addEventListener('game-sync',e=>{
  syncReadState()
+ const area=document.querySelector('.proofList')
+ if(area&&e.detail.changed.some(k=>['submitted','flags','draft'].includes(k))){
+  area.innerHTML=proofItems(S.draft)
+ }
 })
 const activeMail=()=>messages.find(m=>m[0]===selected)
-function profile(){popup('学生邮箱',`<div class="dlgRow">${stamp} <b>沈沐清　2022 级工商管理</b></div><p>${student}<br>榆川大学管理学院　毕业生<br>籍贯　洄津市北堤区</p><button class="dBtn" data-u="settings">邮箱与存档设置</button>`)}
+function profile(){popup('学生邮箱',`<div class="dlgRow">${stamp} <b>沈沐清　2022 级工商管理</b></div><p>${student}<br>学号　2022040719<br>榆川大学管理学院　毕业生<br>籍贯　洄津市北堤区</p><button class="dBtn" data-u="settings">邮箱与存档设置</button>`)}
 function folderRows(){
  return messages.filter(m=>q?m.join(' ').toLowerCase().includes(q.toLowerCase())||((q==='K-17'||q==='k-17')&&m[0]==='offer'):inFolder(m,S.folder))
 }
@@ -113,6 +115,7 @@ window.mailPage=p=>{
  <button class="plain mailUser" data-em="profile"><span>沈</span><b>沈沐清</b>${ic('ChevronDown')}</button></header><div class="mailWork">${navMail()}${pane}</div></div>`
 }
 function sentHTML(){return `<section class="editor"><h2>已发送</h2>${S.outbox.length?S.outbox.slice().reverse().map(x=>`<details class="sentItem"><summary>${esc(x.subject)}　·　${esc(x.to.join('、'))}</summary><p>${esc(x.text)}</p>附件　${esc(x.items.join('、'))||'无'}<blockquote>${esc(x.note)}</blockquote></details>`).join(''):'暂无已发送邮件。'}<p><a href="#mail/offer">返回录用信</a></p></section>`}
+function proofItems(d){return proof.filter(([key])=>S.flags[key]).map(([key,name,url,memo])=>`<div><label><input type="checkbox" data-item="${key}" ${d.items.includes(key)?'checked':''}> ${name}</label><small>${S.submitted?.includes(key)?'已寄给陶记者':memo}</small></div>`).join('')||'暂无附件'}
 function composeHTML(){
  let d=S.draft
  return `<section class="editor"><div class="mailTools"><button class="sendBtn" data-em="send">${ic('Send')} 发送</button><button data-em="temp">存草稿</button><button data-em="cancel">取消</button><small class="mlauto">草稿已自动保存</small></div><div class="composeInner">
@@ -120,7 +123,7 @@ function composeHTML(){
  <div class="editorRow"><label for="eSub">主　题</label><input id="eSub" data-compose="subject" value="${esc(d.subject??(S.flags.jiang?'关于江澄失联的补充线索':''))}"></div>
  <textarea aria-label="邮件正文" data-compose="text">${esc(d.text??(S.flags.jiang?'陶记者，您好。我是江澄的表妹沈沐清。附件里有我姐姐那天上班留下的材料，麻烦您帮忙核实一下。':''))}</textarea>
  <h3>${ic('Paperclip')} 从最近的附件中选取</h3>
- <div class="proofList">${proof.filter(([key])=>S.flags[key]).map(([key,name,url,memo])=>`<div><label><input type="checkbox" data-item="${key}" ${d.items.includes(key)?'checked':''}> ${name}</label><small>${S.submitted?.includes(key)?'已寄给陶记者':memo}</small></div>`).join('')||'暂无附件'}</div>
+ <div class="proofList">${proofItems(d)}</div>
 
  </div></section>`
 }

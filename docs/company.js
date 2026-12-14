@@ -2,29 +2,185 @@
 'use strict'
 const F=k=>S.flags[k]
 window.hhIcon=()=>`<svg aria-hidden="true" viewBox="0 0 60 48" fill="currentColor"><path d="M3 27C10 12 22 6 41 5c-11 5-16 11-18 17C32 11 44 9 55 10c-13 4-21 10-25 18C19 21 12 23 3 27Z"/><path d="M1 31c21-15 37 13 57-7-12 26-38-1-57 7Zm6 5c20-6 28 11 44-1-11 17-30 0-44 1Z"/></svg>`
-const identities=[['汪海宁','董事长','曾任海禾营养研究室主任。2018 年起主持董事会工作，兼任洄津市明汀教育基金理事。'],['陶润','总经理','负责供应链管理与园所合作。自 2012 年起负责老厂西翼更新与职工公寓改造项目。'],['周沛','副总经理','负责生产技术、留样管理与质量控制。兼任市海洋调查所声像资料保护项目企业联络人。']]
-const goods=[['海禾深海鱼油','60 粒 / 瓶','选用小型深海鱼油，独立罐装。请避光置于阴凉干燥处。'],['鳕鱼蔬菜泥','80 克 / 罐','鳕鱼、马铃薯、胡萝卜。幼儿园订制装请依供货单单独验收，标有蓝船图样的批次不进入零售渠道。'],['长者鲜鱼蓉粥','220 克 / 盒','小火慢熬，米粒软糯。供应社区餐厅与养老机构。']]
-function seaTitle(zh,en){return `<div class="hhTitle"><h1>${zh}</h1><small>${en}</small></div>`}
-function products(){return `<div class="hhGrid">${goods.map(([name,size,desc],i)=>`<article><div class="foodImg" role="img" aria-label="${name}" style="background-position:${i*50}% center"></div><h3>${name}</h3><small>${size}</small><p>${desc}</p>${i===1?'<small>供货备案　北堤区教育局　BD-JY-2026-021</small>':''}</article>`).join('')}</div>`}
-function portrait(i){return `<div class="hhFace" role="img" aria-label="${identities[i][0]}${S.big?'，颈侧现出三条深色鳃裂，瞳孔异常放大。':'工作照'}" style="background-position:${50*i}% ${S.big?100:0}%"></div>`}
-function sea(p){
- let nav=[['sea','首页'],['sea/history','企业沿革'],['sea/product','产品中心'],['sea/team','管理团队']]
- let inside=''
- if(S.big&&p==='sea/history')mark('senior')
- if(p==='sea/history'){
+const seaNav=[
+ ['sea','首页'],['sea/history','企业沿革'],['sea/product','产品中心'],['sea/factory','生产与品控'],
+ ['sea/news','新闻中心'],['sea/team','管理团队'],['sea/service','业务合作']
+]
+const identities=[
+ ['汪海宁','董事长','主持董事会工作，兼任洄津市明汀教育基金理事。','2003 年进入海禾食品，先后在原料采购部、营养研究室任职，曾任营养研究室主任、公司副总经理。2018 年起任董事长。'],
+ ['陶润','总经理','负责公司日常经营，分管供应链管理与团餐事业部。','历任北堤冷库调度主管、供应部经理。2012 年起参与老厂西翼和职工公寓改造，后任公司副总经理。2021 年起任总经理。'],
+ ['周沛','副总经理','分管生产、品控和技术工作，负责留样管理。','历任罐藏车间工艺员、品控部经理、生产技术部部长。2019 年起任副总经理，兼任市海洋调查所声像资料保护项目企业联络人。']
+]
+const catalogue=[
+ // 货号、品名、系列、单件规格、装箱规格、供货渠道
+ ['HY-060','海禾深海鱼油','海洋营养','60 粒 / 瓶','24 瓶 / 箱','商超、电商'],
+ ['YN-080','鳕鱼蔬菜泥','鱼泥','80 克 / 罐','12 罐 / 箱','园所、商超'],
+ ['YZ-220','长者鲜鱼蓉粥','粥品','220 克 / 盒','12 盒 / 箱','助餐点、养老机构'],
+ ['HY-090','海禾深海鱼油家庭装','海洋营养','90 粒 / 瓶','18 瓶 / 箱','商超、电商'],
+ ['YN-085','南瓜鲈鱼泥','鱼泥','85 克 / 罐','12 罐 / 箱','商超、电商'],
+ ['YN-180','原味鳕鱼泥','鱼泥','180 克 / 袋','20 袋 / 箱','团餐'],
+ ['YZ-280','香菇海鲜粥','粥品','280 克 / 碗','12 碗 / 箱','便利店、商超'],
+ ['YZ-500','小米鱼蓉粥','粥品','500 克 / 袋','12 袋 / 箱','团餐、助餐点'],
+ ['GT-142','水浸金枪鱼罐头','水产罐头','142 克 / 罐','24 罐 / 箱','商超、电商'],
+ ['GT-227','茄汁鲭鱼罐头','水产罐头','227 克 / 罐','24 罐 / 箱','商超、便利店'],
+ ['GT-850','油浸金枪鱼碎','水产罐头','850 克 / 罐','6 罐 / 箱','烘焙、餐饮'],
+ ['SD-300','单冻虾仁','速冻水产','300 克 / 袋','20 袋 / 箱','商超、电商'],
+ ['SD-450','鲅鱼丸','速冻水产','450 克 / 袋','20 袋 / 箱','商超、餐饮'],
+ ['SD-500','去刺鱼柳','速冻水产','500 克 / 袋','20 袋 / 箱','园所、团餐'],
+ ['SD-1000','免浆冻鱼片','速冻水产','1 千克 / 袋','10 袋 / 箱','连锁餐饮']
+]
+window.hhCatalogueTerms=catalogue.map(row=>row.slice(0,3).join(' ')).join(' ')
+const productInfo=[
+ ['以小型海鱼为原料，采用深色瓶身和铝箔封口。','鱼油、明胶、甘油、水、混合生育酚','1 克 × 60 粒，棕色瓶装','24 个月，避光存放'],
+ ['将去刺鳕鱼肉与马铃薯、胡萝卜一起打成细泥，小罐分装。','水、鳕鱼肉、马铃薯、胡萝卜','80 克，玻璃罐旋盖装','12 个月，常温存放'],
+ ['粳米熬粥，加入切碎的鱼肉。每盒单独封装，另有助餐点用的大包装粥品。','水、粳米、鲈鱼肉、姜汁、食用盐','220 克，易揭盖盒装','9 个月，常温存放']
+]
+const announcements=[
+ ['2026-05-15','物流通知','北堤厂区调整冷藏车进场时间','5 月 20 日起，北堤厂区二号门的进货时段调整为上午 6 时到 10 时。到货车辆请从临港大道进场，空周转箱仍交西侧回收点。成品提货时间不变。'],
+ ['2026-05-09','公司公告','关于北堤厂区夜班用工有关情况的说明','5 月 8 日，洄津新闻向我公司询问北堤夜班临时用工及车辆接送情况。经核实，相关业务由外包单位承接。公司已将掌握的用工和车辆登记情况向有关部门反映，并于今日向采访组作出书面回复。'],
+ ['2026-04-21','产品信息','鲜鱼蓉粥外箱换版，原有货号不变','应社区助餐点的建议，220 克装鲜鱼蓉粥的箱侧增印了品名和装箱数。首批新箱已于 4 月 18 日出库。新旧包装将同时供应一段时间，内盒、规格和订货编号均未调整。'],
+ ['2026-03-26','厂区动态','北堤冷库完成二号月台改造','3 月 25 日上午，第一车去刺鱼柳从新月台装车。改造后，车辆可直接对接库门，货物从库内转到车厢不再经过露天货场。施工期间借用的一号月台恢复原有安排。'],
+ ['2026-02-28','业务通知','春季园所供货恢复按周排单','春季学期开学前，团餐事业部已与各园核对送货地址和验收人员。3 月 2 日起恢复按周排单。小罐鱼泥分园装箱，整箱封签，退换货随次日配送车辆带回。'],
+ ['2026-01-16','厂区动态','海禾职工食堂留住老师傅的鲅鱼丸','食堂这周多了道鲅鱼丸汤。做了三十多年鱼丸的梁师傅今年退休，临走前专门抽了个下午，把挑鱼、刮肉和搅馅的手艺教给两个徒弟。老职工说，还是刚出锅的那一碗最像二厂的味道。']
+]
+function title(zh,en){
+ return `<div class="hhTitle"><h2>${zh}</h2><span>${en}</span></div>`
+}
+function newsRows(count=announcements.length){
+ return `<div class="hhNews">${announcements.slice(0,count).map(([date,type,name,body])=>
+  `<details><summary><time>${date}</time><span>${type}</span><strong>${name}</strong></summary><p>${body}</p></details>`
+ ).join('')}</div>`
+}
+function foodImage(i){
+ const label=i===0?`<div class="hhOilLabel">${hhIcon()}<span>海禾食品</span><b>深海鱼油</b><small>FISH OIL</small><em>60 粒装</em></div>`:''
+ return `<div class="foodImg" role="img" aria-label="${catalogue[i][1]}" style="background-position:${i*50}% center">${label}</div>`
+}
+function selection(){
+ return `<div class="hhGrid">${productInfo.map(([desc,ingredients,pack,storage],i)=>{
+   const [sku,name,group,size,carton,channel]=catalogue[i]
+   return `<article>${foodImage(i)}<h3>${name}</h3><small>${group}　／　${size}</small><p>${desc}</p>
+     <details class="hhSpecs"><summary>产品规格</summary><dl>${[['货号',sku],['配料',ingredients],['包装',pack],['装箱',carton],['保质期',storage],['渠道',channel]].map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl></details>
+    </article>`
+  }).join('')}</div>`
+}
+function products(){
+ const series=Array.from(new Set(catalogue.map(row=>row[2])))
+ return `${selection()}
+ <section class="hhProducts"><h2>供货目录</h2>
+ <form class="hhFilter" id="hhFilter" role="search">
+  <select name="series" aria-label="产品系列"><option value="">全部系列</option>${series.map(k=>`<option>${k}</option>`).join('')}</select>
+  <input name="keyword" type="search" aria-label="品名或货号" placeholder="品名或货号" maxlength="36" autocomplete="off"><button>查询</button>
+ </form>
+ <table class="hhCatalog"><thead><tr><th>货号</th><th>产品名称</th><th>单件规格</th><th>装箱规格</th><th>供货渠道</th></tr></thead>
+ <tbody>${catalogue.map(([sku,name,,size,carton,channel])=>`<tr><td>${sku}</td><td>${name}</td><td>${size}</td><td>${carton}</td><td>${channel}</td></tr>`).join('')}</tbody></table>
+ <p class="hhEmpty" role="status" hidden>未找到符合条件的产品。</p>
+ <p class="hhCaption">以上为常备规格，产品配料和保质期以实物标签为准。团餐定制品按合同约定供货。</p>
+ <h3>园所专供装</h3>
+ <p>鳕鱼蔬菜泥另有幼儿园订制装，瓶盖印有蓝色纸船，按园所分别登记批次。蓝船标包装不进入零售渠道。</p>
+ <p class="hhCaption">供货备案　北堤区教育局　BD-JY-2026-021</p>
+ </section>`
+}
+function filterProducts(form){
+ const query=form.elements.keyword.value.toLowerCase().replace(/[\s-]/g,'')
+ const group=form.elements.series.value
+ let matches=0
+ const rows=document.querySelectorAll('.hhCatalog tbody tr')
+ rows.forEach((row,i)=>{
+  const [sku,name,category]=catalogue[i]
+  const show=(!group||group===category)&&(sku+name).toLowerCase().replace(/-/g,'').includes(query)
+  row.hidden=!show
+  if(show)matches++
+ })
+ document.querySelector('.hhEmpty').hidden=matches!==0
+}
+document.addEventListener('submit',e=>{
+ if(e.target.id!=='hhFilter')return
+ e.preventDefault()
+ filterProducts(e.target)
+})
+document.addEventListener('input',e=>{
+ if(e.target.form?.id==='hhFilter'&&e.target.type==='search'&&!e.target.value)filterProducts(e.target.form)
+})
+document.addEventListener('change',e=>{
+ if(e.target.form?.id==='hhFilter'&&e.target.name==='series')filterProducts(e.target.form)
+})
+function portrait(i){
+ return `<div class="hhFace${i===2?' hhTurn':''}" role="img" aria-label="${identities[i][0]}工作照" style="background-position:${50*i}% 0"></div>`
+}
+function team(){
+ return `<div class="hhGrid hhTeam">${identities.map(([name,role,job],i)=>
+  `<article><button class="plain faceBtn" data-person="${i}" aria-label="${name}个人简历">${portrait(i)}</button><h3>${name} <small>${role}</small></h3><p>${job}</p><button class="plain hhBioBtn" data-person="${i}">个人简历</button></article>`
+ ).join('')}</div>`
+}
+function historyPage(){
  mark('history')
- inside=seaTitle('企业沿革','OUR HISTORY')+`<article class="hhArticle">
- <figure class="hhPhoto"><img src="img/factory.webp" alt="${S.big?'老厂附幼门楣是波纹上的纸船':'二厂旧照局部'}"><figcaption>${S.big?'1983 年秋　洄津市水产二厂附属幼儿园。纸船门徽沿用至今。<br>照片由 洄津市明汀幼儿园 提供，原址北堤旧站西翼。':'1983 年　老厂旧照（局部）<br>海禾食品档案室藏'}</figcaption></figure>
- <h3>一九八三年　北堤建厂初期</h3><p>原市水产二厂与市海洋调查所共同开展海鱼加工试验。同年九月，水产二厂附属幼儿园在旧站西翼开园，首批接收 36 名适龄幼儿。二厂从小罐头车间单独开出一条线，供应园内午餐。</p>
- <h3>一九九八年　改制更名</h3><p>企业正式启用“海禾”品牌，与原厂办园续签定点供餐协议。专用玻璃罐上依旧印着那只小纸船。</p>
- <h3>二〇一二年　老厂更新</h3><p>厂办园迁离北堤。原西翼建筑移交调查所，后由本公司承租。旧物交接登记沿用原有钥匙编号。</p>
- </article>`
- }else if(p==='sea/team'){
- if(S.big)mark('faces')
- inside=seaTitle('管理团队','MANAGEMENT')+`<div class="hhGrid">${identities.map(([n,title,desc],i)=>`<article><button class="plain faceBtn" data-person="${i}" title="查看原图">${portrait(i)}</button><h3>${n} <small>${title}</small></h3><p>${desc}</p></article>`).join('')}</div>`
- }else if(p==='sea/product')inside=seaTitle('产品中心','PRODUCTS')+products()
- else inside=`<div class="hhHero"><div><small>HAIHE FOODS　 /　 洄津 · 北堤</small><h1>从北堤渔港<br>到万家餐桌</h1></div></div><div class="hhBar"><strong>公司动态</strong><span>5 月 9 日　北堤厂区夜班用工情况说明已交洄津新闻采访组。</span></div>`+seaTitle('产品中心','PRODUCTS')+products()
- return `<div class="hh ${S.big?'hhLarge':''}"><div class="hhUpper"><div>洄津海禾食品股份有限公司 <button data-hh="theme">${S.big?'返回标准版':'长辈版'}</button></div></div><header class="hhHead"><div><a href="#sea" class="hhBrand">${hhIcon()}<span>海禾食品<small>HAIHE FOODS</small></span></a><nav>${nav.map(([url,n])=>`<a class="${p===url?'chosen':''}" href="#${url}">${n}</a>`).join('')}</nav></div></header><main>${inside}</main><footer>洄津海禾食品股份有限公司　　洄津市北堤区临港大道 18 号</footer></div>`
+ if(S.big)mark('senior')
+ return `<article class="hhArticle"><figure class="hhPhoto"><img src="img/factory.webp" alt="${S.big?'老厂附幼门楣是波纹上的纸船':'二厂旧照局部'}"><figcaption>${S.big?'1983 年秋　洄津市水产二厂附属幼儿园。纸船门徽沿用至今。<br>照片由洄津市明汀幼儿园提供，原址北堤旧站西翼。':'1983 年　老厂旧照（局部）<br>海禾食品档案室藏'}</figcaption></figure>
+ <h2>1983 年　北堤建厂初期</h2><p>原市水产二厂与市海洋调查所共同开展海鱼加工试验。同年九月，水产二厂附属幼儿园在旧站西翼开园，首批接收 36 名适龄幼儿。二厂从小罐头车间单独开出一条线，供应园内午餐。</p>
+ <h2>1991 年　第一座冷库投用</h2><p>二厂在临港大道建起第一座冷库。过去靠碎冰和木箱短途运送的鱼货，从这一年起开始分级冷冻，发往内陆市场。</p>
+ <h2>1998 年　改制更名</h2><p>企业正式启用“海禾”品牌，与原厂办园续签定点供餐协议。专用玻璃罐上依旧印着那只小纸船。</p>
+ <h2>2012 年　老厂更新</h2><p>厂办园迁离北堤。原西翼建筑移交调查所，后由本公司承租。旧物交接登记沿用原有钥匙编号。</p>
+ <h2>2017 年　团餐事业部成立</h2><p>为配合社区食堂分餐，罐藏车间增设小盒粥品生产线。首批鲜鱼蓉粥由北堤三家社区助餐点试供。</p>
+ <h2>2023 年　厂史资料整理</h2><p>建厂四十周年之际，公司档案室完成首批老照片、试供单及产品商标的整理。部分原件由退休职工及家属捐赠。</p></article>`
+}
+function factory(){
+ return `<article class="hhText"><h2>北堤生产基地</h2><p>海禾北堤厂区位于临港大道，距北堤渔港约两公里。厂区设水产分割、速冻和罐藏三个车间，配有原料库、成品冷库、常温仓和检验室。原料进厂与成品装车分设月台。</p>
+ <svg class="hhWorks" viewBox="0 0 920 162" fill="none" stroke="currentColor" stroke-width="1.6" aria-label="北堤厂区生产车间及装卸月台示意" role="img">
+ <defs><pattern id="hhWindow" width="18" height="17" patternUnits="userSpaceOnUse"><rect x="2" y="2" width="13" height="12" fill="#cee3ea" stroke-width="1"/></pattern><pattern id="hhDoor" width="54" height="5" patternUnits="userSpaceOnUse"><path d="M0 1H54" stroke-width="1"/></pattern></defs>
+ <path d="M0 146H920M30 150H275M650 150H905M18 104V57H113V104M23 57V52H106V57M45 52V39H75V52M54 39V11M51 16H57"/>
+ <path d="M0 136H920" stroke-dasharray="2 5"/>
+ <path d="M28 67H104V99H28Z" fill="url(#hhWindow)"/>
+ <path d="M16 137V92H166V137M9 92H170V87H9ZM118 87V72L131 61H151L164 72V87" fill="#f3fafb"/>
+ <path d="M33 137V108H75V137M87 137V108H130V137" fill="url(#hhDoor)"/>
+ <path d="M166 137V48L306 18L446 48V137Z" fill="#e7f3f8"/><path d="M160 50L306 18L452 50M160 44L306 12L452 44M173 64H438M173 89H438"/>
+ <text x="307" y="52" letter-spacing="8" text-anchor="middle" fill="currentColor" stroke="none" font-size="19">海禾食品</text>
+ <path d="M180 69H430V83H180Z" fill="url(#hhWindow)"/><path d="M188 137V102H241V137M281 137V102H334V137M374 137V102H427V137" fill="url(#hhDoor)"/>
+ <path d="M446 137V70L527 43V70L608 43V70L689 43V70L770 43V70L851 43V137Z" fill="#f3fafb"/>
+ <path d="M451 70H846M451 94H846M527 47V69M608 47V69M689 47V69M770 47V69"/><rect x="460" y="72" width="378" height="12" fill="url(#hhWindow)"/>
+ <path d="M462 137V101H516V137M537 137V101H591V137M612 137V101H666V137M687 137V101H741V137M762 137V101H816V137" fill="url(#hhDoor)"/>
+ <path d="M705 139V92H802V139ZM802 139V105H827L847 125V139Z" fill="white"/><path d="M814 112H825L836 124H814Z" fill="#cee3ea"/><path d="M710 96V134H798V96ZM710 130H798"/><circle cx="723" cy="138" r="8" fill="white"/><circle cx="735" cy="138" r="8" fill="white"/><circle cx="831" cy="138" r="8" fill="white"/>
+ <path d="M868 137V84H905V137M864 84V79H910V84ZM876 93H898V105H876ZM877 137V112H890V137"/>
+ </svg>
+ <h2>车间与产线</h2><dl class="hhList">
+ <dt>水产分割</dt><dd>按订单分选规格。鱼柳、鱼片在分割车间去皮、修整、称重，整块鱼柳和切片分别装盘。团餐订单按每份克重分级。</dd>
+ <dt>速冻车间</dt><dd>单冻线、成型线分别承接虾仁和鱼丸等产品。速冻后按规定规格计量包装，通过金属检测和重量复检，入成品冷库。</dd>
+ <dt>罐藏车间</dt><dd>玻璃罐、金属罐和软包装分线生产。小罐鱼泥采用自动灌装旋盖，粥品按杯、盒和餐饮袋三种包装排产。每班记录封口检查结果。</dd>
+ <dt>鱼油产品</dt><dd>由海禾营养研究室制定原料和包装规格，委托合作工厂加工。品控部按批核对成品检验报告及交货样品，生产单位见瓶身标签。</dd></dl>
+ <h2>批次检验与留样</h2>
+ <p>进货时按批登记供应方、到货日期和原料批号，核对随货单据和外包装。产品出厂前，检验室按品种核查感官、净含量、密封性等项目。留样柜以品种和生产日期分层编号，园所供货另按收货单位登记。</p>
+ <h2>仓储与配送</h2>
+ <p>常温品和速冻品分别配车。速冻订单从封闭月台装车，交货时随车出具温度记录。市区团餐由厂区直配，按线路分拣，回单由调度室逐日归档。</p></article>`
+}
+function service(){
+ return `<article class="hhText"><h2>销售与定制业务</h2>
+ <dl class="hhList"><dt>区域经销</dt><dd>面向商超、便利店及食品批发市场，提供零售装和整箱装。洽谈时请注明拟经营区域、现有网点和仓储条件。速冻品与常温品可分开申请。</dd>
+ <dt>团餐直供</dt><dd>承接洄津市区园所、单位食堂和社区助餐点订单。按周核定品种、规格和送达时间，园所专供产品随货附批次检验单。</dd>
+ <dt>餐饮加工</dt><dd>提供切段、切片和定量分装。可按菜单调整鱼柳的长度、厚度和单袋净重。餐饮大包装与门店小包装分别报价。</dd>
+ <dt>自有品牌代工</dt><dd>承接鱼泥、罐头和速冻水产品加工。双方确认配方、样品及包材版式后安排首批试产。玻璃罐和金属罐按整批起订。</dd></dl>
+ <h2>业务联络</h2>
+ <p>销售部　sales@haihe-food.cn<br>团餐事业部　catering@haihe-food.cn<br>服务时间　周一至周五 08:30 至 17:00</p>
+ <p>来厂提货请提前一个工作日与跟单员确认车牌号、提货单号和到厂时间。临港大道一号门办理访客登记，货运车辆由二号门进出。</p>
+ <h2>售后服务</h2>
+ <p>产品质量、包装及配送问题请联系客户服务部，来信请附产品名称、生产日期、批号及包装照片，便于核实发货记录。</p>
+ <p>客户服务部　service@haihe-food.cn</p></article>`
+}
+function homepage(){
+ return `<div class="hhHero"><div class="hhWrap"><small>HAIHE FOODS　 /　 洄津 · 北堤</small><h1>从北堤渔港<br>到万家餐桌</h1></div></div>
+ <div class="hhWrap hhHome">
+ ${title('海禾产品','PRODUCTS')}${selection()}
+ <div class="hhHomeInfo"><article>${title('关于海禾','ABOUT US')}
+ <p>洄津海禾食品股份有限公司的前身是市水产二厂。1983 年，厂里在北堤试制出第一批小罐鱼泥。今天，海禾的产品涵盖水产罐头、速冻水产、海洋营养食品和方便粥品，除商超零售外，也为学校、社区食堂及连锁餐饮企业提供加工和配送服务。</p></article>
+ <section>${title('公司动态','NEWS')}${newsRows(3)}</section></div></div>`
+}
+function sea(p){
+ const sections={'sea/history':historyPage,'sea/product':products,'sea/factory':factory,'sea/team':team,'sea/news':newsRows,'sea/service':service}
+ const section=sections[p],name=seaNav.find(([key])=>key===p)?.[1]
+ const inside=section?`<div class="hhBand"><div class="hhWrap"><h1>${name}</h1></div></div><div class="hhWrap hhInner">${section()}</div>`:homepage()
+ return `<div class="hh ${S.big?'hhLarge':''}">
+ <div class="hhUpper"><div class="hhWrap">洄津海禾食品股份有限公司<button data-hh="theme">${S.big?'返回标准版':'长辈版'}</button></div></div>
+ <header class="hhHead"><div class="hhWrap"><a href="#sea" class="hhBrand">${hhIcon()}<span>海禾食品<small>HAIHE FOODS</small></span></a><nav aria-label="海禾食品">${seaNav.map(([key,label])=>`<a ${p===key?'aria-current="page"':''} href="#${key}">${label}</a>`).join('')}</nav></div></header>
+ <main>${inside}</main><footer><div class="hhWrap"><div><b>洄津海禾食品股份有限公司</b><br>洄津市北堤区临港大道 18 号</div>
+ <div>业务咨询　sales@haihe-food.cn<br>工作时间　周一至周五 08:30 至 17:00</div></div></footer></div>`
 }
 function keyView(){
  mark('key')
@@ -106,7 +262,11 @@ document.addEventListener('input',e=>{if(['shiftBar','fadeBar'].includes(e.targe
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-hh],[data-person],[data-line],[data-cardid]');if(!b)return
  const d=b.dataset
- if(d.person){let [n,t,desc]=identities[d.person];popup(n+'　'+t,portrait(d.person)+`<p>${desc}</p><button class="dBtn" data-hh="theme">${S.big?'切回标准版':'切换长辈版'}</button>`);return}
+ if(d.person){
+   const [name,role,job,bio]=identities[d.person]
+   popup(name+'　'+role,`<article class="hhProfile ${S.big?'hhLarge':''}">${portrait(d.person)}<p>${job}</p><p>${bio}</p></article>`)
+   return
+ }
  if(d.line){if(d.line!=='B6')return $id('lineInfo').textContent='该线路暂无临 2716 的签领记录。';S.line='B6';save();render();return}
  if(d.cardid){if(d.cardid!=='19')return $id('fileInfo').textContent=d.cardid==='14'?'水记不符。':'班别与原始记录不符。';S.card='19';save();render();return}
  switch(d.hh){

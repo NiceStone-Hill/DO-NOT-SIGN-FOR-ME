@@ -15,7 +15,7 @@ const legacyRoutes={
 function normalizeRoute(p){
  if(/^hr\/(key|file|guide)$/.test(p))return p.replace('hr/','mail/doc-')
  if(Object.hasOwn(legacyRoutes,p))return legacyRoutes[p]
- return /^(mail|chat|compose|sea|hr|paper|board|garden|archive|atlas|end)(\/[\w-]+)?$/.test(p)?p:'mail/offer'
+ return /^(mail|chat|compose|sea|team|hr|paper|board|garden|archive|atlas|end)(\/[\w-]+)?$/.test(p)?p:'mail/offer'
 }
 // Only the follow-up mail and its attachment are not on the device until delivery.
 function canVisit(p){
@@ -25,6 +25,7 @@ function migrateProgress(){
  if(S.flags['hear-grad-1']||S.flags.home)S.flags.grad=true
  if(S.flags['hear-ship-1'])S.flags.ship=true
  if(S.flags.alerted)S.flags.location=true
+ if(S.draft.items.includes('senior'))S.draft.items=S.draft.items.filter(k=>k!=='senior')
  if(S.flags.signature)S.line='B6'
  if(S.line==='B6')S.flags.signature=true
  if(S.flags['ending-wait'])S.flags.declined=true
