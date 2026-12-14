@@ -1,0 +1,13 @@
+# Publish the playable site and its repository introduction only.
+/*
+!/.gitignore
+!/.github/
+/.github/*
+!/.github/README.md
+!/docs/
+
+.DS_Store
+Thumbs.db
+desktop.ini
+.env
+.env.*

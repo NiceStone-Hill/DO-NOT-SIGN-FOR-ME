@@ -1,0 +1,191 @@
+/* 洄津日报数字报 */
+.rb-site,.bgov-site{min-height:calc(100vh - 34px);background:#fff;color:#26282d;font-size:15px;line-height:1.75}
+.rb-site{--red:#a6221d;--rule:#dedbd8;--song:"STZhongsong","SimSun","Songti SC",serif}
+.rb-wrap{width:min(1130px,93%);margin-inline:auto}
+.rb-site a{color:inherit}
+.rb-site a:hover{color:var(--red)}
+.rb-site h1,.rb-site h2,.rb-site h3,.bgov-site h1,.bgov-site h3{margin:0;color:inherit;line-height:1.5}
+.rb-site p,.bgov-site p{margin:.9em 0}
+.rb-top{background:#f6f6f6;border-bottom:1px solid #ececec;color:#646464;font-size:13px}
+.rb-top .rb-wrap,.rb-meta,.rb-tools,.rb-brand,.rb-find,.rb-nav .rb-wrap{display:flex;align-items:center;gap:10px}
+.rb-top .rb-wrap{justify-content:space-between;min-height:35px}
+.rb-top a+a{padding-left:20px;margin-left:20px;border-left:1px solid #d5d5d5}
+.rb-brand{min-height:110px;gap:22px}
+.rb-brand>a{display:block;font:bold clamp(44px,4.5vw,62px)/1.2 "STXingkai","华文行楷","STKaiti","KaiTi",serif;color:#b41913;letter-spacing:.02em;white-space:nowrap;transform:skewX(-5deg);padding-bottom:.08em}
+.rb-brand>a:hover{text-decoration:none}
+.rb-brand>span{font:normal 23px/1.4 var(--song);padding-left:20px;color:#313437;border-left:1px solid #cdcbc5;letter-spacing:.08em}
+.rb-brand small{display:block;font:11px/1.6 Georgia,serif;color:#746a5a;letter-spacing:.08em}
+.rb-find{margin-left:auto;gap:0;width:min(35%,340px)}
+.rb-find input,.rb-find button{height:38px;font-size:14px;padding:5px 13px;border:1px solid #c9caca;border-radius:0}
+.rb-find input{min-width:0;flex:1;border-right:0}
+.rb-find button{border-color:var(--red);background:var(--red);color:white;white-space:nowrap;padding-inline:26px}
+.rb-find button:hover{background:#871410}
+.rb-nav{background:var(--red);color:white}
+.rb-nav .rb-wrap{gap:0}
+.rb-nav a{text-align:center;font-weight:bold;flex:1;line-height:46px;font-size:16px;white-space:nowrap;letter-spacing:.1em}
+.rb-nav a:hover,.rb-nav a[aria-current]{background:#801813;color:white;text-decoration:none}
+.rb-where{font-size:13px;color:#797979;line-height:1.7;border-bottom:1px solid #ddd;padding:14px 0}
+.rb-grid{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:4%;padding:28px 0 36px}
+.rb-grid article{min-width:0}
+.rb-grid article>header{text-align:center;border-bottom:1px solid #ddd}
+.rb-grid h1{font-size:clamp(25px,2.5vw,36px);font-weight:600;letter-spacing:.025em}
+.rb-meta{justify-content:space-between;color:#727272;font-size:13px;padding:12px 0;flex-wrap:wrap}
+.rb-tools{gap:6px}
+.rb-tools button{border:0;background:transparent;color:#4d5053;font-size:13px;padding:0 4px;border-radius:0}
+.rb-tools button[aria-pressed=true]{color:#a6221d;font-weight:700}
+.rb-tools button:last-child{padding-left:15px;margin-left:4px;border-left:1px solid #ddd}
+.rb-tools button:hover{text-decoration:underline}
+.rb-copy{font-size:18px;line-height:2.04;padding:8px 0}
+.rb-copy[data-text="0"]{font-size:16px}
+.rb-copy[data-text="2"]{font-size:21px}
+.rb-copy a{color:#17598c;text-decoration:underline;text-decoration-color:#9cb3ca;text-underline-offset:.24em}
+.rb-copy>p{text-indent:2em}
+.rb-copy>h3{font-size:1.07em;line-height:1.65;margin:1.2em 0 .6em;font-weight:700}
+.rb-copy .rb-sig{text-align:right}
+.rb-copy figure{display:block;margin:22px auto;width:min(94%,660px)}
+.rb-copy img{display:block;width:100%}
+.rb-copy figcaption{font-size:14px;color:#67686a;text-align:center;line-height:1.8;padding-top:6px}
+.rb-copy .rb-editor{background:#f6f5f1;border-left:3px solid #bba782;margin-top:28px;padding:12px 17px;color:#49443c;font-size:.92em;text-indent:0}
+.rb-copy .rb-action{display:flex;justify-content:center;gap:25px;text-indent:0;flex-wrap:wrap;font-size:.95em}
+.rb-copy .rb-action a:first-child{color:var(--red);font-weight:bold}
+.rb-after{text-align:right;color:#6c6c6c;font-size:14px;padding:16px 0;border-top:1px solid #e4e4e4}
+.rb-aside{display:flex;flex-direction:column;gap:30px}
+.rb-aside h2,.rb-topics h2,.rb-results h2{padding:9px 0 11px;color:var(--red);font-size:19px;border-top:2px solid var(--red);border-bottom:1px solid var(--rule)}
+.rb-aside h2 a{float:right;font-size:14px;font-weight:normal;color:#686868;margin-top:4px}
+.rb-aside ol{list-style:none;margin:0;padding:0}
+.rb-aside li{display:grid;grid-template-columns:1.5em 1fr;padding:.8em 0;border-bottom:1px dotted var(--rule)}
+.rb-aside li b{font:bold 17px/1.6 Georgia,serif;color:#a3a3a3}
+.rb-aside li:nth-child(-n+3) b{color:var(--red)}
+.rb-aside img{width:100%;aspect-ratio:1.72;object-fit:cover;display:block;margin:12px 0 8px}
+.rb-service{display:grid;grid-template-columns:1fr 1fr;gap:.5em;margin-top:10px}
+.rb-foot{margin-top:15px;padding:16px 0 20px;text-align:center;border-top:2px solid #c8c7c3;color:#767676;font-size:13px}
+.rb-foot p{margin:6px 0}
+.rb-foot a{color:#434343}
+.rb-lead{margin-top:24px}
+.rb-lead>a{display:block;position:relative;isolation:isolate;color:white;background:#243948}
+.rb-lead>a:hover{color:white}
+.rb-lead img{width:100%;min-height:220px;max-height:342px;object-fit:cover;object-position:80% 45%;display:block}
+.rb-lead span{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:24px 32px;background:linear-gradient(transparent 38%,#041524ca);text-shadow:0 1px 5px #08253766}
+.rb-lead strong{font-size:clamp(23px,2.4vw,35px);letter-spacing:.04em;line-height:1.42;text-wrap:balance}
+.rb-lead small{font-size:14px;letter-spacing:.08em;margin-bottom:.4em}
+.rb-topics section+section{margin-top:29px}
+.rb-topics h3,.rb-results h3{font-size:22px;font-weight:bold;margin-top:15px}
+.rb-topics p,.rb-result p{color:#5c6064;font-size:16px;margin:.65em 0}
+.rb-profile{display:grid;grid-template-columns:33% 1fr;gap:25px;margin-top:16px}
+.rb-profile img{width:100%;height:auto;display:block}
+.rb-profile h3{margin-top:0}
+.rb-result{border-bottom:1px solid var(--rule);padding:18px 0 10px}
+.rb-result small{color:#6b6865;font-size:13px}
+.rb-result h3{margin-top:5px}
+.rb-stub,.rb-slip{font:normal 16px/1.8 "SimSun",serif;background:#f2eddd;color:#493e31}
+.rb-stub{margin:26px auto;max-width:365px;text-align:center;padding:13px 8px;border-block:1px dashed #bcab8e;transform:rotate(-.8deg)}
+.rb-stub>*{display:block}
+.rb-stub b{font-size:19px}
+.rb-stub small{font:13px/1.5 sans-serif;color:#756c5d;border-top:1px solid #c6baa2;margin-top:6px;padding-top:6px}
+.rb-inset{background:#f6f6f6;font-size:.95em;padding:8px 16px}
+.rb-inset summary,.bgov-file summary{cursor:pointer;color:#17598c}
+.rb-inset summary:hover,.bgov-file summary:hover{text-decoration:underline}
+.rb-slip{margin:15px auto 25px;display:block;width:min(95%,480px);padding:20px;outline:1px solid #c2b89f;outline-offset:-5px;box-shadow:1px 3px 6px #5036001c;text-align:center}
+.rb-slip small{display:block;text-align:right;font-size:.85em}
+.rb-slip strong{font-size:20px;letter-spacing:.08em}
+.rb-slip table,.bgov-file table{border-collapse:collapse;width:100%;font-size:inherit;margin-top:14px}
+.rb-slip td,.rb-slip th,.bgov-file td,.bgov-file th{padding:7px 12px;border:1px solid #a89f8d;text-align:left;font-weight:400}
+.rb-slip th,.bgov-file th{white-space:nowrap}
+.rb-slip p{font:20px/1.7 "STKaiti","KaiTi",serif;color:#343f51;margin:10px 0 0;transform:rotate(-1deg)}
+
+/* 北堤区教育局 */
+.bgov-site{color:#252f39;font-family:"Microsoft YaHei","PingFang SC",sans-serif}
+.bgov-wrap{width:min(1050px,92%);margin-inline:auto}
+.bgov-utility{background:#f1f2f5;border-bottom:1px solid #d7dfe6;color:#5b6977;font-size:13px}
+.bgov-utility>div{min-height:35px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.bgov-utility a{white-space:nowrap}
+.bgov-banner{background:linear-gradient(96deg,#04529c 1%,#0865acfa 26%,#1175b7b0 62%,#245f8d45),url("img/coast.webp") 94% 24%/cover;min-height:156px;display:flex;align-items:center;color:#fff;border-bottom:5px solid #044687}
+.bgov-banner strong{font-size:clamp(24px,3.1vw,42px);line-height:1.5;letter-spacing:.04em;text-shadow:0 2px 3px #09355780}
+.bgov-banner span{font-size:24px;margin-left:24px;border-left:1px solid #c8ddefb8;padding-left:24px;white-space:nowrap}
+.bgov-loc{font-size:14px;line-height:1.7;border-bottom:1px solid #d8e0e5;color:#637182;padding:15px 0}
+.bgov-fields{display:grid;grid-template-columns:1fr 1fr;gap:5px 20px;padding:16px 28px;background:#f5f8fc;border:1px solid #dbe4f0;margin:26px 0;font-size:15px}
+.bgov-fields div{display:grid;grid-template-columns:7em 1fr}
+.bgov-fields dd{margin:0}
+.bgov-fields dt{color:#526980}
+.bgov-site article{padding-bottom:42px}
+.bgov-site h1{text-align:center;color:#143966;font-size:clamp(24px,2.1vw,32px);margin:30px 0 12px}
+.bgov-site .rb-meta{padding:10px 20px;border-block:1px solid #e1e8f0}
+.bgov-site .rb-tools button[aria-pressed=true]{color:#195182}
+.bgov-site .rb-copy{width:92%;margin:auto}
+.bgov-site .rb-copy>p:first-child{text-indent:0}
+.bgov-site .rb-copy h3{text-indent:2em}
+.bgov-sign{text-align:right;margin:26px 0}
+.bgov-file{margin:0 0 16px;line-height:1.7;font-size:.95em}
+.bgov-file summary{text-decoration:underline}
+.bgov-file th,.bgov-file td{border-color:#d5e2ee;padding:8px 20px;font-size:16px}
+.bgov-file th{background:#f3f7fb;color:#405e73;width:22%}
+.bgov-links{border-top:1px solid #dce5ee;padding-top:14px;color:#596e83}
+.bgov-site footer{background:#f4f6f8;border-top:4px solid #0755a0;text-align:center;padding:26px 0;font-size:14px;color:#526073}
+@media(max-width:930px){
+  .rb-grid{grid-template-columns:minmax(0,1fr) 230px;gap:3%}
+  .rb-brand{min-height:92px}
+  .rb-nav a{font-size:15px}
+  .rb-aside{font-size:14px}
+  .rb-grid .rb-meta{justify-content:center}
+  .rb-copy{font-size:17px}
+  .bgov-fields{font-size:14px;padding:14px}
+  .rb-profile{display:block}
+  .rb-profile img{margin:12px 0}
+}
+@media(max-width:760px){
+  .rb-grid{display:block;padding-top:20px}
+  .rb-aside{margin-top:25px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .rb-aside section:last-child{grid-column:1/-1}
+  .rb-service{display:flex;flex-wrap:wrap;justify-content:space-between}
+  .rb-brand{gap:13px}
+  .rb-brand>span{font-size:19px;padding-left:12px}
+  .rb-find button{padding-inline:12px}
+  .rb-top a+a{padding-left:10px;margin-left:10px}
+  .rb-nav a{letter-spacing:0}
+  .rb-lead span{padding:17px}
+  .bgov-site .rb-copy{width:100%}
+  .bgov-banner{min-height:116px}
+  .bgov-banner span{font-size:18px;margin-left:15px;padding-left:15px}
+}
+@media(max-width:590px){
+  .rb-brand{flex-wrap:wrap;gap:7px 13px;padding:10px 0}
+  .rb-top .rb-wrap{font-size:12px;line-height:1.55;gap:6px;flex-wrap:wrap;padding:4px 0}
+  .rb-top a+a{padding-left:6px;margin-left:6px}
+  .rb-top span{font-size:11px}
+  .rb-brand>a{font-size:39px}
+  .rb-brand small{font-size:10px}
+  .rb-find{flex-basis:100%}
+  .rb-find button,.rb-find input{height:34px}
+  .rb-nav .rb-wrap{display:grid;grid-template-columns:1fr 1fr 1fr 1.08fr}
+  .rb-nav a{line-height:35px;font-size:14px}
+  .rb-nav a:last-child{grid-column:3/-1}
+  .rb-where{padding:10px 0;font-size:12px}
+  .rb-copy{font-size:16px;line-height:1.95}
+  .rb-copy[data-text="0"]{font-size:14px}
+  .rb-copy[data-text="2"]{font-size:19px}
+  .rb-site .rb-action{gap:8px 15px}
+  .rb-aside{display:block}
+  .rb-aside section+section{margin-top:22px}
+  .rb-aside img{max-width:360px}
+  .rb-inset{padding:8px 12px}
+  .rb-slip{font-size:14px;padding:13px;width:100%}
+  .rb-slip td,.rb-slip th{padding:6px}
+  .rb-slip strong,.rb-slip p{font-size:16px}
+  .rb-lead img{min-height:195px;object-position:86% 50%}
+  .rb-grid h1{font-size:24px}
+  .rb-topics h3,.rb-results h3{font-size:19px}
+  .rb-copy figure{width:100%}
+  .bgov-banner span{display:block;border:none;padding:0;margin:2px 0 0;font-size:16px;letter-spacing:.15em}
+  .bgov-loc,.bgov-utility{font-size:12px}
+  .bgov-fields{display:block;margin-top:16px}
+  .bgov-site .rb-meta{padding:10px 0;justify-content:center}
+  .bgov-file th,.bgov-file td{font-size:14px;padding:7px}
+  .bgov-site footer span{display:block}
+}
+@media print{
+  .rb-site .rb-top,.rb-site .rb-nav,.rb-site .rb-find,.rb-site .rb-aside,.rb-tools,.rb-where,.rb-action,.bgov-utility,.bgov-loc,.bgov-links{display:none!important}
+  .rb-grid{display:block}
+  .rb-site .rb-wrap,.bgov-site .bgov-wrap{width:100%}
+  .bgov-site .bgov-banner{background:none;color:black;min-height:90px}
+  .rb-slip,.rb-copy figure,.rb-copy table,.rb-stub{break-inside:avoid}
+}
