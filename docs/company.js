@@ -177,7 +177,13 @@ function sea(p){
  const section=sections[p],name=seaNav.find(([key])=>key===p)?.[1]
  const inside=section?`<div class="hhBand"><div class="hhWrap"><h1>${name}</h1></div></div><div class="hhWrap hhInner">${section()}</div>`:homepage()
  return `<div class="hh ${S.big?'hhLarge':''}">
- <div class="hhUpper"><div class="hhWrap">洄津海禾食品股份有限公司<button data-hh="theme">${S.big?'返回标准版':'长辈版'}</button></div></div>
+ <div class="hhUpper"><div class="hhWrap">
+  <span>洄津海禾食品<span class="hhSuffix">股份有限公司</span></span>
+  <div class="hhTools">
+   <a href="#team" title="海禾协作 · 员工办公平台">${ic('UserRound')}员工登录</a>
+   <button data-hh="theme">${S.big?'返回标准版':'长辈版'}</button>
+  </div>
+ </div></div>
  <header class="hhHead"><div class="hhWrap"><a href="#sea" class="hhBrand">${hhIcon()}<span>海禾食品<small>HAIHE FOODS</small></span></a><nav aria-label="海禾食品">${seaNav.map(([key,label])=>`<a ${p===key?'aria-current="page"':''} href="#${key}">${label}</a>`).join('')}</nav></div></header>
  <main>${inside}</main><footer><div class="hhWrap"><div><b>洄津海禾食品股份有限公司</b><br>洄津市北堤区临港大道 18 号</div>
  <div>业务咨询　sales@haihe-food.cn<br>工作时间　周一至周五 08:30 至 17:00</div></div></footer></div>`

@@ -4,6 +4,9 @@
 .hhUpper{background:#eff4f6;border-bottom:1px solid #e2e8ec;color:#516672;font-size:.82em}
 .hhUpper>div,.hhHead>div,.hh footer .hhWrap{display:flex;align-items:center;justify-content:space-between;gap:14px}
 .hhUpper>div{min-height:36px}
+.hhTools{display:flex;align-items:center;gap:clamp(12px,2vw,24px);white-space:nowrap}
+.hhTools a{display:inline-flex;align-items:center;gap:5px;min-height:36px;color:var(--ocean);text-decoration:none}
+.hhUpper .hhTools a:hover{text-decoration:underline;text-underline-offset:3px}
 .hhUpper button{border:0;background:#bd5a0b;color:white;padding:2px 14px;white-space:nowrap}
 .hhUpper button:hover{background:#9e4f12}
 .hhHead{border-bottom:3px solid var(--ocean)}
@@ -152,6 +155,9 @@
  .hhList{display:block}
  .hhList dt{padding:6px 12px}
  .hhList dd{padding:8px 0 14px;border-top:0}
+}
+@media(max-width:420px){
+ .hhSuffix{display:none}
 }
 @media(max-width:380px){
  .hhLarge .hhHead nav a{font-size:16px;padding-inline:2px}
