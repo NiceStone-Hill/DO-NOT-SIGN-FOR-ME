@@ -1,6 +1,6 @@
 # 请勿代签 · DO NOT SIGN FOR ME
 
-一封录用信，两份附件。打开沈沐清的学生邮箱，从第二份附件开始调查。
+沈沐清收到一封免面试的录用信。六周前，她的表姐在同一家公司上夜班时失联了。
 
 **[在线试玩](https://nicestone-hill.github.io/DO-NOT-SIGN-FOR-ME/)**
 

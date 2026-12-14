@@ -96,8 +96,6 @@
       ]]
     ]}
   };
-  // Shared cue windows let transcription staff compare the exact same passage.
-  const segments={pen:[19,27],ship:[5,11],grad:[8,14],night:[0,7]};
   const svg = d => '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>';
   const start = svg('<path fill="currentColor" d="M6 4 20 12 6 20Z"/>');
   const pause = svg('<path stroke-width="4" d="M8 5v14M16 5v14"/>');
@@ -123,7 +121,7 @@
     if(!t)return '';
     const channels=t.tracks.length===1?'':'<div class="tp-tracks" role="group" aria-label="切换声道">'+t.tracks.map((tr,i)=>'<button type="button" data-trk="'+i+'" aria-pressed="'+(i===0)+'">'+tr[1]+'</button>').join('')+'</div>';
     const time=clock(t.offset||0)+' / '+clock((t.offset||0)+t.length);
-    const loop=segments[id]?'<button type="button" class="tp-loop" aria-pressed="false"><span>循环试听</span> '+segments[id].map(v=>clock(v+(t.offset||0))).join('–')+'</button>':'';
+    const loop='<button type="button" class="tp-loop" aria-pressed="false"><span>循环播放</span></button>';
     return '<div class="hj-rec" role="group" data-tape="'+id+'" data-chan="0" aria-label="'+t.title+'">'+
       '<audio preload="metadata" src="audio/'+t.tracks[0][0]+'.mp3"></audio>'+
       '<div class="tp-top"><strong>'+t.title+'</strong><span class="tp-time">'+time+'</span></div>'+channels+
@@ -135,7 +133,7 @@
         '<button type="button" class="tp-mute" aria-label="静音" title="静音">'+loud+'</button>'+
         '<select aria-label="播放速度" title="播放速度"><option value=".5">0.5×</option><option value=".75">0.75×</option><option selected value="1">1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select>'+
       '</div>'+
-      '<div class="tp-live"><div class="tp-display" role="status">'+(t.tracks.length>1?'可切换声道，同一时间对照听。':'拖动波形可以定位。')+'</div>'+loop+'</div>'+
+      '<div class="tp-live"><div class="tp-display" role="status">'+t.tracks[0][1]+'</div>'+loop+'</div>'+
       '<details class="tp-book"><summary>查看文字稿</summary><div class="tp-lines">'+cues(t,0)+'</div></details>'+
     '</div>';
   };
@@ -160,7 +158,7 @@
     const i=rows.reduce((cur,item,j)=>item[0]<=at?j:cur,0);
     const line=rows[i][1]+'　'+rows[i][2];
     const box=find(root,'.tp-display');
-    const value=playing===false&&at>=t.length-.12?'播放结束。可点文字稿中的任意一行重听。':line;
+    const value=playing===false&&at>=t.length-.12?'播放结束':line;
     if(box.textContent!==value)box.textContent=value;
     if(root.dataset.cue!==''+i){
       root.dataset.cue=i;
@@ -186,20 +184,15 @@
   function jump(root,at){
     const media=find(root,'audio');
     const target=Math.min(at,tapes[root.dataset.tape].length-.02);
-    const segment=segments[root.dataset.tape];
-    if(segment&&(at<segment[0]||at>=segment[1]))loopState(root,false);
     media.currentTime=target;
     display(root,target,true);
   }
   function loopState(root,on){
     const button=find(root,'.tp-loop');
     if(!button)return;
-    root.classList.toggle('tp-looping',on);
+    find(root,'audio').loop=on;
     button.setAttribute('aria-pressed',String(on));
-    find(button,'span').textContent=on?'停止循环':'循环试听';
-    const t=tapes[root.dataset.tape], [a,b]=segments[root.dataset.tape];
-    root.style.setProperty('--loop-a',a/t.length*100+'%');
-    root.style.setProperty('--loop-b',b/t.length*100+'%');
+    find(button,'span').textContent=on?'停止循环':'循环播放';
   }
   function channel(root,target){
     if(target===+root.dataset.chan)return;
@@ -218,7 +211,7 @@
     media.load();
     jump(root,at);
     if(playing)startPlay(root);
-    else if(!at)find(root,'.tp-display').textContent='已切换至'+info[1]+'，点播放试听。';
+    else if(!at)find(root,'.tp-display').textContent=info[1];
   }
   document.addEventListener('click',e=>{
     const b=e.target.closest('.hj-rec button');
@@ -234,9 +227,7 @@
     }else if(b.classList.contains('tp-replay')){
       jump(root,0);startPlay(root);
     }else if(b.classList.contains('tp-loop')){
-      const on=!root.classList.contains('tp-looping');
-      loopState(root,on);
-      if(on){jump(root,segments[root.dataset.tape][0]);startPlay(root)}
+      loopState(root,!a.loop);
     }else if(b.classList.contains('tp-mute')){
       a.muted=!a.muted;
       icon(root,'.tp-mute',a.muted?muted:loud,a.muted?'取消静音':'静音');
@@ -267,10 +258,6 @@
       if((event==='pause'||event==='ended')&&a.paused){
         icon(root,'.tp-play',start,'播放');
         if(active===a)active=null;
-      }
-      if(event==='timeupdate'&&!a.paused&&root.classList.contains('tp-looping')){
-        const [from,to]=segments[root.dataset.tape];
-        if(a.currentTime>=to)a.currentTime=from;
       }
       if(a.readyState>=1&&(a.currentTime>0||!a.paused))display(root,a.currentTime,!a.paused);
     },true);

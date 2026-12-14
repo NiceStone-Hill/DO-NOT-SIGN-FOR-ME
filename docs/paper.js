@@ -1,7 +1,6 @@
 /* 洄津日报 · 地方新闻、读者来信、旧报和北堤区教育公开件 */
 (() => {
   'use strict';
-  const contact = '<a href="#compose" data-to="press">给陶记者写信</a>';
   const noticeTitle = '关于公布明汀幼儿园春季学期膳食供货单位的通知';
   const photo = (src, alt) => `<figure><img src="img/${src}.webp" alt="${alt}"><figcaption>${alt}</figcaption></figure>`;
   const bill = `<section class="rb-slip">
@@ -14,76 +13,47 @@
   </section>`;
   const news = {
     coast: {
-      title:'老港区滨海步道东段今起重新开放', date:'2026-05-18', section:'本地', edition:'01 版', by:'本报记者　方琳',
-      deck:'新铺的木栈道与南栈桥相接。往返两地的周末小巴将增加两班。', image:'coast',
-      html:`<p>本报讯　从滨港广场沿海边往东走，原先绕行的铁皮围挡昨天傍晚拆了。修整两个多月的滨海步道东段今天起开放。清早，头一批来散步的市民又在转弯处看到了白塔。</p>
-        ${photo('coast','从步道东端回望白塔。本报记者　方琳　摄')}
-        <p>“我每天走到这儿刚好四千步，跟卖报的老邵换个班。”住在泊园里的褚师傅说，冬天收起来的石桌也摆回来了，棋盘上的线还留着大半。</p>
-        <p>公交部门介绍，滨港广场到南栈桥的周末小巴将增开晚间六点半、七点半两个车次。原站名和候车位置不变。</p>
-        <p>沿线设施位置见<a href="#atlas">洄津城市地图</a>。</p>`
+      title:'北堤滨海步道东段恢复通行', date:'2026-05-18', section:'本地', edition:'01 版', by:'本报记者　方琳',
+      deck:'原水听站以东一段已完成整修。往白塔方向走，仍需从站房北侧绕行。', image:'coast',
+      html:`<p>本报讯（记者 方琳）昨日下午，记者在北堤老港区看到，滨海步道东段的施工围挡已基本拆除。区园林养护中心负责人介绍，东段今天起恢复通行。</p>
+        ${photo('coast','从滨海步道东段望向白塔。方琳 摄')}
+        <p>这次整修的是原水听站至南栈桥一段。此前有市民反映，靠海一侧的木板有几处踩上去会翘起来。记者沿步道往东走，几段颜色较浅的新木板看得很清楚，临海一侧也加装了扶手。</p>
+        <p>有市民问，能否穿过原水听站的院子直接走到白塔？养护中心工作人员表示，站房目前仍有单位在用，院门不对外开放。去白塔的行人可从北侧两棵杨树旁的小路绕行。</p>`
     },
     people: {
-      title:'四十年后，他们还记得各自的柜号', date:'2026-05-15', section:'人物', edition:'06 版', by:'本报记者　乔安',
-      deck:'明汀幼儿园首届毕业四十周年纪念册付印前，记者找到了第一届的四个孩子。', image:'factory',
-      html:`<p>顾老师把一张黑白照片寄到报社，叮嘱我们按座次排版。记者拆开信封一看，屋里只有一排小柜子，照片上一个人也没有。老人笑了，“你把它翻过来呀。”</p>
-        <p>四十年前，洄津市水产二厂附属幼儿园第一届实验班，入园三十六人，毕业四人。现在它叫<a href="#garden/history">明汀幼儿园</a>。每年六月，办完家庭复评，再由园方核定续读名单。</p>
-        ${photo('factory','八十年代的二厂附幼。楼前铁架子是厂里两名钳工焊的。顾老师供图')}
-        <h3>07 号　汪海宁　海禾食品董事长</h3>
-        <p>“我家的柜子上是鲸。我妈说我第一天上学，非要把那头鲸也带回家。”采访结束后，他让办公室送来一联泛黄的试供单。汪海宁说，<a href="#sea/history">二厂改制为海禾</a>以后，给园里送午饭的车没停过。</p>
-        <details class="rb-inset"><summary>资料原件　1983 年首批鱼泥试供单（文字整理）</summary>${bill}<p>附　<a href="#paper/notice">本学期膳食供货单位公示</a></p></details>
-        <h3>02 号　何清　北堤区教育局副局长</h3>
-        <p>“我那格画了条帆船。家长进屋那天，我们几个小的在外头趴窗台。老师把帘子一拉，我妈待了快一个钟头才出来。她还以为自己答错了，路上很不高兴。”</p>
-        <h3>11 号　高泽　市公安局北堤分局副局长</h3>
-        <p>高泽通过办公室确认了自己的星星柜签。近日，他还就<a href="#paper/missing">北堤夜班人员失联一事</a>回答了本报提问。</p>
-        <h3>04 号　林渊　市海洋调查所副所长</h3>
-        <p>林渊的柜签上有只贝壳。他指给记者看那年典礼的录音盒，“一根线进礼堂，另一根线走地下。老设备就这么接，数字化的时候两路都留着了。”</p>
-        <p>本月开放日期间，调查所将这盒<a href="#archive/grad">毕业典礼原带</a>和<a href="#archive/ship">“归汛”号的返航录音</a>一并放进了线上声档馆。</p>
-        <p class="rb-editor">编后　原照和首届家庭复评票已由园方整理上网，见<a href="#garden/album">毕业纪念册</a>、<a href="#garden/vote">亲子默契实验</a>。欢迎当年的小朋友来信补充。</p>`
-    },
-    letters: {
-      title:'西翼那扇小窗，饭点从来不开', date:'2026-05-12', section:'读者来信', edition:'05 版', by:'北堤读者　老齐',
-      deck:'我在二厂跑过三年送饭的车。前几日看了报上的寻人消息，想起一件旧事。', image:'classroom',
-      html:`<p>吴编辑：</p>
-        <p>你们上回登了<a href="#paper/missing">找夜班车的信</a>。我眼花，那半截小票拿放大镜才看清。这车我认不出，老房子我熟。八三年秋，我就在食堂给那帮小的送饭。</p>
-        <p>有个地方，你们再去时不妨问问。西翼一楼有两扇打饭的小窗，一扇归厨房管，一扇打饭的时候从来不开。饭车收走，孩子睡了，里头才递过来个小碗。上面一张小纸条，写着柜号。</p>
-        <p>我老伴当时管洗碗。她说，纸条背面有时还写着梦。梦见妈妈买了双红鞋，梦见家里那只猫没回来。那会儿我还说，人家这个幼儿园舍得花工夫，连娃儿做什么梦都记。</p>
-        <p>她说老齐你听岔了。她在小窗下听见那些话的时候，孩子们都没醒。小窗那头是个水池子。</p>
-        <p>我没进去过。那边的旧房子要是还在，你们看看西头数过来那排窗户，靠着两棵杨树的就是。</p>
-        <p class="rb-sig">老齐　五月十日</p>
-        <p class="rb-editor">编者注　此信有删节。信中提到的西翼，见<a href="#archive/plan">原园舍移交资料</a>。另有读者问及送饭单据，可查阅<a href="#paper/people">汪海宁先生提供的试供单</a>。</p>`
+      title:'一张迟到四十年的毕业照', date:'2026-05-15', section:'人物', edition:'06 版', by:'本报记者　乔安',
+      deck:'名册上有36个名字，毕业那天，来领胸针的却只有4个孩子。顾老师找了他们四十年，想补拍一张合影。', image:'classroom',
+      html:`<p>“你们报社有没有人会修照片？人能给添进去吗？”</p>
+        <p>上周，家住北堤的顾老师带着一张老照片来到报社。照片里有桌椅、玩具，桌上还搁着一只纸船。老人想添进去的，是她教的第一届学生。</p>
+        ${photo('classroom','1986年7月，毕业典礼散场后的教室。顾老师供图')}
+        <p>1983年秋，市水产二厂办起了附属幼儿园，也就是如今的明汀幼儿园。顾老师从厂工会调过去，带了36个孩子。三年后，班里只剩下4个人。</p>
+        <p>“毕业那天说好了，一家一家拍完，再凑一块儿拍。等我领着师傅上楼，家长早把小人儿接走了。”顾老师舍不得浪费最后一张底片，就让师傅照了间空教室。</p>
+        <h3>“我妈比我还怕去幼儿园”</h3>
+        <p>我们先找到了照片背面排在第二位的“小清”。何清现在是北堤区教育局副局长。拿到照片，她一眼就认出了靠窗那排柜子。</p>
+        <p>“我那格贴的是帆船。进园前家长得去谈一回，后来每年还得去。我妈比我还怕去幼儿园。”何清说，有一年，老师让母亲隔着帘子听两段录音，问哪段是女儿的声音。“她说两段都像。回来路上她一直问我，下午到底讲了些什么。”</p>
+        <p>另外32个孩子后来去了哪儿？顾老师拿出当年的花名册，有的名字旁写着“转园”，余下大多只注了一个“退”字。谁家为什么要退，她说，当时的手续都由厂里办，她也不清楚。</p>
+        <h3>一只纸船，折了四十年</h3>
+        <p>“这儿得再往里窝一下，不然一放水里就散了。”在海禾食品的会议室，董事长汪海宁撕下半页台历，几下折出一只小船。他说，那天4个人凑在一起，挑了一只折得最好的留给顾老师。</p>
+        <p>二厂后来改制为海禾食品。汪海宁说，每天一早往园里送鱼泥的那趟车，到今天还在跑。</p>
+        <details class="rb-inset"><summary>汪海宁提供的首批试供单（节录）</summary>${bill}</details>
+        <p>余下两人，一位是市公安局北堤分局副局长高泽，另一位是市海洋调查所副所长林渊。高泽在电话里约了周日回园。林渊托人先给顾老师送去了一件东西。</p>
+        <p>“一开头是我在叫七号上台。汪海宁那孩子，领奖的时候还说了声‘谢谢妈妈’。”顾老师说，听到这儿，她把带子倒回去，又听了一遍。</p>
+        <p>这段录音是调查所整理旧磁带时找到的。洄津海洋声档馆这次公布的录音目录里，《二厂附幼首届毕业典礼》排在“归汛”号返航录音后面。</p>
+        <p>昨天傍晚，顾老师给记者打来电话，说照片不用修了。“你们礼拜天带上相机来，给我们几个拍张新的吧。”</p>`
     },
     missing: {
-      title:'三家人想找同一趟夜班车', date:'2026-05-08', section:'社会', edition:'03 版', by:'本报读者部　吴编辑　联合采访　陶记者',
-      deck:'一名海禾职工和两名日结工先后失联。三户人家拿来的小票上，都有一行“北堤听录，B6 线”。',
-      html:`<p>“你别给她打，打了也没人接。你帮我打听打听，那辆车到底在哪儿停。”昨天上午，在本报读者接待室，江女士把女儿留下的最后一封邮件读了两遍。</p>
-        <p>4 月 6 日晚，26 岁的江澄跟家里说，接了一单听录音的活儿。“群里说八个钟头，天亮结一千六。她走得急，晚饭都没吃。”21 时 48 分，她给在外地读大学的表妹转发了派工单。这以后，家里再没联系上她。</p>
-        <h3>一个是正式工，两个是临工</h3>
-        <p>这一个月里，另有两户人家找到报社。失联的赵师傅是洄津海禾食品股份有限公司档案室职工，小许同江澄一样，在网上接日结。三人出门的日子不同，家属留下的车票上，却都有同一行铅印小字。</p>
-        <div class="rb-stub"><b>北堤听录　　B6 线</b><span>21:40　　上车联　　　随车供餐</span><small>家属提供的接驳凭单节录　·　4 月 6 日</small></div>
-        <p>记者向公交公司查询，这条线属于用工单位自行安排的接送车。两名临工接活的地方，是一个叫<a href="#board/work">“当晚结”的短工论坛</a>。记者找到其中一条招工帖，工资、上下班时间和家属所述基本一致，页面已编辑过多次。</p>
-        <h3>下车的地方仍未确认</h3>
-        <p>北堤分局副局长高泽接受采访时表示，三人并非同一单位的职工，已分别登记，相关情况还在核实。海禾方面回复，公司夜间听录工作由服务单位安排，目前仍按月收到签领记录。</p>
-        <p>“我没问她领没领过东西。”江女士说，“我就想知道，谁见着她本人了？”</p>
-        <details class="rb-inset"><summary>5 月 9 日增补　海禾《关于北堤外包用工情况的说明》</summary><p>我公司北堤旧址声像资料整理业务由外包服务单位承办。日结人员的接送、考勤、薪酬按服务单位管理办法执行。公司仅保留老厂钥匙及周转房领用记录，历史签单可由交接双方凭线路编号至<a href="#hr/check">交接异议受理页</a>调取。</p><p class="rb-sig">洄津海禾食品股份有限公司</p></details>
-        <aside class="rb-editor"><b>征集线索</b>　如果您坐过 B6 线，或保留了能确认下车地点的照片、签领单、未剪辑的现场录音，请与参加联合采访的省报驻站陶记者联系，注明“北堤听录”。请勿独自前往。</aside>
-        <p class="rb-action">${contact}<a href="#mail/jiang">在本机邮箱中查找 B6 派工单</a></p>`
-    },
-    archive: {
-      title:'冰缘归来，甲板上带着一层霜', date:'1981-04-29', section:'旧报', edition:'02 版', by:'本报通讯员　任海',
-      deck:'本市海洋调查所“归汛”号前日靠岸，联测样本已运往北堤。', image:'ship',
-      html:`<p>本报讯　四月二十七日上午，我市海洋调查所“归汛”号完成冰缘联合调查任务返回母港。接船的家属从货场一路跟到码头，走在最前面的一位老人，手上提着还冒热气的铝饭盒。</p>
-        ${photo('ship','“归汛”号在冰缘水域进行采样。调查队供稿')}
-        <p>随船带回的水样已于当日送往北堤，用专车分两趟运完。调查队同志告诉记者，北堤站西翼原有海水池，今年三月起由专人看管，原定夏季举行的游泳表演另择地点。</p>
-        <p>有队员说，船舱里甲板上都是家乡话，临到靠岸时，水听器里竟也有了家乡话。队员们说笑了几句，又赶着去卸船了。</p>
-        <p class="rb-editor">数字化附记　2026 年 4 月 27 日重刊。市海洋调查所同步公开了<a href="#archive/ship">当年返航带及船医手记</a>。后续报道见<a href="#paper/trial">二厂附幼九月开学</a>。</p>`
-    },
-    trial: {
-      title:'水产二厂附幼九月开学', date:'1983-09-02', section:'旧报', edition:'03 版', by:'本报讯',
-      deck:'原北堤站西翼添了小床铺，三十六名幼儿昨日入班。',image:'factory',
-      html:`<p>昨日上午，市水产二厂附属幼儿园在北堤站西翼开学。幼儿园先开一个实验班，接收三十六名职工子女，另设延时托管，便利倒班职工。</p>
-        <p>市海洋调查所将西翼两排房子借给了二厂。原船医和两位随船同志担任保健顾问。食堂每天中午另往园里送一车饭，备有鱼泥等适合幼儿食用的菜品。</p>
-        <p>家长送孩子时，按照图案给孩子认柜门。第一天还找不着柜子的，顾老师就请家长把图描下来带回家。</p>
-        <p class="rb-editor">数字化附记　附幼于 1998 年更名为<a href="#garden/history">明汀幼儿园</a>。附本报今年五月征集的食堂试供单。</p>${bill}`
+      title:'去北堤上夜班后，三人先后失联', date:'2026-05-08', section:'社会', edition:'03 版', by:'本报记者　陶敏　吴晓',
+      deck:'家属提供的三份乘车凭证上都印有“B6”字样，具体下车地点尚未查明。',
+      html:`<p>昨晚9点半，江澄的母亲又到北堤客运站门口站了一会儿。几辆接夜班工人的中巴车开过来，她挨个向司机打听，有没有人跑过B6线。</p>
+        <p>“我不晓得车往哪儿开。她就说了句，早上回来，给我带油条。”女儿那天出门后，至今没有回家。</p>
+        <p>江澄今年26岁。家人提供的聊天记录显示，4月6日晚9点43分，江澄告诉表妹，自己已经上车，随后发来一张派工单和一张领餐回单。9点48分，她又发了条消息，叮嘱表妹别给窗台上的假花浇水。这是家人最后一次收到她的消息。</p>
+        <h3>三张单据上都有“B6”</h3>
+        <p>近一个月，本报读者部还接到两户人家求助。失联的赵师傅在洄津海禾食品股份有限公司档案室上班。另一名失联者小许和江澄一样，都是在网上接的零工。三人上夜班的日期不同，家属保留的乘车凭证上，线路一栏都印着“B6”。</p>
+        <div class="rb-stub"><b>北堤听录　　B6 线</b><span>21:40　　上车联　　　随车供餐</span><small>家属提供的乘车凭证（局部）</small></div>
+        <p>记者在短工论坛“当晚结”上找到了江澄家人所说的帖子。发帖人开出的工钱是每晚1600元，工作内容是听录音。记者按帖子上留的号码拨过去，电话一直无人接听。</p>
+        <p>市公交公司工作人员查询后告诉记者，北堤没有编号为B6的公交线路。客运站方面也表示，站外停靠的企业班车不进站售票，站里查不到行车记录。</p>
+        <p>海禾食品后勤管理处一名工作人员称，夜间录音整理业务已外包，人员接送由承包方负责。记者询问具体工作地点，工作人员表示需要向经办人核实。截至昨晚发稿，记者未收到进一步答复。</p>
+        <p>市公安局北堤分局副局长高泽昨日向记者证实，警方已接到三户家属报案，正在核查三人的去向。</p>`
     },
     notice: {
       title:noticeTitle, date:'2026-02-26',section:'政务公开',edition:'北堤区教育局',by:'学前教育科',
@@ -107,41 +77,36 @@
 
   const route = slug => '#paper' + (slug ? '/' + slug : '');
   const articleLink = slug => `<a href="${route(slug)}">${news[slug].title}</a>`;
-  const nav = [['','首页'], ['coast','本地'], ['missing','社会'], ['people','人物'], ['letters','读者来信'], ['back','旧报查询'], ['notice','政务公开']];
-  const order = ['coast','people','letters','missing','notice','trial','archive'];
+  const nav = [['','首页'], ['coast','本地'], ['missing','社会'], ['people','人物'], ['back','旧报查询'], ['notice','政务公开']];
+  const order = ['coast','people','missing','notice'];
+  const available = slug => slug==='people'?Boolean(S.flags.cabinet):slug==='notice'?Boolean(S.flags.senior):true;
   function header(slug) {
-    const active = ['archive','trial'].includes(slug)?'back':slug;
-    return `<div class="rb-top"><div class="rb-wrap"><span>2026 年 5 月 18 日　星期一</span><div><a href="#paper/back">过往版面</a><a href="#atlas">洄津地图</a>${contact}</div></div></div>
+    const active = slug;
+    return `<div class="rb-top"><div class="rb-wrap"><span>2026 年 5 月 18 日　星期一</span><div><a href="#paper/back">过往版面</a></div></div></div>
       <header class="rb-brand rb-wrap"><a href="#paper">洄津日报</a><span>数字报<small>HUIJIN DAILY</small></span>
         <form class="rb-find" role="search"><input aria-label="查询报刊全文" maxlength="60" name="query" placeholder="标题、正文、作者" type="search" value="${slug==='search'? esc(S.rbQuery || ''):''}"><button>搜索</button></form>
       </header>
-      <nav aria-label="日报栏目" class="rb-nav"><div class="rb-wrap">${nav.map(([k,title]) => `<a href="${route(k)}"${active===k?' aria-current="page"':''}>${title}</a>`).join('')}</div></nav>`;
+      <nav aria-label="日报栏目" class="rb-nav"><div class="rb-wrap">${nav.filter(([k])=>available(k)).map(([k,title]) => `<a href="${route(k)}"${active===k?' aria-current="page"':''}>${title}</a>`).join('')}</div></nav>`;
   }
   function footer() {
-    return `<footer class="rb-wrap rb-foot"><p><a href="#paper">洄津日报数字报</a>　｜　<a href="#paper/back">电子报索引</a>　｜　${contact}</p><p>洄津日报社主办　　数字报编辑部制作</p></footer>`;
+    return `<footer class="rb-wrap rb-foot"><p>洄津日报社主办　　数字报编辑部制作</p></footer>`;
   }
-  function aside(exclude = '') {
-    const related = ['missing','people','letters','notice','coast'].filter(k=>k!==exclude).slice(0,4);
-    return `<aside class="rb-aside">
-      <section><h2>本地热读</h2>
-        <ol>${related.map((slug,i)=>`<li><b>${i+1}</b>${articleLink(slug)}</li>`).join('')}</ol></section>
-      <section><h2><a href="#paper/back">往期 ›</a>海港旧影</h2>
-        ${exclude==='archive' ? `<a href="#paper/trial"><img src="img/factory.webp" alt="二厂附幼">1983 年 · 二厂的第一堂课</a>` : `<a href="#paper/archive"><img src="img/ship.webp" alt="冰缘联测船">1981 年 · “归汛”号返航</a>`}
-      </section>
-      <section><h2>读者服务</h2><div class="rb-service"><a href="#atlas">洄津地图</a><a href="#archive">市声档馆</a><a href="#garden/history">旧校名录</a>${contact}</div></section>
-    </aside>`;
+  function aside(exclude=''){
+    const related=order.filter(k=>k!==exclude&&available(k))
+    return `<aside class="rb-aside"><section><h2>本地新闻</h2>
+      <ol>${related.map((slug,i)=>`<li><b>${i+1}</b>${articleLink(slug)}</li>`).join('')}</ol></section></aside>`
   }
   function home() {
     return `<div class="rb-wrap">
       <section class="rb-lead"><a href="#paper/coast"><img src="img/coast.webp" alt="老港区滨海步道眺望白塔"><span><small>今日洄津　／　头版</small><strong>${news.coast.title}</strong></span></a></section>
       <div class="rb-grid">
         <div class="rb-topics"><section><h2>本报追踪</h2><h3>${articleLink('missing')}</h3>
-          <p>${news.missing.deck} <a href="#paper/missing">[全文]</a></p><p>读者来信　${articleLink('letters')}</p>
+          <p>${news.missing.deck} <a href="#paper/missing">[全文]</a></p>
         </section>
-        <section><h2>人物周刊</h2>
-          <div class="rb-profile"><a href="#paper/people"><img src="img/factory.webp" alt="水产二厂附属幼儿园旧址"></a><div><h3>${articleLink('people')}</h3><p>${news.people.deck}</p></div></div>
-        </section>
-        <section><h2>信息公开</h2><p>${articleLink('notice')}</p></section></div>
+        ${available('people') ? `<section><h2>人物周刊</h2>
+          <div class="rb-profile"><a href="#paper/people"><img src="img/classroom.webp" alt="毕业典礼后的教室"></a><div><h3>${articleLink('people')}</h3><p>${news.people.deck}</p></div></div>
+        </section>` : ''}
+        ${available('notice')?`<section><h2>信息公开</h2><p>${articleLink('notice')}</p></section>`:''}</div>
         ${aside()}
       </div></div>`;
   }
@@ -162,7 +127,7 @@
     const q=searching ? String(S.rbQuery || '').trim() : '';
     const normalize = t => t.normalize('NFKC').toLowerCase().replace(/\s+/g,'');
     const keys=q.split(/\s+/g).map(normalize);
-    const list=order.filter(key=>{
+    const list=order.filter(available).filter(key=>{
       const n = news[key];
       const hay=normalize(Object.values(n).join(' ').replace(/<[^>]*>/g,''));
       return keys.every(s=>hay.includes(s));
@@ -172,7 +137,7 @@
         ${list.length ? list.map(slug=>{
           const n=news[slug];
           return `<div class="rb-result"><small>${n.date}　${n.edition}　｜　${n.section}</small><h3>${articleLink(slug)}</h3><p>${n.deck}</p></div>`;
-        }).join('') : '<p>没有找到相关文章，试试姓名或事件关键词。</p><p>相关词　<a href="#paper/missing">北堤</a>　<a href="#paper/people">明汀</a>　<a href="#paper/back">查看全部版面</a></p>'}
+        }).join('') : '<p>未找到相关文章。</p><p><a href="#paper/back">查看全部版面</a></p>'}
       </section>${aside()}</div></div>`;
   }
   function gov() {
@@ -183,13 +148,13 @@
         <dl class="bgov-fields"><div><dt>索 引 号</dt><dd>BD-JY-2026-021</dd></div><div><dt>发布机构</dt><dd>北堤区教育局</dd></div><div><dt>信息分类</dt><dd>学前教育 / 校园膳食</dd></div><div><dt>公开方式</dt><dd>主动公开</dd></div></dl>
         <article><h1>${noticeTitle}</h1><div class="rb-meta"><span>发布日期　2026-02-26　　 来源　区教育局学前教育科</span>${tools()}</div>
           <div class="rb-copy" data-text="${S.rbSize??1}">${news.notice.html}</div>
-          <div class="bgov-links">相关单位　　<a href="#garden">明汀幼儿园</a>　　<a href="#sea/history">海禾食品</a>　　<a href="#paper/people">历史资料</a></div>
         </article></div>
       <footer><span>主办单位　洄津市北堤区教育局</span>　　<span>技术支持　北堤区信息中心</span></footer>
     </div>`;
   }
   window.paperPage = p => {
     const slug = p.split('/')[1] || '';
+    if(slug==='people') mark('people');
     if(slug==='notice') return gov();
     const content = Object.prototype.hasOwnProperty.call(news,slug) ? article(slug) : ['search','back'].includes(slug) ? indexPage(slug==='search') : home();
     return `<div class="rb-site">${header(slug)}${content}${footer()}</div>`;

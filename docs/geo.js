@@ -11,101 +11,98 @@ const nav = [
 ];
 const files = [
  ['GX-81/016','archive/ship','“归汛”号冰缘联测 · 返航录音（摘录）','1981.04.27','极地　船医　冰下　漂冰'],
- ['BD-86/007','archive/grad','水产二厂附幼首届毕业仪式现场','1986.07.10','北堤　明汀　汪海宁　幼儿园　典礼'],
+ ['BD-86/007','archive/grad','二厂附幼首届毕业典礼','1986.07.10','北堤　明汀　汪海宁　幼儿园　典礼'],
  ['SH-91/024','archive/water','船上旧规矩 · 名册中的“水记”','1991.11.03','习俗　回航　船员　名字　偏旁'],
- ['JB-12/017','archive/plan','北堤西翼 · 旧园舍移交簿与房屋图纸','2012.08.19','钥匙　K-17　K17　幼儿园　西翼　改建　竣工'],
- ['KF-26/002','archive/code','听音辨台 · 从带头音查观测站','2026.05.09','摩斯　电码　台号　长短音　摩尔斯　编号　原带　音频']
+ ['JB-12/017','archive/plan','北堤站西翼 · 园舍移交图与改建图','2012.08.19','钥匙　K-17　K17　幼儿园　西翼　改建　竣工'],
+ ['KF-26/002','archive/code','旧水听站台号表','2026.05.09','摩斯　电码　台号　长短音　摩尔斯　编号　原带　音频']
 ];
 function portal(route,section) {
- const navLinks=nav.map(([key,label])=>`<a href="#${key}" ${key===route?'aria-current="page"':''}>${label}</a>`).join('');
  const active=nav.find(([key])=>route===key)?.[1] || '馆藏目录';
  return `<div class="gj-archive">
  <header class="gj-head">
- <div class="gj-top"><div class="gj-container"><span>洄津市海洋调查所　·　数据资料中心</span><a href="#atlas">洄津地图</a><a href="#mail">邮箱</a></div></div>
+ <div class="gj-top"><div class="gj-container"><span>洄津市海洋调查所　·　数据资料中心</span>声像资料室</div></div>
  <div class="gj-masthead"><div class="gj-container"><a href="#archive" class="gj-title">${logo}<span>洄津海洋声档馆<small>HUIJIN MARINE SOUND ARCHIVE</small></span></a>
- <form class="gj-search" data-geo-form="search" role="search"><input name="term" type="search" placeholder="题名、台号或档号" aria-label="检索馆藏" maxlength="36"><button>检索</button></form></div>
+ ${route==='archive'?'<form class="gj-search" data-geo-form="search" role="search"><input name="term" type="search" placeholder="题名或档号" aria-label="检索馆藏" maxlength="36"><button>检索</button></form>':''}</div>
  <svg class="gj-waves" aria-hidden="true" viewBox="0 0 1440 126" preserveAspectRatio="none">${Array.from({length:19},(_,i)=>`<path d="M0 ${86+i*2}Q260 ${167-i*2} 560 ${88+i*2}T890 ${72+i*3}T1440 ${12+i*3}"/>`).join('')}</svg></div>
- <nav class="gj-nav"><div class="gj-container">${navLinks}</div></nav></header>
- <main class="gj-container gj-content"><div class="gj-crumb">当前位置　<a href="#archive">声档馆首页</a>　&gt;　${active}</div>${section}</main>
- <footer class="gj-footer"><div>洄津市海洋调查所数据资料中心　主办　　|　　站内录音按档案授权范围开放</div><div><a href="#archive">馆藏目录</a>　·　<a href="#atlas">查阅站区地图</a>　·　<a href="#paper">洄津地方报刊</a></div></footer></div>`;
+ <nav class="gj-nav"><div class="gj-container"><a href="#archive">馆藏目录</a>${route==='archive'?'':'　/　'+active}</div></nav></header>
+ <main class="gj-container gj-content">${section}</main>
+ <footer class="gj-footer">洄津市海洋调查所数据资料中心　主办　　|　　站内录音按档案授权范围开放</footer></div>`;
 }
 function results(query='') {
- const v=query.trim().toLowerCase();
- const list = files.filter(row=>row.join(' ').toLowerCase().includes(v));
- return `<div class="gj-sectiontitle"><strong>${query?`检索“${escape(query)}”`:'馆藏索引'}</strong><span>开放条目　${list.length} 件</span></div>${list.length?`<div class="gj-list"><div class="gj-row gj-labels"><span>档号</span><span>题名</span><span>形成日期</span></div>${list.map(([num,url,label,date])=>`<a class="gj-row" href="#${url}"><span>${num}</span><span>${label}</span><span>${date}</span></a>`).join('')}</div>`:'<div class="gj-advice">未找到相关馆藏。可试试“水记”“北堤”或“毕业”。</div>'}${query?'<a class="gj-link" href="#archive">查看完整目录</a>':''}`;
+ const normalize=s=>s.replace(/[“”\s]/g,'').toLowerCase();
+ const v=normalize(query);
+ const list = files.filter(row=>canVisit(row[1]) && normalize(row.join(' ')).includes(v));
+ return `<div class="gj-sectiontitle"><strong>${query?`检索“${escape(query)}”`:'馆藏索引'}</strong><span>共 ${list.length} 件</span></div>${list.length?`<div class="gj-list"><div class="gj-row gj-labels"><span>档号</span><span>题名</span><span>形成日期</span></div>${list.map(([num,url,label,date])=>`<a class="gj-row" href="#${url}"><span>${num}</span><span>${label}</span><span>${date}</span></a>`).join('')}</div>`:'<div class="gj-advice">未找到相关馆藏。</div>'}`;
 }
-function home(query='') {
- return `${!query?`<div class="gj-front">
- <a class="gj-feature" href="#archive/ship"><img src="img/ship.webp" alt="归汛号在冰缘水域航行的资料照片"><span>“归汛”号重返母港　｜　1981 年春</span></a>
+function home() {
+ return `<div class="gj-front">
+ <div class="gj-feature"><img src="img/ship.webp" alt="归汛号在冰缘水域航行的资料照片"><span>“归汛”号重返母港　｜　1981 年春</span></div>
  <div><div class="gj-sectiontitle"><strong>馆讯</strong><span>2026 年 5 月</span></div>
- <h2><a href="#archive/code">海洋开放日　听一听，声音从哪里来？</a></h2>
- <p>录音开头的那串短哨，是旧设备给自己盖的章。开放日新增数字电码对照表，试着从一段录音里认出它的台号。</p>
- <div class="gj-links"><a href="#archive/code">台号查询与电码表</a><a href="#atlas">旧站区地图</a></div>
- <div class="gj-note">本站提供双声道资料分轨试听。转写稿保留口误、停顿与来源未明的声响。</div></div></div>`:''}
- ${results(query)}
- <section class="gj-guides"><h3>查档说明</h3><p>编号如有三位数字，请直接在右上角检索。图纸按台址归档，旧址更名者请先在地图上核对。未注明日期的手记按捐赠人所附便笺著录。</p></section>`;
+ <h2>海洋开放日　北堤站录音上线</h2>
+ <p>资料室完成了北堤站首批录音的数字化工作，原带由市海洋调查所和船员家属提供。</p>
+ <div class="gj-note">本站提供分轨试听和录音文字稿。</div></div></div>
+ ${results()}`;
 }
-function catalogArticle(idx,category,main,links) {
+function catalogArticle(idx,category,main) {
  const [id,,title,date]=files[idx];
- return `<article class="gj-article"><div class="gj-series">${category}　 /　${id}</div><h1>${title}</h1><div class="gj-meta">形成日期　${date}　　　整理　声像资料室</div>${main}<aside class="gj-related"><b>相关资料</b>${links.map(([url,t])=>`<a href="#${url}">${t}　›</a>`).join('')}</aside></article>`;
+ return `<article class="gj-article"><div class="gj-series">${category}　 /　${id}</div><h1>${title}</h1><div class="gj-meta">形成日期　${date}　　　整理　声像资料室</div>${main}</article>`;
 }
+function shipRecord() {
+ return has('hear-ship-1')&&canVisit('archive/water')?'<p class="gj-footnote">同船口述　<a href="#archive/water">事务长罗燕谈船员名册里的“水记” ›</a></p>':'';
+}
+document.addEventListener('clue-change',e=>{
+ const related=$('#gj-ship-record');
+ if(related&&e.detail==='hear-ship-1')related.innerHTML=shipRecord();
+});
 function ship(){
  return catalogArticle(0,'海洋调查船录音',`
- <p>冰缘联测队回航前的最后一次校时。原带两路走时一致，甲路接驾驶台，乙路接船底水听器。请分别听船长和水下的声音，留意同一句话的先后。</p>
+ <p>“归汛”号返航前的校时记录。两路信号由同一台录音机同步录下。</p>
  ${tape('ship')}
- <figure class="gj-plate"><img src="img/ship.webp" alt="归汛号冰缘联测照片"><figcaption>图 16　“归汛”号　｜　第一次冰缘联测队移交</figcaption></figure>
- <h2>随带附件　船医手记</h2>
- <blockquote class="gj-hand">四月二十七日　晴<br>我又去听了一遍。冰底下那位，知道船长下一句想说什么。<br><br>昨夜我记起自己钻进海床，等冰退去。可那时离我出生，还差三百万年。<br><br>早饭时，轮机长把我梦里那条裂缝画在了桌布上。我没跟他提过。</blockquote>
- <p>回港后，联测样本暂存北堤站地下海水池。1983 年春，船医及另两位船员受聘担任水产二厂附属幼儿园的保健顾问。二厂负责供餐，试办班借用站房西翼。</p>
- <p class="gj-footnote">资料来源　船员家属捐赠。手记保留原文，未作事实订正。</p>`,
- [['archive/grad','北堤地下池监听带'],['archive/water','船员旧俗与水记'],['archive/code','录音台号查询']]);
+ <figure class="gj-plate"><img src="img/ship.webp" alt="归汛号冰缘联测照片"><figcaption>“归汛”号在冰缘采样，1981 年春</figcaption></figure>
+ <h2>随船医生的日记节选</h2>
+ <blockquote class="gj-hand">四月二十七日　晴<br>又梦见冰封了海面。我往海床里钻，一直等，等了三百万年。<br>早饭时，轮机长在桌布上画了条裂缝。跟我梦里那条一模一样。<br>我没跟他说过。</blockquote>
+ <p class="gj-footnote">日记由船医家属捐赠。航次采集的水样于当日送至北堤站西翼地下水池。</p>
+ <div id="gj-ship-record">${shipRecord()}</div>`);
 }
 function graduation(){
  return catalogArticle(1,'北堤站原带',`
- <p>银船胸针颁发时的同期录音。左路接礼堂扩声，右路为站内地下海水池常开水听器。请切换“典礼现场”和“池底水听器”，听听同一秒内的两种回答。</p>
- <div class="gj-band">典礼顺序　　07 汪海宁　　 02 何清　　 11 高泽　　 04 林渊</div>
+ <p>1986 年 7 月 10 日，北堤站小礼堂。节选自毕业胸针颁发环节。</p>
+ <div class="gj-band">上台顺序　07 汪海宁　　02 何清　　11 高泽　　04 林渊</div>
  ${tape('grad')}
- <details class="gj-fold gj-reverse"><summary>查看磁带盒背面的观察记录</summary>
- <div class="gj-inlay"><strong>二厂附幼　毕业观察　07 号</strong><p>复评用带　甲，原声范本。乙，池内跟读者。</p><p>家长复评选择乙。乙已接管身体，甲仅能通过池底传声。家长未察觉，正常接走。</p><p class="gj-pencil">以后典礼前把右路拔掉。台下听见了。</p></div>
- <p>卷内另夹一张午睡登记单。海禾前身二厂供应的鱼泥下，多了一行后来被划掉的字。</p>
- <blockquote class="gj-hand">洄质只在园内使用。睡着时池里听得见梦，醒着就听不见。梦里没提过的，复评时请家长补上。孩子离开西翼以后，不再有变化。</blockquote></details>
- <p class="gj-footnote">1986 年首批留园四人。西翼原午睡室与海水池共用一块顶板。2019 年改建时，拾音线路仍留在原处。</p>`,
- [['garden/vote','当年的家长复评票'],['archive/plan','原午睡室与改建图'],['archive/ship','冰缘联测原带'],['hr/file','待移交材料']]);
+ <p class="gj-footnote">转录说明　左声道接礼堂话筒，右声道接地下池水听器。两路按原速转录，未降噪。</p>`);
 }
 function water(){
+ mark('water');
  return catalogArticle(2,'口述史资料',`
- <div class="gj-band">访问对象　　“归汛”号老事务长　罗燕　　　记录方式　　手抄</div>
- <p>“头趟出海，名字得有水。老辈儿说，去的时候跟着水走，回来时水就认得路。没水的呢？拿钢笔在名儿边上添一点。我收过的名册，角上全是墨疙瘩。”</p>
- <h2>附录　船员名册抄录举例</h2>
- <p>沿岸各船习惯不同。二厂船队只数带 <b>三点水（氵）</b> 或 <b>四点底（灬）</b> 的字。一个字只记一水，按姓名合计。不数笔画，也不看读音。</p>
- <div class="gj-register"><div><span>姓名</span><span>分字记号</span><span>水记</span></div>
- <div><span>罗燕</span><span>罗　<span class="gj-ink">燕</span></span><span>一</span></div>
- <div><span>江澄</span><span class="gj-ink">江　澄</span><span>二</span></div>
- <div><span>海清波</span><span class="gj-ink">海　清　波</span><span>三</span></div></div>
- <p>“后来厂里给幼儿园也印了这种表。名字裁掉，水记可没裁。把哪个班、哪年哪月走的放一块儿看，还能把那孩子找出来。”</p>
- <p class="gj-footnote">整理人注　第二、三行为整理时增补的示例，并非原船员。</p>`,[['hr/file','查阅行政岗待交接材料'],['mail/home','找出退园年月'],['archive/ship','归汛号联测录音'],['archive/grad','二厂附幼旧录音']]);
+ <div class="gj-band">受访人　罗燕，“归汛”号原事务长</div>
+ <p>“出海的人图个平安，名儿里有水，回来的时候水就认得路。我们填船员名册，最后有一栏，叫水记。”</p>
+ <h2>二厂船队名册节选</h2>
+ <p>姓名里带<b>三点水（氵）</b>或<b>四点底（灬）</b>的字，每个字记一水。</p>
+ <div class="gj-register"><div><span>姓名</span><span>职务</span><span>水记</span></div>
+ <div><span>罗<span class="gj-ink">燕</span></span><span>事务长</span><span>一</span></div>
+ <div><span class="gj-ink">汤　洲</span><span>轮机长</span><span>二</span></div>
+ <div><span class="gj-ink">洪清波</span><span>水手</span><span>三</span></div></div>`);
 }
 const morse=['-----','.----','..---','...--','....-','.....','-....','--...','---..','----.'];
 const strip = s => `<span class="gj-glyphs" aria-hidden="true">${[...s].map(v=>`<i class="${v==='-'?'long':'short'}"></i>`).join('')}</span>`;
 const say = s => [...s].map(v=>v==='-'?'长':'短').join(' ');
 function lookupSuccess() {
- return `<div class="gj-point"><strong>302 台　北堤东端旧水听站</strong><p>站房西翼，北窗外并排两株杨树。出楼往正东是红灯桩，往南才到接驳车下客处。西侧白灯桩为另一座站。</p>
- <a class="gj-action" href="#atlas">在地图上核对旧址　›</a>${has('map')?'<a class="gj-link" href="#archive/plan">调阅房屋图纸</a>':''}</div>`;
+ return `<div class="gj-point"><strong>302 台　北堤东端旧水听站</strong>
+ <p>西翼站房北窗外有两棵杨树，正东是红灯桩。</p>
+ <a class="gj-action" href="#atlas">查看站区地图　›</a></div>`;
 }
 function code() {
- return catalogArticle(4,'开放日讲义',`
- <p>录音开始处有三组长短音，设备用它们报出自己的台号。每位五声，长停顿换位。短音记作点，长音记作划。譬如四短一长，对照下表读作 4。</p>
- ${has('glyph')?`<h2>送检录音　B6 夜班试听带</h2>
+ return catalogArticle(4,'台站资料',`
+ <p>旧站录音的片头信号为三位台号，采用数字摩尔斯电码。</p>
+ ${has('glyph')?`<h2>本地试听　B6_0517</h2>
  ${tape('night')}
  <div class="gj-strip" aria-label="台号时长印带">${[3,0,2].map((d,i)=>`<button type="button" data-gj-beep="${i}" aria-label="重听第${i+1}组，${say(morse[d])}">${strip(morse[d])}<small>${say(morse[d])}</small></button>`).join('')}</div>
- <div class="gj-bandnote"><span>开头三组音的时长印带，点任一组重听</span><button type="button" data-gj-beep="all">▶　连播三组</button></div>`:
- '<p class="gj-band">此页可核对三位数字台号。要对照夜班原带，请先在<a href="#board/work">“当晚结”招工帖</a>找出旧帖里的四个异体字，调取完整试听文件。</p>'}
+ <div class="gj-bandnote"><span>片头信号</span><button type="button" data-gj-beep="all">▶　连续播放</button></div>`:''}
  <h2>数字电码表</h2>
  <div class="gj-digits">${morse.map((s,n)=>`<button type="button" data-gj-digit="${n}" aria-label="数字${n}，${say(s)}"><b>${n}</b>${strip(s)}</button>`).join('')}</div>
  <form data-geo-form="code" class="gj-codeform"><label for="gj-number">台号</label><input id="gj-number" name="code" inputmode="numeric" maxlength="3" pattern="[0-9]{3}" value="${has('code')?'302':''}" placeholder="三位" aria-label="输入三位台号" autocomplete="off"><button class="gj-action">查台号</button><button type="button" class="gj-clear" data-gj-clear>清空</button></form>
- <div class="gj-help">可直接输入台号，也可依次点击表中数字。</div>
- <div id="gj-found" role="status">${has('code')?lookupSuccess():''}</div>`,
- [['board/work','查看原招工帖'],['atlas','洄津地图'],['archive/water','查阅水记规则']]);
+
+ <div id="gj-found" role="status">${has('code')?lookupSuccess():''}</div>`);
 }
 
 
@@ -126,48 +123,39 @@ function floor(modern) {
  const label=t.replace(' 号','号听音间');
  const attr=modern?` type="button" aria-label="${label}" data-gj-room="${i}" data-was="${rooms[0][i]}"`:'';
  return `${k===5?'<span class="gj-aisle">内　走　廊</span>':''}<${tag}${attr} class="${i===1?'gj-stairs':''} ${i===3&&(!modern||has('location'))?'gj-target':''}">${t}</${tag}>`;
- }).join('')}</div></div><div class="gj-keynote">${modern?'点选房间，在收发簿中查询用途':'钥匙 K-17　月亮班午睡室'}</div></div>`;
+ }).join('')}</div></div><div class="gj-keynote">${modern?'查询房间用途':'移交编号 K-17　月亮班午睡室'}</div></div>`;
 }
 function receipt(){
- return `<div class="gj-point"><strong>北堤东端旧水听站西翼　4 号听音间</strong>
- <div class="gj-slip"><span>夜班收发簿　2026.05.17</span><div><b>22:18</b>　B6 班　夜间餐两份　已放门外</div><div><b>22:42</b>　临 2716　餐具由值班员代收</div><div class="gj-pencil">锁舌卡，钥匙不在里面，明早等人来开。</div></div>
- <p>已保存含台号、站址和房间的定位图。可先发给家属，再继续查档。</p>
- <a class="gj-action" href="#compose">写信给家属</a><a class="gj-link" href="#archive/grad">听池底录音</a><a class="gj-link" href="#hr">核对报到材料</a></div>`;
+ return `<div class="gj-point"><strong>302 台　北堤东端旧水听站西翼　4 号听音间</strong>
+ <p>K-17　原月亮班午睡室，2019 年改建为录音复听室。</p>
+ <p class="gj-footnote">原园舍图纸来源　海禾食品《企业沿革》老厂资料</p></div>`;
 }
 function planwork(){
  const upright=S.gjUpright||has('location');
  return `<div class="gj-compare"><div class="gj-boards">${floor(false)}${floor(true)}</div>
  <div class="gj-tools">${!has('location')?`<button type="button" class="gj-action" data-gj-flip>↻　${upright?'转回原图':'旋转半圈'}</button>`:''}
  ${upright?'<button type="button" class="gj-layerbtn" aria-pressed="false" data-gj-overlay>叠看旧图</button>':''}
- <span>${upright?'北针对齐，双树和楼梯已经重合。':'竣工图的北针朝下，先把它翻正。'}</span></div>
+ <span>${upright?'图纸方向一致':'竣工图　南向上'}</span></div>
  <div role="status" id="gj-roomout">${has('location')?receipt():''}</div></div>`;
 }
 function plan() {
- let main=`<p>2012 年 8 月，明汀幼儿园迁址。西翼交回调查所，后由海禾食品租用。房屋改建时保留楼梯，北侧的两株杨树原地保留。</p>`;
- if (!has('map')) {
-   main+=`<div class="gj-gate"><h2>请先核对旧址</h2>
-   <p>北堤保留了三座旧楼。请先按录音台号查本站的位置，再在地图上选出对应房屋。</p>
-   <a class="gj-action" href="${has('code')?'#atlas':'#archive/code'}">${has('code')?'去地图核对':'查询原带台号'}</a></div>`;
- } else {
-   main+=`<h2>钥匙移交附表</h2><p>领用单上的 <a href="#hr/key">K-17</a> 对应月亮班午睡室，旧门牌已拆。对齐两张图的北针，找出双树正下方的同一间房。点选竣工图上的房间查收发簿。</p>
-   ${planwork()}
-   <details class="gj-fold"><summary>按文字方位查房间</summary><p>旧午睡室在北排，楼梯以东第二间。旋转后，竣工图北排从左往右是资料室、楼梯、3 号、4 号、5 号。</p></details>`;
- }
- return catalogArticle(3,'地籍档案',main,[['atlas','洄津地图'],['archive/ship','归汛号原带'],['archive/grad','毕业典礼原带'],['hr','海禾报到页']]);
+ return catalogArticle(3,'房产档案',`
+ <p>2012 年，原厂办幼儿园迁址。北堤站西翼交还调查所，后由海禾食品租用。</p>
+ ${has('map')?planwork():'<p class="gj-advice">未选定地块。</p>'}`);
 }
 
 // The map uses an invented local coordinate system. All roads and blocks are drawn here.
 const arrow=`<svg viewBox="0 0 30 40" aria-hidden="true"><path d="M15 4L28 36 15 29 2 36Z" fill="#fff" stroke="#405b6b" stroke-width="1.2"/><path d="M15 4L15 29 2 36Z" fill="#405b6b"/></svg>`;
 const sites=[
- ['A',652,385,'西堤旧仓','白灯桩以东，邻近冷藏库','这里靠近白灯桩。旧档说要找东端的红灯桩，往右沿北堤路继续找。'],
- ['B',968,363,'东堤西翼楼','双杨树以南、红灯桩以西','两棵杨树在楼北，红灯桩在正东。地籍与 302 台西翼移交记录相符。'],
- ['C',945,564,'客运值班楼','B6 接驳下客处旁','这里是门岗和值班楼。看接驳车下客处往北，沿杨树路还有一排老房子。']
+ ['A',652,385,'西堤旧仓','白灯桩以东，邻近冷藏库','原二厂货仓，现为冷链仓库。'],
+ ['B',968,363,'东堤西翼楼','双杨树以南，红灯桩以西','原 302 台西翼，2019 年改建。'],
+ ['C',945,564,'客运值班楼','B6 接驳下客处旁','原客运码头门岗，现为车队值班室。']
 ];
 const institutions = {
- '明汀幼儿园':['garden','老港区新园 · 2012 年迁入','园方网站'],
- '海禾食品':['sea','北堤区临港大道 18 号','企业网站'],
- '市海洋调查所':['archive','数据资料中心 · 旧台站查档','海洋声档馆'],
- '二厂冷库':['sea/history','原市水产二厂旧址','查看厂史']
+ '明汀幼儿园':'老港区新园 · 2012 年迁入',
+ '海禾食品':'北堤区临港大道 18 号',
+ '市海洋调查所':'数据资料中心 · 旧台站查档',
+ '二厂冷库':'原市水产二厂旧址'
 };
 const labels=[
  ['北堤公园',779,291,'park'],['白灯桩',563,409,'light'],['红灯桩',1083,394,'beacon'],
@@ -252,19 +240,18 @@ const camera={cx:827,cy:445,z:1,w:808,h:590}, drag={active:false};
 let watchMap;
 function mapDetail(id) {
  const site=sites.find(s=>s[0]===id);
- if(!site)return `<p>请点选地图上的 A、B 或 C 标记，查看地块信息。</p>`;
+ if(!site)return '';
  const correct=site[0]==='B'&&has('code');
- const msg=has('code')?site[5]:'已选中这座旧楼。先查录音台号，才能和旧档案匹配。';
- return `<div class="gj-selected ${correct?'matched':''}"><strong>${site[0]}　${site[3]}</strong><p>${msg}</p>
- ${correct?'<a href="#archive/plan">调阅房屋图纸　›</a>':!has('code')?'<a href="#archive/code">去查台号　›</a>':''}</div>`;
+ return `<div class="gj-selected ${correct?'matched':''}"><strong>${site[0]}　${site[3]}</strong><p>${site[5]}</p>
+ ${correct?'<a href="#archive/plan">调阅房屋图纸　›</a>':''}</div>`;
 }
 function atlas(){
  const choice=has('map')?'B':'';
- const info=has('code')?'302 台在北堤东端。站房北窗外有<b>两棵杨树</b>，往正东看是<b>红灯桩</b>。':'台号待核对。<a href="#archive/code">查录音的三位台号</a> 后可调阅移交图。';
+ const info=has('code')?'302 台旧址　北窗外两棵杨树，正东为红灯桩。':'旧址地籍查询';
  const markup=`<div class="gj-atlas">
  <header class="gj-at-head"><a href="#atlas" class="gj-at-logo">${pin}洄津地图</a><span class="gj-at-city">北堤区</span>
  <form role="search" data-geo-form="poi"><input autocomplete="off" type="search" name="place" placeholder="找地点、道路、接驳线" aria-label="地图搜地点" maxlength="30"><button>搜索</button></form>
- <a href="#archive" class="gj-at-return">声档馆</a></header>
+ </header>
  <div class="gj-at-body">
  <aside class="gj-side"><h1>北堤旧站区</h1><p class="gj-sideinfo">${info}</p>
  <div class="gj-at-sites">${sites.map(([id,x,y,title,brief])=>`<button data-gj-site="${id}" aria-pressed="${choice===id}"><i>${id}</i><span>${title}<small>${brief}</small></span></button>`).join('')}</div>
@@ -375,14 +362,12 @@ function findMap(q){
  if(site){choose(site[0]);return;}
  if(/旧站|302|水听站|西翼|北堤东端/.test(q)){
    centerMap(true);
-   mapPin(null,null,has('code')?'请核对红灯桩和双杨树，在地图上点选站房。':'档案旧称请先查台号。'); return;
+   mapPin(null,null,'北堤旧站区　共 3 处登记建筑');return;
  }
  const target=labels.find(([t])=>t.replace(/\s+/g,'').includes(q)||q.includes(t.replace(/\s+/g,'')));
- if(!target){mapPin(null,null,'本区未收录该地点。试试“红灯桩”或“双杨树”。');return;}
+ if(!target){mapPin(null,null,'本区未收录该地点。');return;}
  Object.assign(camera,{cx:target[1],cy:target[2],z:1.45});centerMap();
- mapPin(target[1],target[2]-6,target[0]+'　｜　地点已定位');
- const org=institutions[target[0]];
- if(org)$('#gj-at-note').innerHTML=`${target[0]}　·　${org[1]}　<a href="#${org[0]}">${org[2]} ›</a>`;
+ mapPin(target[1],target[2]-6,target[0]+'　｜　'+(institutions[target[0]]||'地点已定位'));
 }
 let ctx=null,osc=[];
 function hush(){osc.splice(0).forEach(o=>{try{o.stop();}catch{}});}
@@ -410,9 +395,10 @@ function beep(which) {
  } catch {toast('未能启动回放。可对照下方文字印带。');}
 }
 function lookup(raw){
+ if(!has('glyph')||!canVisit('archive/code'))return;
  const n=raw.trim().normalize('NFKC');
  if(n!=='302'){
-   $('#gj-found').innerHTML=`<p class="gj-advice">${n.length===3?'未找到这个台号。先数第一组短音，再看中间那五声是否等长。':'请输入三位数字。每组五声只代表一个数字。'}</p>`;
+   $('#gj-found').innerHTML=`<p class="gj-advice">${n.length===3?'未找到该台号。':'台号应为三位数字。'}</p>`;
    $('#gj-number').select();
    return;
  }
@@ -422,15 +408,14 @@ function lookup(raw){
 }
 function roomChoice(idx){
  if(!has('location')&&!S.gjUpright){
-   $('#gj-roomout').innerHTML='<p class="gj-advice">竣工图现在北朝下。请先点“旋转半圈”，让双树都出现在北侧。</p>';return;
+   $('#gj-roomout').innerHTML='<p class="gj-advice">两图方向不一致，无法匹配房间。</p>';return;
  }
  if(idx===3){
   mark('location');
   $('.gj-compare').outerHTML=planwork();
   $('#gj-roomout').scrollIntoView({block:'nearest'});
  } else {
-  const hint=idx===1?'楼梯没有房间编号，往右再数两间。':idx>4?'这间在南排。请找上方正对两棵树的房间。':'请从楼梯往东数两间，确认北窗外的两棵树。';
-  $('#gj-roomout').innerHTML=`<p class="gj-advice">${rooms[1][idx]}没有 K-17 的移交记录。${hint}</p>${has('location')?receipt():''}`;
+  $('#gj-roomout').innerHTML=`<p class="gj-advice">${rooms[1][idx]}　无 K-17 移交记录。</p>${has('location')?receipt():''}`;
  }
 }
 document.addEventListener('click',e=>{
@@ -477,17 +462,8 @@ document.addEventListener('submit',e=>{
   case 'poi':findMap(data.get('place'));break;
   case 'search':{
     const q=data.get('term').trim().normalize('NFKC');
-    if(/^\d{3}$/.test(q)) {
-      if(q==='302')mark('code');
-      if(!$('#gj-number'))go('archive/code');
-      requestAnimationFrame(()=>{if($('#gj-number')){$('#gj-number').value=q;lookup(q);}});
-    }else{
-      const content=$('.gj-content');
-      content.querySelector('audio')?.pause();
-      hush();
-      content.innerHTML='<div class="gj-crumb"><a href="#archive">声档馆首页</a>　&gt;　检索</div>'+home(q);
-      if(location.hash==='#archive')content.querySelectorAll('a[href="#archive"]').forEach(a=>a.onclick=()=>{target.reset();content.innerHTML=`<div class="gj-crumb">当前位置　声档馆首页　&gt;　馆藏目录</div>${home()}`;});
-    }break;
+    popup('洄津海洋声档馆　·　检索结果',`<div class="gj-archive">${results(q)}</div>`);
+    break;
   }
  }
 });
