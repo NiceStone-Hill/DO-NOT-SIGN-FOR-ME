@@ -21,7 +21,7 @@ function popup(title,html){
 }
 function go(r){$id('drawer').close();if($id("lookup"))$id("lookup").reset();let next=r.replace(/^#/,'');if(location.hash.slice(1)===next){render();window.scrollTo(0,0)}else location.hash=next}
 const sites={
- chat:['私人聊天','Users','#277757'],mail:['榆川大学邮箱','Mail','#165c9b'],hr:['入职报到','ClipboardList','#3577a7'],sea:['海禾食品','Waves','#047b93'],garden:['明汀幼儿园','Trees','#286452'],paper:['洄津新闻','Newspaper','#ae3031'],notice:['政务公开','Landmark','#af4535'],board:['当晚结','Users','#ad5508'],archive:['声档馆','Ship','#075d88'],atlas:['洄津地图','Map','#227552'],end:['请勿代签','MailOpen','#21262c']
+ chat:['微信','Users','#277757'],mail:['榆川大学邮箱','Mail','#165c9b'],hr:['入职报到','ClipboardList','#3577a7'],sea:['海禾食品','Waves','#047b93'],garden:['明汀幼儿园','Trees','#286452'],paper:['洄津新闻','Newspaper','#ae3031'],notice:['政务公开','Landmark','#af4535'],board:['当晚结','Users','#ad5508'],archive:['声档馆','Ship','#075d88'],atlas:['洄津地图','Map','#227552'],end:['请勿代签','MailOpen','#21262c']
 }
 function tabOf(p){let id=p.split('/')[0];return p==='paper/notice'?'notice':id in sites?id:'mail'}
 function tabs(){
@@ -29,7 +29,7 @@ function tabs(){
  if(!bar.querySelector('#lookup')){
   bar.innerHTML=`<button title="上一页" data-u="back">${ic('ArrowLeft')}</button><button title="下一页" data-u="next">${ic('ArrowRight')}</button>
    <a class="appIcon" id="mailApp" href="#mail/offer" title="学生邮箱" aria-label="学生邮箱">${ic('Mail')}</a>
-   <a class="appIcon" id="msgApp" href="#chat/lost" title="私人聊天" aria-label="私人聊天">${ic('Users')}</a>
+   <a class="appIcon" id="msgApp" href="#chat" title="微信" aria-label="微信">${ic('Users')}</a>
    <span id="siteCaption"></span>
    <form role="search" id="lookup">${ic('Search')}<input type="search" name="query" aria-label="搜索网页、邮件和聊天记录" placeholder="搜索网页、邮件和聊天记录" maxlength="80" autocomplete="off"><button type="submit">搜索</button><section id="matches" aria-live="polite" hidden></section></form>
    <span class="barTime"></span><button data-u="notes" title="便笺">${ic('NotebookPen')}<span class="barLabel">便笺</span></button><button title="设置" data-u="settings">${ic('Settings')}</button>`
@@ -49,8 +49,7 @@ function navigate(){
  let next=location.hash.slice(1)
  next=normalizeRoute(next)
  if(!canVisit(next)){
-   next=resumeRoute()
-   toast('此页面暂时无法访问')
+   next=next==='mail/doc-file'?'mail/doc-guide':'mail/offer'
  }
  if(location.hash.slice(1)!==next)history.replaceState(history.state,'','#'+next)
  if(route&&route!==next&&document.querySelector('.mailList'))S.inboxScroll=document.querySelector('.mailList').scrollTop
@@ -72,7 +71,7 @@ function render(){
  document.dispatchEvent(new CustomEvent('page-ready',{detail:route}))
 }
 function settings(){
- popup('本地设置',`<p>当前登录　沈沐清　·　榆川大学工商管理 2022 级</p><p>${window.memoryOnly?'当前浏览器限制了本地存储，关闭后可能会丢失进度。':'调查进度和便笺自动保存在当前浏览器。'} 无倒计时，可以随时退出。全部站点、附件及收发均为游戏内模拟。</p><div class="dlgRow"><button class="dBtn" data-u="home">返回录用信</button><label><input type="checkbox" id="showPages" ${S.showPages?'checked':''}> 显示页码</label><button class="dBtn" data-u="clear">清除存档并重来</button></div><p class="subtle">内含人脸异变、儿童哭声与失联情节。建议使用耳机，可随时静音并查看文字。部分图片与角色配音由模型生成。</p>`)
+ popup('本地设置',`<p>当前登录　沈沐清　·　榆川大学工商管理 2022 级</p><p>${window.memoryOnly?'当前浏览器限制了本地存储，关闭后可能会丢失进度。':'调查进度和便笺自动保存在当前浏览器。'} 无倒计时，可以随时退出。全部站点、附件及收发均为游戏内模拟。</p><div class="dlgRow"><button class="dBtn" data-u="home">返回录用信</button><label><input type="checkbox" id="showPages" ${S.showPages?'checked':''}> 显示页码</label><button class="dBtn" data-u="clear">清除存档并重来</button></div><p class="subtle">内含人脸异变、儿童哭声与失联情节。部分线索需要收听录音，建议使用耳机。部分图片与角色配音由模型生成。</p>`)
 }
 function initGame(){
  migrateProgress()

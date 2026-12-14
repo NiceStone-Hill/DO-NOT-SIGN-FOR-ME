@@ -153,7 +153,6 @@
 .site-chat .dm-film{width:470px;max-width:100%;position:relative}
 .site-chat .dm-film img{display:block;width:100%;max-height:280px;object-fit:cover}
 .site-chat .dm-film span{position:absolute;bottom:8%;right:6%;font:17px Consolas,monospace;color:#fffde6;text-shadow:0 2px 3px black}
-.site-chat .hj-rec{margin:0;border-color:#dce2dd;--tp-active:#257253;background:white}
 .site-chat .dm-pin{width:260px;max-width:100%;padding-top:10px}
 .site-chat .dm-pin b,.site-chat .dm-pin span{display:block;margin:0 12px}
 .site-chat .dm-pin span{font-size:13px;color:var(--dm-muted);margin-bottom:10px}
@@ -179,31 +178,41 @@
 }
 .site-chat .dm-action>*:last-child{margin-left:10px}
 .site-chat .dm-action button:hover,.site-chat .dm-action a:first-child:hover{background:#095c3e}
-@media(max-width:720px){
- .site-chat .dm-shell{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
- .site-chat .dm-side{border:0;border-bottom:1px solid var(--dm-edge)}
- .site-chat .dm-find{height:40px;padding:4px 10px}
- .site-chat .dm-find .ico{left:18px}
- .site-chat .dm-find input{padding-block:3px;font-size:14px}
- .site-chat .dm-contacts{display:flex;min-height:43px;align-items:stretch}
- .site-chat .dm-contacts>a{padding:8px 2px;flex:1;justify-content:center;gap:6px}
- .site-chat .dm-contacts>a[aria-current]{box-shadow:inset 0 -2px #23835e;background:#dfdfdf}
- .site-chat .dm-contacts .dm-avatar{width:27px;height:27px}
- .site-chat .dm-contacts span{flex:0 0 auto}
- .site-chat .dm-contacts strong{font-size:14px}
- .site-chat .dm-contacts time,.site-chat .dm-contacts span small{display:none}
- .site-chat .dm-contacts>small{padding:8px 12px}
- .site-chat .dm-thread>header{display:none}
- .site-chat .dm-log{padding:2px 12px 16px}
- .site-chat .dm-row{gap:10px}
- .site-chat .dm-row>div{max-width:calc(100% - 44px)}
- .site-chat .dm-avatar{width:33px;height:33px}
- .site-chat .dm-paper{font-size:14px;padding:9px 12px 13px}
- .site-chat .dm-bubble{padding:7px 10px}
- .site-chat .dm-action{font-size:13px;padding:10px 4px}
- .site-chat .dm-action button,.site-chat .dm-action a:first-child{padding:8px 11px}
- .site-chat .dm-action>*:last-child{margin-left:4px}
-}
 .site-chat .dm-slip{width:min(410px,100%);max-width:100%}
 .site-chat .dm-slip small{color:#61696b;font-size:12px}
 .site-chat .dm-slip svg{width:100%;display:block;margin-top:4px}
+
+.site-chat .dm-empty{display:grid;place-items:center;color:#dadada}
+.site-chat .dm-empty svg{width:68px;height:68px;stroke-width:1.2}
+.site-chat .dm-thread>header a{display:none}
+.site-chat .dm-contacts a{position:relative}
+.site-chat .dm-contacts a.dm-new:before{content:'';display:block;position:absolute;left:53px;top:11px;width:10px;height:10px;background:#f04444;border-radius:50%}
+.site-chat #dmReply button:not([data-send-reply]){background:#f2f2f2;color:#252525;padding:8px 12px}
+.site-chat #dmReply button:not([data-send-reply]):hover{background:#e5e5e5}
+.site-chat .dm-preview{margin-right:auto;padding:4px;color:#252525}
+.site-chat .dm-bubble:has(.dm-film){overflow:hidden}
+.site-chat .dm-film{max-width:330px;width:100%}
+.site-chat .dm-film img{height:auto;aspect-ratio:1.6}
+@media(max-width:720px){
+ .site-chat .dm-shell{display:flex;flex-direction:column}
+ .site-chat .dm-open .dm-side,.site-chat .dm-empty{display:none}
+ .site-chat .dm-list .dm-side,.site-chat .dm-thread{flex:1}
+ .site-chat .dm-side{border:0;background:#fff}
+ .site-chat .dm-find{height:52px;position:sticky;top:0;z-index:1;padding:8px 12px;background:#ededed}
+ .site-chat .dm-find input{background:white;border-radius:4px}
+ .site-chat .dm-contacts>a{border-bottom:1px solid #ededed;padding:13px 16px}
+ .site-chat .dm-contacts strong{font-size:16px}
+ .site-chat .dm-thread>header{position:relative;display:flex;justify-content:center;background:#ededed;height:46px}
+ .site-chat .dm-thread>header a{display:grid;place-items:center;position:absolute;left:0;top:0;color:#1e1e1e;height:100%;width:45px}
+ .site-chat .dm-log{padding:2px 12px 16px}
+ .site-chat .dm-row{gap:10px}
+ .site-chat .dm-row>div{max-width:calc(100% - 52px)}
+ .site-chat .dm-avatar{width:36px;height:36px}
+ .site-chat .dm-paper{font-size:14px;padding:9px 12px 13px}
+ .site-chat .dm-bubble{padding:7px 10px}
+ .site-chat .dm-action{font-size:13px;padding:10px 8px}
+ .site-chat .dm-action button{padding:8px 11px}
+ .site-chat .dm-action>*:last-child{margin-left:0}
+ .site-chat .dm-action .dm-preview{flex:1;min-width:145px}
+ .site-chat #dmReply:has([data-reply-choice]){flex-direction:column;align-items:stretch}
+}

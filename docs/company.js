@@ -46,14 +46,17 @@ window.mealSlip=()=>slip('meal')
 function check(){
  if(!S.line)return `<div class="hcOriginal">${slip('meal')}</div><p>4 月 6 日　临 2716　江澄　随车供餐</p>
  <h3>后勤管理处　签领记录查询</h3><p>接驳线路</p><div class="hcChoice">${['A1','A6','B2','B6','C3'].map(n=>`<button data-line="${n}">${n} 线</button>`).join('')}</div><p class="hError" id="lineInfo"></p>`
- if(F('signature'))return `<h3>已保存对照件</h3><div class="hcPair">${slip('meal')}${slip('key')}</div>
- <p>4 月 6 日　随车供餐记录<br>5 月 15 日　周转房钥匙签领单</p>
- <div class="hrRemark">用工登记　江澄　　临 2716<br>招工渠道　当晚结 · 北堤夜班<br>发布人　潮水退了</div>`
- return `<p>签领记录　／　B6 线　临 2716</p><p>4 月 6 日　随车供餐记录　／　5 月 15 日　周转房钥匙签领单</p>
- <div class="hcOverlay">${slip('meal')}<div id="shiftDoc">${slip('key')}</div></div>
- <div class="hcSlider"><label for="shiftBar">水平位移</label><input type="range" min="-60" max="60" value="-45" id="shiftBar"><button data-hh="align">按格线对齐</button></div>
- <div class="hcSlider"><label for="fadeBar">五月签单</label><input type="range" id="fadeBar" min="0" max="100" value="52"><span id="fadeNum">52%</span></div>
- <button class="hcBtn" data-hh="check">保存对照件</button><p id="checkInfo" class="hError"></p>`
+ // Earlier saves only recorded a signature after the sheets had been aligned.
+ if(F('signature')&&F('signatureAligned')===undefined)mark('signatureAligned')
+ if(!F('signature')){S.flags.signatureAligned=false;mark('signature')}
+ const shift=F('signatureAligned')?0:-45
+ return `<dl class="hcRegistration" aria-label="用工登记">
+ <dt>用工登记</dt><dd>江澄　临 2716</dd><dt>接驳线路</dt><dd>B6 线</dd>
+ <dt>招工渠道</dt><dd>当晚结 · 北堤夜班</dd><dt>发布人</dt><dd>潮水退了</dd></dl>
+ <p>4 月 6 日　随车供餐记录　／　5 月 15 日　周转房钥匙签领单</p>
+ <div class="hcOverlay">${slip('meal')}<div id="shiftDoc" style="transform:translateX(${shift/5.2}%)">${slip('key')}</div></div>
+ <div class="hcSlider"><label for="shiftBar">水平位移</label><input type="range" min="-60" max="60" value="${shift}" id="shiftBar"><button data-hh="align">按格线对齐</button></div>
+ <div class="hcSlider"><label for="fadeBar">五月签单</label><input type="range" id="fadeBar" min="0" max="100" value="52"><span id="fadeNum">52%</span></div>`
 }
 function file(){
  let f=F('record')
@@ -75,7 +78,7 @@ function file(){
  <p class="hError" id="fileInfo"></p>`
 }
 function hr(p){
- const names={hr:'我的报到','hr/key':'周转房钥匙交接单','hr/check':'随车供餐签领记录','hr/file':'行政岗待移交材料','hr/sign':'确认报到'}
+ const names={hr:'我的报到','hr/key':'周转房钥匙交接单','hr/check':'随车供餐签领记录','hr/file':'行政岗待移交材料','hr/records':'家庭复评记录','hr/sign':'确认报到'}
  let t=names[p]||'领餐回单',html=''
  if(p==='hr/key')html=keyView()
  else if(p==='hr/guide'){
@@ -84,8 +87,10 @@ function hr(p){
  }
  else if(p==='hr/check')html=check()
  else if(p==='hr/receipt')html=`<div class="hcOriginal">${slip('meal')}</div><p>4 月 6 日　B6 线　车上领餐回单</p>`
- else if(p==='hr/file')html=file()
- else if(p==='hr/sign')html=`<h3>现场交接预约</h3><p>姓名　沈沐清　　　证件资料　已核验<br>入职岗位　行政管理岗（驻站）<br>报到时间　2026 年 5 月 19 日 08:30<br>报到地点　北堤西翼　专车接送</p><p>原岗位留存物品须两人当面交接。现场可见上一位领用人。</p><div class="hrRemark">接驳车将于次日早 7:40 自北堤客运站发车。</div><p><button class="hcBtn" data-hh="sign">本人确认，前往报到</button></p>`
+ else if(p==='hr/file'||p==='hr/records')html=file()
+ else if(p==='hr/sign')html=F('complete')
+ ?`<h3>现场交接预约已取消</h3><p>北堤西翼暂停办理现场交接，5 月 19 日接驳车停运。后续安排另行通知。</p>`
+ :`<h3>现场交接预约</h3><p>姓名　沈沐清　　　证件资料　已核验<br>入职岗位　行政管理岗（驻站）<br>报到时间　2026 年 5 月 19 日 08:30<br>报到地点　北堤西翼　专车接送</p><p>原岗位留存物品须两人当面交接。现场可见上一位领用人。</p><div class="hrRemark">接驳车将于次日早 7:40 自北堤客运站发车。</div><p><button class="hcBtn" data-hh="sign">本人确认，前往报到</button></p>`
  else html=keyView()
  if(p==='hr/key'||p==='hr/guide'||p==='hr/file')return `<div class="hc"><header class="docHeader"><div>${ic('FileText')} ${t}.pdf<button class="plain mlauto" data-close-preview>关闭预览 ${ic('X')}</button></div></header><main><article class="hcSheet">${html}</article></main></div>`
  return `<div class="hc"><header><div><span>${hhIcon()} 海禾食品</span><span>${p==='hr/check'?'后勤服务平台':'员工报到系统'}</span></div></header><main><div class="hcSheet"><h1>${t}</h1>${html}</div></main><footer>洄津海禾食品股份有限公司　人力资源部</footer></div>`
@@ -95,6 +100,7 @@ function align(){
  let a=$id('shiftBar'),b=$id('fadeBar');if(!a)return
  $id('shiftDoc').style.transform='translateX('+a.value/5.2+'%)'
  $id('shiftDoc').style.opacity=b.value/100;$id('fadeNum').textContent=b.value+'%'
+ if(Math.abs(Number(a.value))<=2)mark('signatureAligned')
 }
 document.addEventListener('input',e=>{if(['shiftBar','fadeBar'].includes(e.target.id))align()})
 document.addEventListener('click',e=>{
@@ -106,10 +112,7 @@ document.addEventListener('click',e=>{
  switch(d.hh){
  case 'theme':$id('drawer').close();S.big=!S.big;save();render();break
  case 'other':S.card='';save();render();break
- case 'align':$id('shiftBar').value=0;align();toast('已对齐');break
- case 'check':
- if(Math.abs(Number($id('shiftBar').value))>2)return $id('checkInfo').textContent='两张单据的定位标记未对齐。'
- mark('signature');render();window.scrollTo(0,0);break
+ case 'align':$id('shiftBar').value=0;align();break
  case 'reverse':
  if(!F('record')){
  const source=document.querySelector('[name="penSource"]:checked')?.value
@@ -121,7 +124,9 @@ document.addEventListener('click',e=>{
  }
  $id('back19').scrollIntoView({block:'start'});break
  case 'sign':popup('确认到岗',`预约后将为您安排次日的接驳车。是否确认到岗？<div class="dlgRow"><button class="dBtn" data-u="close">再想想</button><button class="dBtn major" data-hh="confirm">确认报到</button></div>`);break
- case 'confirm':mark('accepted');go(F('complete')?'end/home':F('alerted')?'end/wait':'end/job');break
+ case 'confirm':
+ if(F('complete')){$id('drawer').close();render();break}
+ mark('accepted');go('end/job');break
  }
 })
 })()

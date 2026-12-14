@@ -68,7 +68,6 @@
     }
   };
 
-  const available = slug => slug !== 'people' || Boolean(S.flags.cabinet);
   function header(searching) {
     return `<header class="rb-header"><div class="rb-wrap rb-brand">
       <a href="#paper" aria-label="洄津新闻首页">
@@ -96,7 +95,7 @@
     const q = searching ? String(S.rbQuery || '').trim() : '';
     const normalize = t => t.normalize('NFKC').toLowerCase().replace(/[\s，。、《》“”]/g,'');
     const keys = q.split(/\s+/g).map(normalize);
-    const list = ['coast','people','missing'].filter(available).filter(key=>{
+    const list = ['coast','people','missing'].filter(key=>{
       const n = news[key];
       const hay = normalize(['洄津新闻','记者',n.title,n.date,n.section,n.by,n.deck,n.html.replace(/<[^>]*>/g,'')].join(' '));
       return keys.every(s=>hay.includes(s));
@@ -129,7 +128,7 @@
   window.paperPage = p => {
     const slug = p.split('/')[1] || '';
     if (slug === 'notice') return gov();
-    const reading = Object.hasOwn(news,slug) && available(slug);
+    const reading = Object.hasOwn(news,slug);
     if (reading && slug === 'people') mark('people');
     const searching = slug === 'search';
     return `<div class="rb-site">${header(searching)}${reading ? article(slug) : indexPage(searching)}</div>`;

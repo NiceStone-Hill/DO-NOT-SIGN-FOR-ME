@@ -10,11 +10,11 @@ const nav = [
  ['archive','馆藏目录'],['archive/code','台号查询'],['archive/ship','船舶声档'],['archive/grad','水听站记录'],['archive/water','航海民俗'],['archive/plan','房产图纸']
 ];
 const files = [
- ['GX-81/016','archive/ship','“归汛”号冰缘联测 · 返航录音（摘录）','1981.04.27','极地　船医　冰下　漂冰'],
- ['BD-86/007','archive/grad','二厂附幼首届毕业典礼','1986.07.10','北堤　明汀　汪海宁　幼儿园　典礼'],
- ['SH-91/024','archive/water','罗燕口述 · 船员名册里的“水记”','1991.11.03','事务长罗燕　习俗　回航　船员　名字　偏旁'],
- ['JB-12/017','archive/plan','北堤站西翼房屋移交图与改建图','2012.08.19','钥匙　K-17　K17　幼儿园　西翼　改建　竣工　园舍移交图　房屋图纸'],
- ['KF-26/002','archive/code','旧水听站台号表','2026.05.09','摩斯　电码　台号　长短音　摩尔斯　编号　原带　音频']
+ ['GX-81/016','archive/ship','“归汛”号冰缘联测 · 返航录音（摘录）','1981.04.27','归汛号返航录音　极地　船医　林大夫　林医生　冰下水听器　漂冰　回航记录'],
+ ['BD-86/007','archive/grad','二厂附幼首届毕业典礼','1986.07.10','北堤　明汀幼儿园毕业典礼录音　明汀毕业典礼　1986年毕业典礼　1986届毕业典礼原带　二厂附属幼儿园　汪海宁　水听站　礼堂'],
+ ['SH-91/024','archive/water','罗燕口述 · 船员名册里的“水记”','1991.11.03','事务长罗燕　罗燕水记　习俗　船员名册　名字　偏旁　航海民俗'],
+ ['JB-12/017','archive/plan','北堤站西翼房屋移交图与改建图','2012.08.19','钥匙　K-17　幼儿园　东堤西翼楼　改建　竣工　园舍移交图　房屋图纸　平面图'],
+ ['KF-26/002','archive/code','旧水听站台号表','2026.05.09','摩斯密码　数字电码表　台号查询　长短音　摩尔斯电码　编号　原带　录音机台号表　北堤站']
 ];
 function portal(route,section) {
  const active=nav.find(([key])=>route===key)?.[1] || '馆藏目录';
@@ -32,9 +32,8 @@ function results(query) {
  const normalize=s=>s.toLowerCase().replace(/[^a-z0-9\u3400-\u9fff]/g,'');
  const words=query.split(/\s+/).map(normalize).filter(Boolean);
  if(!words.length)return '<div class="gj-advice">请输入题名或档号。</div>';
- const list = files.filter(([id,url,title,date,tags])=>{
-   if(!canVisit(url))return false;
-   const text=normalize([id,title,date,tags].join(' '));
+ const list = files.filter(([id,,title,date,tags])=>{
+   const text=[id,title,date,...tags.split(/\s+/)].map(normalize).join(' ');
    return words.every(w=>text.includes(w));
  });
  return `<div class="gj-sectiontitle"><strong>检索“${escape(query)}”</strong><span>共 ${list.length} 件</span></div>${list.length?`<div class="gj-list"><div class="gj-row gj-labels"><span>档号</span><span>题名</span><span>形成日期</span></div>${list.map(([num,url,label,date])=>`<a class="gj-row" href="#${url}"><span>${num}</span><span>${label}</span><span>${date}</span></a>`).join('')}</div>`:'<div class="gj-advice">未找到相关馆藏。</div>'}`;
@@ -45,20 +44,14 @@ function home() {
  <div><div class="gj-sectiontitle"><strong>馆讯</strong><span>2026 年 5 月</span></div>
  <h2>海洋开放日　北堤站录音上线</h2>
  <p>资料室完成了北堤站首批录音的数字化工作，原带由市海洋调查所和船员家属提供。</p>
- <div class="gj-note">本站提供分轨试听和录音文字稿。</div></div></div>`;
+ <div class="gj-note">本次公开的录音均为节选，原带由声像资料室保管。</div></div></div>`;
 }
 function catalogArticle(idx,category,main) {
  const [id,,title,date]=files[idx];
  return `<article class="gj-article"><div class="gj-series">${category}　 /　${id}</div><h1>${title}</h1><div class="gj-meta">形成日期　${date}　　　整理　声像资料室</div>${main}</article>`;
 }
-function shipRecord() {
- return has('hear-ship-1')?'<p class="gj-footnote">同船口述资料　事务长罗燕《船员名册里的“水记”》，1991 年 11 月。</p>':'';
-}
-document.addEventListener('clue-change',e=>{
- const related=$('#gj-ship-record');
- if(related&&e.detail==='hear-ship-1')related.innerHTML=shipRecord();
-});
 function ship(){
+ mark('ship');
  return catalogArticle(0,'海洋调查船录音',`
  <p>“归汛”号返航前的校时记录。两路信号由同一台录音机同步录下。</p>
  ${tape('ship')}
@@ -66,9 +59,10 @@ function ship(){
  <h2>随船医生的日记节选</h2>
  <blockquote class="gj-hand">四月二十七日　晴<br>又梦见冰封了海面。我往海床里钻，一直等，等了三百万年。<br>早饭时，轮机长在桌布上画了条裂缝。跟我梦里那条一模一样。<br>我没跟他说过。</blockquote>
  <p class="gj-footnote">日记由船医家属捐赠。航次采集的水样于当日送至北堤站西翼地下水池。</p>
- <div id="gj-ship-record">${shipRecord()}</div>`);
+ <p class="gj-footnote" id="gj-ship-record">同船口述资料　事务长罗燕《船员名册里的“水记”》，1991 年 11 月。</p>`);
 }
 function graduation(){
+ mark('grad');
  return catalogArticle(1,'北堤站原带',`
  <p>1986 年 7 月 10 日，北堤站小礼堂。节选自毕业胸针颁发环节。</p>
  <div class="gj-band">上台顺序　07 汪海宁　　02 何清　　11 高泽　　04 林渊</div>
@@ -145,7 +139,7 @@ function planwork(){
 function plan() {
  return catalogArticle(3,'房产档案',`
  <p>2012 年，原厂办幼儿园迁址。北堤站西翼交还调查所，后由海禾食品租用。</p>
- ${has('map')?planwork():'<p class="gj-advice">未选定地块。</p>'}`);
+ ${planwork()}`);
 }
 
 // The map uses an invented local coordinate system. All roads and blocks are drawn here.
@@ -245,7 +239,7 @@ let watchMap;
 function mapDetail(id) {
  const site=sites.find(s=>s[0]===id);
  if(!site)return '';
- const correct=site[0]==='B'&&has('code');
+ const correct=site[0]==='B';
  return `<div class="gj-selected ${correct?'matched':''}"><strong>${site[0]}　${site[3]}</strong><p>${site[5]}</p>
  ${correct?'<p class="gj-source">图档来源　北堤站西翼房屋移交图<br>洄津海洋声档馆　JB-12/017</p>':''}</div>`;
 }
@@ -346,7 +340,7 @@ function mapPin(x,y,message=''){
 function choose(id) {
  const site=sites.find(s=>s[0]===id);
  if(!site)return;
- if(id==='B'&&has('code'))mark('map');
+ if(id==='B')mark('map');
  document.querySelectorAll('[data-gj-site]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.gjSite===id)));
  $('.gj-at-details').innerHTML=mapDetail(id);
  mapPin(null,null);
@@ -377,7 +371,7 @@ let ctx=null,osc=[];
 function hush(){osc.splice(0).forEach(o=>{try{o.stop();}catch{}});}
 function beep(which) {
  const AudioClass=window.AudioContext||window.webkitAudioContext;
- if(!AudioClass){toast('此浏览器不支持单独回放。可看时长印带。');return;}
+ if(!AudioClass){toast('此浏览器不支持单独回放。');return;}
  $('.gj-article audio')?.pause();
  try {
    ctx ||= new AudioClass();ctx.resume();hush();
@@ -396,10 +390,9 @@ function beep(which) {
      }
      t+=.6;
    });
- } catch {toast('未能启动回放。可对照下方文字印带。');}
+ } catch {toast('未能启动回放。');}
 }
 function lookup(raw){
- if(!has('glyph')||!canVisit('archive/code'))return;
  const n=raw.trim().normalize('NFKC');
  if(n!=='302'){
    $('#gj-found').innerHTML=`<p class="gj-advice">${n.length===3?'未找到该台号。':'台号应为三位数字。'}</p>`;

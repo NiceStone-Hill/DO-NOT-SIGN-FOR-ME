@@ -1,47 +1,39 @@
 'use strict'
-// Pages in reading order. Optional page numbers are kept outside the simulated sites.
+// Reference order for the optional folio. Search and navigation are independent.
 const trailSteps=[
  ['mail/offer','offer'],['mail/doc-key','key'],['chat/jiang','jiang'],['hr/check','signature'],
  ['board/work','glyph'],['archive/code','code'],['atlas','map'],['archive/plan','location'],
- ['sea/history','history'],['garden/history','gardenHistory'],['garden/album','cabinet'],
- ['paper/people','people'],['archive/grad','hear-grad-1'],['chat/home','home'],
- ['archive/ship','hear-ship-1'],['archive/water','water'],['mail/doc-file','record'],
- ['chat/aunt','alerted'],['compose','complete']
+ ['chat/aunt','alerted'],['sea/history','history'],['garden/history','gardenHistory'],
+ ['garden/album','cabinet'],['paper/people','people'],['archive/grad','grad'],['chat/mom','home'],
+ ['archive/ship','ship'],['archive/water','water'],['mail/doc-file','record'],['compose','complete']
 ]
-const stepDone=s=>!!S.flags[s[1]]
-const stepNumber=i=>String(i+1).padStart(2,'0')
-function nextIndex(){
- const i=trailSteps.findIndex(s=>!stepDone(s))
- return i<0?trailSteps.length:i
+const legacyRoutes={
+ 'mail/lost':'chat/mom','mail/home':'chat/mom','chat/lost':'chat/mom','chat/home':'chat/mom',
+ 'mail/mom':'chat/mom','mail/jiang':'chat/jiang','mail/aunt':'chat/aunt',
+ 'mail/room':'chat/room','mail/thesis':'chat/thesis','garden/vote':'garden/history'
 }
-function resumeRoute(){
- const i=nextIndex()
- return i===trailSteps.length?'end/home':trailSteps[Math.max(0,i-1)][0]
-}
-const oldFamily=/^mail\/(lost|jiang|home|aunt)$/
 function normalizeRoute(p){
  if(/^hr\/(key|file|guide)$/.test(p))return p.replace('hr/','mail/doc-')
- if(p==='garden/vote')return 'garden/history'
- if(oldFamily.test(p))return p.replace('mail/','chat/')
+ if(Object.hasOwn(legacyRoutes,p))return legacyRoutes[p]
  return /^(mail|chat|compose|sea|hr|paper|board|garden|archive|atlas|end)(\/[\w-]+)?$/.test(p)?p:'mail/offer'
 }
+// Only the follow-up mail and its attachment are not on the device until delivery.
 function canVisit(p){
- if(['compose','chat/aunt','chat/lost'].includes(p))return true
- if(p==='mail/update')return !!S.flags.water
- if(p==='garden/album'&&!S.classYear&&!S.flags.cabinet)return false
- const i=trailSteps.findIndex(s=>s[0]===p)
- if(i>=0)return i<=nextIndex()
- const required={
-   'hr/receipt':'jiang','hr/sign':'record','chat/home':'hear-grad-1',
-   'chat':'key','board':'signature','archive':'glyph','atlas':'code','sea':'location','garden':'history'
- }
- const req=required[p]||required[p.split('/')[0]]
- return !req||!!S.flags[req]
+ return !['mail/update','mail/doc-file'].includes(p)||!!S.flags.water
 }
 function migrateProgress(){
- if(S.flags.senior||S.flags.gardenHistory||S.flags.cabinet)S.flags.history=true
+ if(S.flags['hear-grad-1']||S.flags.home)S.flags.grad=true
+ if(S.flags['hear-ship-1'])S.flags.ship=true
+ if(S.flags.alerted)S.flags.location=true
+ if(S.flags.signature)S.line='B6'
+ if(S.line==='B6')S.flags.signature=true
+ if(S.flags['ending-wait'])S.flags.declined=true
+ if(S.tabs.mail&&normalizeRoute(S.tabs.mail).startsWith('chat/'))S.tabs.mail='mail/offer'
+ if(S.tabs.chat)S.tabs.chat=normalizeRoute(S.tabs.chat)
+ for(const id of ['room','thesis']){
+  delete S.stars[id];delete S.deleted[id];delete S.seen[id]
+ }
  if(S.folder==='family')S.folder='inbox'
- if(oldFamily.test(S.tabs.mail))S.tabs.mail='mail/offer'
  S.draft.to=S.draft.to.filter(k=>!['mom','aunt'].includes(k))
  if(/^(yun-72|xinghe521)@/.test(S.draft.extra))delete S.draft.extra
  // Keep evidence and notes in old saves. Private correspondence belongs in chat.
@@ -61,39 +53,42 @@ function migrateProgress(){
    S.revision=2
  }
  for(const [k,v] of Object.entries(S.tabs)){
-   if(!Object.hasOwn(sites,k)||!canVisit(v)||tabOf(v)!==k)delete S.tabs[k]
+   if(!canVisit(v)||tabOf(v)!==k)delete S.tabs[k]
  }
  S.tabs.mail??='mail/offer'
  save()
 }
 function updateTrail(){
- const i=trailSteps.findIndex(s=>s[0]===route)
- const visible=!!S.showPages&&i>=0&&i<=nextIndex()
+ const i=trailSteps.findIndex(s=>s[0]===(route==='hr/records'?'mail/doc-file':route))
+ const visible=!!S.showPages&&i>=0&&(route!=='chat/mom'||S.flags.grad)
  document.body.classList.toggle('with-folio',visible)
- $id('trail').textContent=visible?stepNumber(i)+' / '+trailSteps.length:''
+ $id('trail').textContent=visible?String(i+1).padStart(2,'0')+' / '+trailSteps.length:''
  syncChatIcon()
+}
+function chatUnread(id){
+ if(id==='mom')return S.flags.grad&&!S.flags.home
+ if(id==='aunt')return S.flags.location&&!S.flags.alerted&&!S.seen.auntSite||S.flags.record&&!S.seen.auntWork
+ return false
 }
 function syncChatIcon(){
  const msg=$id('msgApp')
  if(!msg)return
- const waiting=S.flags.record&&!S.flags.alerted&&!S.seen.auntNotice
- const pending=S.flags['hear-grad-1']&&!S.flags.home
- msg.classList.toggle('pending',!!pending||!!waiting)
- msg.href=waiting?'#chat/aunt':pending?'#chat/home':'#'+(S.tabs.chat||'chat/lost')
+ const latest=chatUnread('aunt')?'aunt':chatUnread('mom')?'mom':''
+ msg.classList.toggle('pending',!!latest)
+ msg.href=latest?'#chat/'+latest:'#chat'
 }
 document.addEventListener('clue-change',e=>{
  updateTrail()
- if(e.detail==='water'&&!S.seen.update){
-   const a=document.createElement('div')
-   a.id='dmAlert';a.role='status';a.innerHTML=ic('Mail')+' 海禾人事　交接材料已更新'
-   $id('bar').append(a)
-   setTimeout(()=>a.remove(),8500)
- }
- if(e.detail==='hear-grad-1'&&!S.flags.home||e.detail==='record'&&!S.flags.alerted){
-   const a=document.createElement('div')
-   a.id='dmAlert';a.role='status';a.innerHTML=ic('Users')+(e.detail==='record'?' 姨妈　沐沐，你方便说话吗？':' 妈妈　[视频]')
-   $id('bar').append(a)
-   setTimeout(()=>a.remove(),8500)
- }
+ let message=''
+ if(e.detail==='water'&&!S.seen.update)message='海禾人事　交接材料已更新'
+ if(e.detail==='grad'&&chatUnread('mom'))message='妈妈　沐沐，找着你俩那盘老录像了'
+ if(e.detail==='location'&&chatUnread('aunt'))message='姨妈　车队那位师傅回电话了'
+ if(e.detail==='record'&&chatUnread('aunt'))message='姨妈　沐沐，你方便说话吗？'
+ if(!message)return
+ $id('dmAlert')?.remove()
+ const a=document.createElement('div')
+ a.id='dmAlert';a.role='status';a.innerHTML=ic(e.detail==='water'?'Mail':'Users')+' '+message
+ $id('bar').append(a)
+ setTimeout(()=>a.remove(),6200)
 })
 document.addEventListener('page-ready',()=>$id('dmAlert')?.remove())

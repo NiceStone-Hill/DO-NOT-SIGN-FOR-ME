@@ -40,7 +40,7 @@
 
   window.openClassYear = query => {
     const term = String(query ?? '').normalize('NFKC').replace(/\s+/g, '');
-    if (!/^(?:(?:1986|一九八六)(?:年|届)?|首届|第[一1]届)$/.test(term)) return false;
+    if (!/^(?:明汀(?:幼儿园)?|二厂附幼)?(?:(?:1986|一九八六)(?:年|届)?|首届|第[一1]届)(?:毕业(?:生|纪念)?照?|照片|合影)?$/.test(term)) return false;
     S.classYear = '1986';
     save();
     return true;
@@ -71,7 +71,6 @@
       return;
     }
     result.innerHTML = albumEntry();
-    document.dispatchEvent(new CustomEvent('clue-change'));
     result.scrollIntoView({block:'nearest'});
   });
   document.addEventListener('input', e => {
@@ -86,6 +85,7 @@
     </div>` : `<img src="img/classroom.webp" alt="实验班教室里空着的小木椅，桌上留着一只纸船">`;
   }
   function album() {
+    S.classYear = '1986';
     mark('cabinet');
     return `<article class="mt-wrap mt-columns mt-album">
       <figure>
@@ -110,8 +110,7 @@
 
   const pages = {home, admit, history, album};
   window.gardenPage = route => {
-    let page = route.split('/')[1] || '';
-    if (page === 'album' && S.classYear !== '1986') page = 'history';
+    const page = route.split('/')[1] || '';
     if (page === 'history') mark('gardenHistory');
     const display = Object.prototype.hasOwnProperty.call(pages,page) ? pages[page] : home;
     return `<div class="mt-site">${header(page)}<div class="mt-page">${display()}</div>
