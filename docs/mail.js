@@ -49,8 +49,20 @@ function inFolder(m,id){
  if(id==='deleted')return !!S.deleted[key]
  return !S.deleted[key]&&(id==='inbox'||id===m[6]||id==='stars'&&S.stars[key])
 }
+function hasMail(id){
+ if(id==='draft'){
+  const {items,to,subject,text}=S.draft
+  return !!(items.length||to.length||subject?.trim()||text?.trim())
+ }
+ if(id==='sent')return S.outbox.length>0
+ return messages.some(m=>inFolder(m,id))
+}
+const defaultFolder=()=>hasMail('inbox')?'inbox':'deleted'
+function folderAttrs(id){
+ return `data-folder="${id}"${hasMail(id)?'':' disabled'}`
+}
 function countBadge(id){
- if(id==='draft')return S.draft.items.length||S.draft.to.length||S.draft.text?'1':''
+ if(id==='draft')return hasMail(id)?'1':''
  return messages.filter(m=>inFolder(m,id)&&isUnread(m[0])).length||''
 }
 function refreshDelivery(){
@@ -71,7 +83,15 @@ function syncReadState(){
    row.classList.toggle('unread',unread)
    row.querySelector('a').setAttribute('aria-label',(unread?'未读，':'已读，')+row.querySelector('.insub').textContent)
  })
- document.querySelectorAll('[data-folder] [data-count]').forEach(el=>el.textContent=countBadge(el.closest('[data-folder]').dataset.folder))
+ syncFolders()
+}
+function syncFolders(){
+ document.querySelectorAll('button[data-folder]').forEach(button=>{
+   const id=button.dataset.folder
+   button.disabled=!hasMail(id)
+   const count=button.querySelector('[data-count]')
+   if(count)count.textContent=countBadge(id)
+ })
 }
 document.addEventListener('page-ready',syncReadState)
 document.addEventListener('game-reset',()=>{q='';selected=''})
@@ -94,11 +114,11 @@ function mainMail(){
  let list=rows.map(([id,from,subj,date,desc,,,meta],i)=>{
  let unread=isUnread(id)
  return `<div data-mail="${id}" class="inrow ${id===selected?'selected':''} ${unread?'unread':''}"><a href="#mail/${id}"><div class="infrom"><b>${from}</b><time>${date.startsWith('05-18')?date.slice(6):date.slice(0,5).replace('-','月')+'日'}</time></div><div class="insub">${['offer','update'].includes(id)?ic('Paperclip'):''}${subj}</div><div class="inprev">${desc}</div></a><button class="starToggle plain" data-em="star" data-id="${id}" title="星标邮件">${ic('Star',S.stars[id]?'lit':'')}</button></div>`}).join('')
- return `<div class="mailMiddle"><div class="mlTitle"><strong>${q?'搜索结果':folderDefs.find(x=>x[0]===S.folder)?.[2]||'收件箱'} <small>${rows.length}</small></strong><button class="plain" title="收取邮件" data-em="refresh">${ic("RefreshCw")}</button><button class="plain" data-em="filter" title="筛选邮件">${ic('Filter')}</button></div><div class="mailList">${list||'<div class="emptyMail"><p>没有找到邮件</p><button class="linkbtn" data-folder="inbox">返回收件箱</button></div>'}</div></div><div class="mailRead">${readPane(m,idx,rows)}</div>`
+ return `<div class="mailMiddle"><div class="mlTitle"><strong>${q?'搜索结果':folderDefs.find(x=>x[0]===S.folder)?.[2]||'收件箱'} <small>${rows.length}</small></strong>${ic("RefreshCw")}<button class="plain" data-em="filter" title="筛选邮件">${ic('Filter')}</button></div><div class="mailList">${list||'<div class="emptyMail"><p>没有找到邮件</p><button class="linkbtn" data-em="resetSearch">返回邮件列表</button></div>'}</div></div><div class="mailRead">${readPane(m,idx,rows)}</div>`
 }
 function navMail(){
  return `<aside class="mailSide"><button class="writeBtn" data-em="new">${ic('SquarePen')} 写信</button>
- ${folderDefs.map(([id,icon,title],i)=>`${i===5?'<div class="folderCap">我的文件夹</div>':''}<button data-folder="${id}" class="${S.folder===id&&!q?'active':''}">${ic(icon)}${title}<span data-count>${countBadge(id)}</span></button>`).join('')}
+ ${folderDefs.map(([id,icon,title],i)=>`${i===5?'<div class="folderCap">我的文件夹</div>':''}<button ${folderAttrs(id)} class="${S.folder===id&&!q?'active':''}">${ic(icon)}${title}<span data-count>${countBadge(id)}</span></button>`).join('')}
  <div class="sideBottom"><button data-em="contacts">${ic("BookUser")} 通讯录</button><div class="mailQuota"><div><i></i></div>已用 1.27 GB / 5 GB</div></div></aside>`
 }
 window.mailPage=p=>{
@@ -108,14 +128,17 @@ window.mailPage=p=>{
  selected=p.split('/')[1]||''
  if(selected==='update'&&!S.seen.update){q='';S.folder='inbox';S.inboxScroll=0}
  if(composing){S.folder='draft';q=''}
- else if(S.folder==='draft')S.folder='inbox'
+ else if(!q&&(S.folder==='draft'||!hasMail(S.folder))){
+  S.folder=defaultFolder()
+  S.inboxScroll=0
+ }
  if(selected&&activeMail()){S.seen[selected]=true;if(selected==='offer')mark('offer');if(selected==='update'||selected==='offer')$id('dmAlert')?.remove()}
  const pane=composing?composeHTML():mainMail()
  save()
- return `<div class="mailer ${selected?'showLetter':''} ${composing||S.folder==='sent'?'writing':''}"><header class="mailTop"><button class="plain sideToggle" data-em="menu" title="邮箱目录">${ic('Menu')}</button><button class="ycName plain" data-folder="inbox">${stamp}<strong>榆川大学</strong><span>学生邮箱</span></button><form class="mailFind" id="mailSearch"><button title="搜索" class="plain">${ic('Search')}</button><input name="query" placeholder="搜索本邮箱" aria-label="搜索本邮箱" autocomplete="off" value="${esc(q)}">${q?'<button type="button" class="plain" data-folder="inbox">×</button>':''}</form>
+ return `<div class="mailer ${selected?'showLetter':''} ${composing||S.folder==='sent'?'writing':''}"><header class="mailTop"><button class="plain sideToggle" data-em="menu" title="邮箱目录">${ic('Menu')}</button><button class="ycName plain" data-folder="inbox">${stamp}<strong>榆川大学</strong><span>学生邮箱</span></button><form class="mailFind" id="mailSearch"><button title="搜索" class="plain">${ic('Search')}</button><input name="query" placeholder="搜索本邮箱" aria-label="搜索本邮箱" autocomplete="off" value="${esc(q)}">${q?'<button type="button" class="plain" data-em="resetSearch" aria-label="清除搜索">×</button>':''}</form>
  <button class="plain mailUser" data-em="profile"><span>沈</span><b>沈沐清</b>${ic('ChevronDown')}</button></header><div class="mailWork">${navMail()}${pane}</div></div>`
 }
-function sentHTML(){return `<section class="editor"><h2>已发送</h2>${S.outbox.length?S.outbox.slice().reverse().map(x=>`<details class="sentItem"><summary>${esc(x.subject)}　·　${esc(x.to.join('、'))}</summary><p>${esc(x.text)}</p>附件　${esc(x.items.join('、'))||'无'}<blockquote>${esc(x.note)}</blockquote></details>`).join(''):'暂无已发送邮件。'}<p><a href="#mail/offer">返回录用信</a></p></section>`}
+function sentHTML(){return `<section class="editor"><h2>已发送</h2>${S.outbox.slice().reverse().map(x=>`<details class="sentItem"><summary>${esc(x.subject)}　·　${esc(x.to.join('、'))}</summary><p>${esc(x.text)}</p>附件　${esc(x.items.join('、'))||'无'}<blockquote>${esc(x.note)}</blockquote></details>`).join('')}<p><a href="#mail/offer">返回录用信</a></p></section>`}
 function proofItems(d){return proof.filter(([key])=>S.flags[key]).map(([key,name,url,memo])=>`<div><label><input type="checkbox" data-item="${key}" ${d.items.includes(key)?'checked':''}> ${name}</label><small>${S.submitted?.includes(key)?'已寄给陶记者':memo}</small></div>`).join('')||'暂无附件'}
 function composeHTML(){
  let d=S.draft
@@ -167,6 +190,7 @@ document.addEventListener('input',e=>{
  else if(d.item||d.rcpt){let field=d.item?'items':'to',v=d.item||d.rcpt;S.draft[field]=S.draft[field].filter(x=>x!==v);if(t.checked)S.draft[field].push(v)}
  else return
  save()
+ syncFolders()
 })
 document.addEventListener('click',e=>{
  const doc=e.target.closest('[data-doc]')
@@ -176,15 +200,19 @@ document.addEventListener('click',e=>{
  let d=b.dataset,m=activeMail()
  if(d.to){S.draft.to=[...new Set([...S.draft.to,d.to])];save();return}
  if(d.nav)return go('mail/'+d.nav)
- if(d.folder){$id('drawer').close();return chooseFolder(d.folder)}
+ if(d.folder){
+  if(b.disabled||!hasMail(d.folder))return
+  $id('drawer').close()
+  return chooseFolder(d.folder)
+ }
  switch(d.em){
  case 'profile':profile();break
  case 'contacts':popup('通讯录',addrs.map(([k,n,address])=>`<p><a href="#compose" data-to="${k}">${n}</a>　${address}</p>`).join(''));break
  case 'menu':popup('邮箱目录',`<div class="mobFolders">${navMail()}</div>`);break
  case 'new':go('compose');break
  case 'list':go('mail');break
- case 'filter':popup('筛选邮件',folderDefs.filter((_,i)=>![2,3].includes(i)).map(([id,icn,t])=>`<div><button class="linkbtn" data-folder="${id}">${ic(icn)}　${t}</button></div>`).join(''));break
- case 'refresh':toast('已同步，暂无新邮件');break
+ case 'resetSearch':chooseFolder(defaultFolder());break
+ case 'filter':popup('筛选邮件',folderDefs.filter(([id])=>!['draft','sent'].includes(id)).map(([id,icn,t])=>`<div><button class="linkbtn" ${folderAttrs(id)}>${ic(icn)}　${t}</button></div>`).join(''));break
  case 'remove':S.deleted[selected]=!S.deleted[selected];save();go('mail');break
  case 'star':S.stars[d.id]=!S.stars[d.id];save();document.querySelectorAll('[data-id="'+d.id+'"] svg').forEach(el=>el.classList.toggle('lit',S.stars[d.id]));syncReadState();if(S.folder==='stars'&&!S.stars[d.id])go('mail');break
  case 'detail':popup('邮件详情',`发件人　${m[1]}<br>${m[5]}<p>收件人　沈沐清<br>${student}</p>发送时间　2026-${m[3]}`);break
@@ -193,7 +221,16 @@ document.addEventListener('click',e=>{
  const reply=d.em==='reply'
  S.draft={to:reply?[target]:[],extra:reply&&target.includes('@')?target:'',subject:(reply?'回复：':'转发：')+m[2],text:'\n\n---- 原邮件 ----\n'+m[1]+'　'+m[3]+'\n'+document.querySelector('.letterBody').innerText,items:[]};save();go('compose');break}
  case 'send':send();break
- case 'temp':case 'cancel':save();go('mail/offer');toast('已保留在草稿箱');break
+ case 'temp':case 'cancel':{
+  S.draft.subject=$id('eSub').value
+  S.draft.text=document.querySelector('[data-compose=text]').value
+  const saved=hasMail('draft')
+  if(!saved&&d.em==='temp')return
+  if(!saved)S.draft={to:[],items:[]}
+  save();go('mail/offer')
+  if(saved)toast('已保留在草稿箱')
+  break
+ }
  }
 })
 })()
