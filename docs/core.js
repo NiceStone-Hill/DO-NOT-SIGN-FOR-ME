@@ -66,7 +66,7 @@ function syncGame(){
 }
 let pendingChat=''
 function notifySync(previous){
- const changed=Object.keys(S).filter(key=>different(previous[key],S[key]))
+ const changed=Object.keys({...previous,...S}).filter(key=>different(previous[key],S[key]))
  if(!changed.length)return
  const flagsChanged=(...keys)=>keys.some(k=>!!previous.flags[k]!==!!S.flags[k])
  const newMail=changed.some(k=>['deleted','stars','outbox'].includes(k))
@@ -179,6 +179,8 @@ function navigate(){
    history.replaceState({session:navID,index:navIndex},'')
  }
  let next=normalizeRoute(location.hash.slice(1)||initialPage())
+ // Index private records normally, but preserve the meeting puzzle on direct or old URLs.
+ if(next==='hr/records'&&!meetingUnlocked())next='team/records'
  if(!canVisit(next)){
    next='mail/offer'
  }
@@ -196,9 +198,11 @@ function navigate(){
 function render(){
  const sc=$id("screen"),at=window.scrollY
  sc.querySelectorAll('audio,video').forEach(a=>a.pause())
- let page={team:window.teamPage,chat:window.chatPage,mail:window.mailPage,hr:window.companyPage,sea:window.companyPage,garden:window.gardenPage,paper:window.newsPage,notice:window.newsPage,board:window.newsPage,archive:window.geoPage,atlas:window.geoPage,end:window.endPage}[current]
+ const needsLogin=current==='hr'&&!signedInAtHaihe()
+ const service=needsLogin?'team':current
+ const page={team:window.teamPage,chat:window.chatPage,mail:window.mailPage,hr:window.companyPage,sea:window.companyPage,garden:window.gardenPage,paper:window.newsPage,notice:window.newsPage,board:window.newsPage,archive:window.geoPage,atlas:window.geoPage,end:window.endPage}[service]
  document.title=sites[current][0]+(current==='mail'?' - 沈沐清':'')
- sc.className='site-'+current;sc.innerHTML=page? page(route) : '<p>正在载入文档…</p>'
+ sc.className='site-'+service;sc.innerHTML=page? page(route) : '<p>正在载入文档…</p>'
  if(document.querySelector('.mailList'))document.querySelector('.mailList').scrollTop=S.inboxScroll||0
  if(at)window.scrollTo(0,at)
  updateTrail()

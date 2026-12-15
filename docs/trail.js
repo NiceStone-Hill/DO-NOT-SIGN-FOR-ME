@@ -4,7 +4,7 @@ const trailSteps=[
  'mail/offer','mail/doc-key','chat/jiang','hr/check','board/work','archive/code','atlas',
  'chat/aunt','garden','garden/album','paper/people','archive/grad','chat/mom','hr/records','compose'
 ]
-const sameScene={'archive/plan':'atlas','garden/admit':'garden','garden/history':'garden'}
+const sameScene={'team/records':'hr/records','team/meetings':'hr/records','team/handover':'hr/records','archive/plan':'atlas','garden/admit':'garden','garden/history':'garden'}
 const legacyRoutes={
  'mail/doc-guide':'mail/doc-key','hr/guide':'mail/doc-key','hr/file':'hr/records',
  'mail/doc-file':'hr/records','mail/update':'hr/records',
@@ -12,9 +12,11 @@ const legacyRoutes={
  'mail/mom':'chat/mom','mail/jiang':'chat/jiang','mail/aunt':'chat/aunt',
  'mail/room':'chat/room','mail/thesis':'chat/thesis','garden/vote':'garden/history'
 }
+const signedInAtHaihe=()=>S.workAccount==='HH-26184'
+const meetingUnlocked=()=>signedInAtHaihe()&&!!S.flags.rollcall&&!!S.workMinutes
 function normalizeRoute(p){
  if(p==='hr/key')return 'mail/doc-key'
- if(Object.hasOwn(legacyRoutes,p))return legacyRoutes[p]
+ if(Object.hasOwn(legacyRoutes,p))p=legacyRoutes[p]
  return /^(mail|chat|compose|sea|team|hr|paper|board|garden|archive|atlas|end)(\/[\w-]+)?$/.test(p)?p:'mail/offer'
 }
 // Public records can be searched in any order. Exclude obsolete entries from old tabs.

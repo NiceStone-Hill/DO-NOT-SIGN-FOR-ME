@@ -10,7 +10,7 @@ const messages=[
  ['apply','投递助手','投递成功｜海禾食品已收到您的简历','05-12 15:36','本月累计投递 63 个岗位，查看最新进展。','push@joblist.example','work','海投 洄津 63 行政管理岗',`<h3>简历已投递</h3>沈沐清，本月累计投递 63 个职位，已有 18 家查看。<p>最近投递记录</p><ul><li>洄津海禾食品股份有限公司　行政管理岗　已查看</li><li>北堤海运代理　业务内勤　已投递</li><li>鹤林百货　管理培训生　已投递</li></ul>`],
  ['paper','洄津新闻 · 采访组','回复：北堤夜班人员失联的情况','05-09 08:41','沈女士，昨天的报道发出后，有人认出了照片里的候车点。','tao@newsdesk.example','other','表姐 陶敏 记者 北堤 失联 B6',`沈女士，您好。<p>昨天《去北堤上夜班后，三人先后失联》在洄津新闻客户端上线。有人认出了照片里的候车点，暂时还没人能说清这趟车最后停在哪儿。</p><p>我会继续跟进。您之前提到的派工单和签字记录，麻烦留一下原件。录音也请保留完整文件，方便我们核实时间和地点。</p>陶敏<br>洄津新闻　调查组`],
  ['store','榆川大学图书馆','图书归还提醒','05-06 07:30','您借阅的《组织行为学》即将到期。','lib@ycu.edu.cn','campus','',`读者沈沐清，您好。<p>您借阅的《组织行为学》将于 2026 年 5 月 20 日到期。毕业生离校前请还清全部图书。</p>本邮件由系统自动发出，请勿直接回复。`],
- ['grad','管理学院办公室','2026 届毕业生信息核对','04-02 10:24','工商管理专业同学请于本周完成学籍核对。','biz@ycu.edu.cn','campus','学号 沈沐清 籍贯 洄津',`<h3>学籍登记摘要</h3><p>姓名　沈沐清　　性别　女<br>出生年月　2004 年 2 月<br>籍贯　洄津市北堤区<br>学号　2022040719<br>院系　管理学院　工商管理专业</p>核对状态　本人已确认`],
+ ['grad','管理学院办公室','2026 届毕业生信息核对','04-02 10:24','工商管理专业同学请于本周完成学籍核对。','biz@ycu.edu.cn','campus','学号 学籍 学籍信息 学籍核对 学号后四位 学号末四位 学生证号 沈沐清 籍贯 洄津',`<h3>学籍登记摘要</h3><p>姓名　沈沐清　　性别　女<br>出生年月　2004 年 2 月<br>籍贯　洄津市北堤区<br>学号　2022040719<br>院系　管理学院　工商管理专业</p>核对状态　本人已确认`],
  ['fair','东禾物流校园招聘','春招宣讲会席位预约成功','03-20 09:30','请于 3 月 23 日在大学生活动中心签到。','join@donghe.example','work','',`沈沐清同学，您已成功预约东禾物流 2026 春招宣讲会。现场可提交纸质简历，应聘岗位不限专业。<p>管理培训生面谈安排在次日上午 9 点，地点另行通知。</p>`]
 ]
 const addrs=[['press','陶敏（洄津新闻）','tao@newsdesk.example'],['hr','海禾人力资源部','campus@haihe-food.cn']]
@@ -27,10 +27,10 @@ function body(m){
  <div class="offerText"><p>沈沐清同学，你好！</p>
  <p>恭喜你被我司行政管理岗录用。经部门确认，你无需再次参加面试。请于 5 月 19 日上午到北堤厂区报到。</p>
  <p class="mailTerms"><span>工作地点<b>洄津市 · 北堤区</b></span><span>税前月薪<b>7,800 元</b></span><span>住宿安排<b>员工宿舍</b></span></p>
- <p>宿舍已经安排好了。上一位住户还没还钥匙，登记表我放在附件里了。要是今天还没退，我再给你换一间。</p>
+ <p>给你留的是西翼 K-17。上一位住户还没退钥匙，登记表附在邮件里了。如果今天还没还，我再给你换一间。</p>
  <div class="mailSign"><span><a href="#sea"><bdi>www.haihe-food.cn</bdi></a></span><span>海禾食品人力资源部　薛洋</span></div></div></div>
  <div class="attachCap">${ic('Paperclip')} 附件（1）</div><div class="attachRow">${attachment('mail/doc-key','员工宿舍钥匙登记表.pdf','128 KB')}</div>
- <div class="hireID"><span>海禾协作　工号 <b>HH-26184</b></span><a class="hireRegister" href="#sea/register">新员工注册</a></div>`
+ <div class="hireID"><span>海禾协作　预入职工号 <b>HH-26184</b></span><a class="hireRegister" href="#sea/register">新员工注册</a></div>`
  default:return m[8]||''
  }}
 function readPane(m,idx,rows){
@@ -42,7 +42,7 @@ function readPane(m,idx,rows){
  <div class="letterBody">${body(m)}</div></article></div>`
 }
 let selected='',q=''
-window.mailIndex=()=>messages.map(([id,from,title,,desc,addr])=>['mail/'+id,title,from+'　'+desc,addr])
+window.mailIndex=()=>messages.map(([id,from,title,,desc,addr,,keywords])=>['mail/'+id,title,from+'　'+desc,addr+' '+keywords])
 const initiallyUnread=new Set(['jobs','offer','reject','paper','store'])
 const isUnread=id=>initiallyUnread.has(id)&&!S.seen[id]
 function inFolder(m,id){
@@ -145,7 +145,7 @@ function composeHTML(){
  </div></section>`
 }
 window.checkRescue=()=>{
- if(!S.flags.alerted||!proof.every(([k])=>S.submitted?.includes(k)))return false
+ if(!S.flags.alerted||!S.flags.rollcall||!proof.every(([k])=>S.submitted?.includes(k)))return false
  mark('complete')
  go('end/home')
  return true
@@ -157,9 +157,9 @@ function send(){
  let replies=[]
  if(d.to.includes('press')){
  S.submitted=[...new Set([...(S.submitted||[]),...d.items])]
- const missing=proof.filter(x=>!S.submitted.includes(x[0]))
+ const missing=proof.filter(x=>!S.submitted.includes(x[0])||x[0]==='record'&&!S.flags.rollcall)
  if(missing.length){
- const questions={location:'站房的位置有图吗？我得跟另外两家核对地点。',signature:'她在 B6 班车上的领餐签字和五月的钥匙登记，能帮我对一对吗？',jiang:'车上那张派工单还在吗？上面有用工单位。',glyph:'夜班那段录音我需要没剪过的版本。',record:'还有没有材料能说明她为什么没能离开？'}
+ const questions={location:'站房的位置有图吗？我得跟另外两家核对地点。',signature:'她在 B6 班车上的领餐签字和五月的钥匙登记，能帮我对一对吗？',jiang:'车上那张派工单还在吗？上面有用工单位。',glyph:'夜班那段录音我需要没剪过的版本。',record:S.flags.record?'这份档案能和北堤夜班交接会的原件核对一下吗？':'还有没有材料能说明她为什么没能离开？'}
  replies.push('陶敏　收到，谢谢你。'+questions[missing[0][0]])
  }else replies.push('陶敏　原件收到了。我这就去联系另外两家。'+(S.flags.alerted?'':'你姨妈知道这个地址吗？'))
  }

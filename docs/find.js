@@ -8,7 +8,7 @@
  ['chat/mom','妈妈','先别急着买票。','母亲 妈 妈妈 聊天记录 妈妈的聊天记录 家里 家人 报案 寻人启事'],
  ['chat/room','何小雨','你的学士帽还在我柜子里，下周带给你哈','室友 同学 学士帽 衬衫 何小雨 小雨 毕业照 向日葵'],
  ['chat/thesis','宋老师','你先顾家里，答辩的事我去说。','宋老师 导师 指导老师 毕业论文 毕业答辩 论文 终稿'],
- ['hr/check','B6 班车 · 签字记录','海禾后勤　江澄　4 月至 5 月','海禾后勤 B6班车 B6签字 B6班车领餐签字记录 领餐签字 领餐签字记录 B6领餐签字 B6夜班 签字记录 江澄签字 海禾食品 后勤 临2716 领餐 电子领餐回单 领餐回单 签领 签领单 后勤管理处 B6 B6线 B6接驳车 海禾后勤B6线随车供餐签领记录 签领记录 签字 异议 核对 签名 对照 B6接驳线 交接单'],
+ ['hr/check','B6 班车 · 签字记录','海禾后勤　员工服务平台　4 月至 5 月','海禾后勤 B6班车 B6签字 B6班车领餐签字记录 领餐签字 领餐签字记录 B6领餐签字 B6夜班 签字记录 江澄签字 海禾食品 后勤 临2716 领餐 电子领餐回单 领餐回单 签领 签领单 后勤管理处 B6 B6线 B6接驳车 海禾后勤B6线随车供餐签领记录 签领记录 签字 异议 核对 签名 对照 B6接驳线 交接单'],
  ['board/work','[急招] 北堤夜班，散班结 1600','当晚结　洄津站　潮水退了　04-06 发帖，05-17 更新','当晚结 当天结 日结 招工 招聘 兼职 短工平台 海禾夜班 海禾临工 潮水退了 潮水退了北堤夜班 B60517 论坛 B6线 北堤听录 夜间听录 临工 听录音 1600 一千六'],
  ['archive/code','台号查询及数字电码表','洄津市海洋调查所　北堤站录音资料','KF26002 旧水听站台号表 录音机台号 台号表 洄津海洋声档馆台号表 洄津海洋声档馆 台站查询 台号查询 摩斯密码 摩尔斯电码 莫尔斯 摩斯电码 对照表 录音编号 水听站 声档馆'],
  ['atlas','北堤站区地图','洄津地图　北堤东端旧水听站','洄津地图北堤站区 北堤站区地图 北堤地图 北堤旧站地图 水听站地图 北堤水听站地图 北堤旧水听站地图 北堤东端旧水听站地图 302台 302号台 302台站 302 302旧址 302台旧址 水听站旧址 地图 北堤东端旧水听站 北堤旧站 红灯桩 杨树'],
@@ -34,7 +34,7 @@
  ['archive/water','口述史 · 船上的水记','市海洋调查所　船员口述资料','SH91024 事务长罗燕船员名册里的水记 归汛号船员名册 船员名册 水记 归汛号水记 归汛号罗燕 二厂船队名册 罗燕 事务长罗燕 事务长 航海民俗 水字 名字 姓名登记 水印'],
  ['chat/aunt','姨妈','聊天记录','阿姨 姨妈 姨妈聊天记录 江澄家属 家属 定位 外套 家人'],
  ['mail/paper','洄津新闻 · 回复：北堤夜班人员失联的情况','陶敏　5 月 9 日','陶敏 陶记者 洄津新闻陶敏 洄津新闻的陶敏 陶敏记者 采访组 邮箱 联系方式 媒体 采访组 新闻客户端 tao@newsdesk.example'],
- ['hr/records','沈沐清 · 家庭面谈档案 07-19','明汀幼儿园　2008 年 6 月 12 日','0719 0714 0726 家庭复评 复听批注 旧档 复评表 复评记录 家庭面谈表 档案号 录音 面谈室 家庭面谈档案号0719 童年档案 明汀幼儿园家庭面谈档案0719 面谈档案 沈沐清档案'],
+ ['hr/records','沈沐清 · 家庭面谈档案 07-19','明汀幼儿园　2008 年 6 月 12 日','0719 家庭复评 复听批注 旧档 复评表 复评记录 家庭面谈表 档案号 录音 面谈室 家庭面谈档案号0719 童年档案 明汀幼儿园家庭面谈档案0719 面谈档案 沈沐清档案'],
  ['hr/sign','海禾员工报到系统 · 到岗预约','洄津海禾食品股份有限公司　人力资源部','海禾员工报到系统 海禾报到 入职系统 到岗预约 报到预约 现场交接']
  ]
  const clean=s=>s.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'')
@@ -50,8 +50,9 @@
      if(!canVisit(url))return
      if(url==='sea/product')terms+=' '+window.hhCatalogueTerms
      if(url==='sea/register'&&!term.includes('注册'))return
-     if(url==='team'&&!/协作|登录|内部|会议|交接组|办公|hh26184|员工系统|员工管理/.test(term))return
-     if(url==='hr/records'&&!/07(19|14|26)|家庭复评|复评表|复听批注|复评记录|家庭面谈表|面谈档案|童年档案|沈沐清档案|未结卷|旧档/.test(term))return
+     if(url==='team'&&!/协作|登录|内部|会议|交接会|交接组|办公|hh26184|员工系统|员工管理/.test(term))return
+     if(url==='team'&&/北堤夜班交接会|夜班交接会/.test(term))url='team/meetings'
+     if(url==='hr/records'&&!/0719|家庭复评|复评表|复听批注|复评记录|家庭面谈表|面谈档案|童年档案|沈沐清档案|未结卷|旧档/.test(term))return
      if(url==='chat/mom'&&S.flags.grad){
        detail='沐沐，找着你俩那盘老录像了。'
        terms+=' 妈妈语音 家庭录像 妈妈录像 旧照片 妈妈照片 老照片 退园收条 童年 姜葱 外婆家门口'
@@ -73,7 +74,7 @@
      if(!score)return
      if(clean(title)===term)score+=35
      if(url==='chat/jiang'&&/^临?2716$/.test(term))score+=25
-     if(url==='hr/records'&&/07(19|14|26)/.test(term))score+=20
+     if(url==='hr/records'&&/0719/.test(term))score+=20
      if(url==='hr/check'&&term.includes('2716')&&term.includes('b6'))score+=25
      if(url==='chat/mom'&&term.startsWith('妈妈'))score+=25
      if(url==='hr/check'&&/^b6(线|班车)?$/.test(term))score+=35
@@ -88,6 +89,9 @@
      if(url==='sea/history'&&['水产二厂','企业沿革','海禾历史','海禾企业沿革','海禾厂史'].includes(term))score+=35
      if(words.includes(term))score+=12
      if(clean(title).includes(term))score+=5
+     if(url==='hr/records'&&!meetingUnlocked()){
+       return {url:'team/records',title:'北堤交接组 · 家庭面谈档案 07-19',detail:'会议附件　北堤夜班交接会',score}
+     }
      return {url,title,detail,score}
    }).filter(Boolean).sort((a,b)=>b.score-a.score)
    // Prefer a precise title or identifier to documents that only mention it.

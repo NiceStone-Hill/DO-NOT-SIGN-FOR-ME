@@ -200,8 +200,11 @@
 .compareLegend{font-size:14px;margin:16px 0 10px}.compareLegend span{border-left:4px solid #155692;padding-left:8px}.compareLegend span+span{border-color:#b73325}
 .hcOriginal .hcOverlay{width:84%;margin:20px auto 25px}
 .hcSlider label{color:#526578;font-size:13px}.hcSlider #fadeNum{width:3em;text-align:right}
-.slipSource{margin-top:22px;padding:15px 0;border-top:1px solid #d8e0e9;display:flex;gap:8px 16px;align-items:baseline;flex-wrap:wrap}
-.slipSource b{font-weight:500}.slipSource span{color:#647587;font-size:14px}
+.hTable .hcMatch>td{font-weight:700}
+.slipSource{margin-top:22px;font-variant-numeric:tabular-nums}
+.slipSource caption{text-align:left;padding-bottom:8px}
+.slipSource small{white-space:nowrap}
+.slipSource :is(td,th){padding-block:6px;white-space:nowrap}
 .archiveTop{margin-bottom:13px}.archiveMemo{margin:20px 0;padding:6px 0 6px 18px;border-left:3px solid #7c8f9c}
 .archiveMemo p{margin:4px 0}.archiveExtra{border-top:1px solid #dae0e6;padding:14px 0;color:#556572}
 .archiveExtra summary{cursor:pointer}.archiveExtra p{max-width:42em;line-height:1.9}

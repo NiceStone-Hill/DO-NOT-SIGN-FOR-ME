@@ -194,7 +194,7 @@ function keyView(){
  return `<div class="keyDoc"><div class="hrCode">洄津海禾食品股份有限公司　宿舍管理处</div><h2>员工宿舍钥匙登记表</h2>
  <div class="keyMeta"><span>北堤厂区　西翼</span><span>2026 年 5 月</span></div>
  <div class="keySplit"><table class="hTable keyRows"><thead><tr><th>钥匙号</th><th>领用人</th><th>领用日期</th><th>归还日期</th></tr></thead><tbody>
- ${[['K-15','王海燕','04 月 02 日','04 月 18 日'],['K-16','李沛','04 月 13 日','05 月 01 日'],['K-17','江澄','05 月 15 日',''],['K-18','陈泽','05 月 16 日','']].map(row=>`<tr>${row.map(v=>`<td>${v}</td>`).join('')}</tr>`).join('')}</tbody></table>
+ ${[['K-15','王海燕','04 月 02 日','04 月 18 日'],['K-16','李沛','04 月 13 日','05 月 01 日'],['K-17','江澄','05 月 15 日',''],['K-18','陈泽','05 月 16 日','']].map(row=>`<tr${row[0]==='K-17'?' class="hcMatch"':''}>${row.map(v=>`<td>${v}</td>`).join('')}</tr>`).join('')}</tbody></table>
  <div class="keyFob" aria-label="印有纸船和水纹的旧钥匙牌"><i></i>${mingtingSeal()}<b>K-17</b></div></div>
  <div class="keyMeta"><span>经办人　薛洋</span><span>领用人须本人签字，请勿代签。</span></div></div>`
 }
@@ -216,7 +216,15 @@ function check(){
  <div class="hcOverlay">${slip('meal')}<div id="shiftDoc" style="transform:translateX(${aligned?0:-45/5.2}%)">${slip('key')}</div></div>
  <div class="hcSlider"><label for="shiftBar">左右移动</label><input type="range" min="-60" max="60" value="${aligned?0:-45}" id="shiftBar"><button data-hh="align">按格线对齐</button></div>
  <div class="hcSlider"><label for="fadeBar">叠图浓度</label><input type="range" id="fadeBar" min="0" max="100" value="52"><span id="fadeNum">52%</span></div>
- <div id="sourceSlip" ${aligned?'':'hidden'}><div class="slipSource"><span>原始订单</span><b>当晚结　·　北堤夜班</b><small>4 月 6 日　22:00 至次日 06:00</small></div></div>
+ <div id="sourceSlip" ${aligned?'':'hidden'}>
+ <table class="hTable slipSource">
+ <caption>原始订单　<small>4 月 6 日　22:00 至次日 06:00</small></caption>
+ <thead><tr><th>工号</th><th>姓名</th><th>来源 · 班次</th></tr></thead>
+ <tbody>
+ <tr><td>临 2715</td><td>高汛</td><td>车间调班　·　北堤夜班</td></tr>
+ <tr class="hcMatch"><td>临 2716</td><td>江澄</td><td>当晚结　·　北堤夜班</td></tr>
+ <tr><td>临 2717</td><td>陈泽</td><td>厂内补班　·　北堤夜班</td></tr>
+ </tbody></table></div>
  </div>`
 }
 function file(){

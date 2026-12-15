@@ -126,3 +126,23 @@
  .hx-pair{gap:8px}
  #hxCompare p span{font-size:11px}
 }
+
+.hx-emphasis{font-weight:700;color:#19273b}
+.hx-emphasis td{background:#edf3fa}
+.hx-file-summary,.hx-agenda h3 small{font-weight:400;font-size:13px;color:#68768b}
+.hx-files{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;text-align:left;margin:0 0 20px}
+.hx-files th,.hx-files td{border-bottom:1px solid #dee5ed;padding:10px 14px}
+.hx-files th{color:#64758b;font-weight:400;background:#f6f8fb}
+.hx-files td:last-child{color:#65758a}
+.hx-files tr[data-hx-file]{cursor:pointer}
+.hx-files tr[data-hx-file]:hover td{background:#e2edfa}
+.hx-files button{color:#185daf;font-weight:600;white-space:nowrap}
+.hx-files button:hover{text-decoration:underline}
+.hx-files .ico{width:13px}
+.hx-report .hx-pair{max-width:612px}
+@media(max-width:600px){
+ .hx-files{font-size:12px}
+ .hx-files th,.hx-files td{padding:9px 4px}
+ .hx-slip{display:flow-root}
+ .hx-slip span{white-space:nowrap}
+}

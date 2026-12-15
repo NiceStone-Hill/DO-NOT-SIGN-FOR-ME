@@ -9,7 +9,7 @@ const roster=[
 const stamp=()=>`<span class="hx-mark">${hhIcon()}海禾协作</span>`
 function identityFields(){
  return `<label for="hxID">工号</label><input id="hxID" name="employee" type="text" placeholder="请输入工号" spellcheck="false" autocapitalize="characters" maxlength="16" required>
-  <label for="hxSchool">身份核验</label><input id="hxSchool" name="school" type="text" inputmode="numeric" placeholder="入职登记的学号后四位" maxlength="4" required>`
+  <label for="hxSchool">学号后四位</label><input id="hxSchool" name="school" type="text" inputmode="numeric" placeholder="校园招聘身份核验" maxlength="4" required>`
 }
 window.hhRegistration=()=>{
  const registered=S.workAccount||S.workRegistered
@@ -26,12 +26,13 @@ window.hhRegistration=()=>{
  </section>`
 }
 function login(){
+ const service=({'hr/check':'后勤服务　/　签字记录','hr/receipt':'后勤服务　/　领餐回单','hr/sign':'员工报到　/　预约登记','team/records':'海禾协作　/　北堤交接组','team/meetings':'海禾协作　/　会议资料'})[route]||'校园招聘　/　预入职人员'
  return `<main class="hx-login">
  <header>${stamp()}<span>洄津海禾食品股份有限公司</span></header>
  <div class="hx-center"><section class="hx-box">
  <div class="hx-cover"><span>HAIHE FOODS</span><div><p>北堤 · 洄津</p><strong>海禾食品<br>统一身份认证</strong></div></div>
  <form id="hxLogin" autocomplete="off">
-  <h1>工号登录</h1><p>校园招聘　/　预入职人员</p>
+  <h1>工号登录</h1><p>${service}</p>
   ${identityFields()}
   <div role="alert"></div><button class="hx-go" type="submit">登 录</button>
   <small>${ic('LockKeyhole')} 仅限本企业成员使用</small>
@@ -42,16 +43,17 @@ function message(who,time,body){
  return `<div class="hx-msg"><span class="hx-head hx-${who[0]}">${who.slice(-1)}</span><div><small>${who}<time>${time}</time></small><div>${body}</div></div></div>`
 }
 function chat(){
+ const runs=[['A6','21:20','21:19'],['B2','21:35','21:35'],['B6','21:40','21:52'],['C3','22:00','22:01']]
  const slip=`<div class="hx-slip"><b>北堤车队 · 出车记录</b><span>2026-05-17</span>
  <table><thead><tr><th>线路</th><th>计划发车</th><th>实际发车</th></tr></thead>
- <tbody><tr><td>B6</td><td>21:40</td><td>21:52</td></tr></tbody></table></div>`
+ <tbody>${runs.map(([line,plan,actual])=>`<tr${line==='B6'?' class="hx-emphasis"':''}><td>${line}</td><td>${plan}</td><td>${actual}</td></tr>`).join('')}</tbody></table></div>`
  return `<div class="hx-log"><p class="hx-day">今天　5 月 18 日</p>
- ${message('焦然','09:02','昨晚交接会的签到表谁导的？')}
- ${message('薛洋','09:02','我呀，怎么了')}
- ${message('焦然','09:03','你发我的截图里，汪董的照片放错了吧？')}
+ ${message('焦然','09:01','昨天那几份家长面谈录音放哪儿了？我这儿少了个 07-19。')}
+ ${message('薛洋','09:02','都在昨晚的夜班交接会里，跟签到表放一块儿了。')}
+ ${message('焦然','09:03','你发的签到截图里，汪董的照片放错了吧？')}
  ${message('薛洋','09:03','签到的时候系统自己拍的，我没动过啊')}
- ${message('焦然','09:04','先别往外发。原表换码了？2140 打不开')}
- ${message('薛洋','09:05','昨晚 B6 晚点了，得用实际发车时间'+slip)}
+ ${message('焦然','09:04','先别往外发。我照时刻表输的，怎么会说访问码不对？')}
+ ${message('薛洋','09:05','用 B6 开出厂门的时间。昨晚等了趟送餐车，晚点了。'+slip)}
  <p class="hx-system">薛洋邀请你加入群聊</p></div>`
 }
 function photo(i,kind){
@@ -87,7 +89,7 @@ async function openMinutes(code){
   const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(account+'/20260517/'+code))
   const key=await crypto.subtle.importKey('raw',buf,'AES-GCM',false,['decrypt'])
   const img=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12)},key,bytes.slice(12))
-  if(account!==S.workAccount||!box.isConnected)return
+  if(!signedInAtHaihe()||account!==S.workAccount||!box.isConnected)return
   forget()
   privateUrl=URL.createObjectURL(new Blob([img],{type:'image/webp'}))
   accessCode=code
@@ -104,7 +106,14 @@ async function openMinutes(code){
 function report(){
  return `<div class="hx-report"><h3>签到照片核对</h3>
  <div class="hx-switch" role="group" aria-label="待核对人员">${roster.map(([name],j)=>`<button data-roll="${j}" aria-pressed="${j===0}">${name}</button>`).join('')}</div>
- <div id="hxCompare"></div></div>`
+ <div id="hxCompare"></div>
+ <h3>会议附件　<small>家庭面谈录音（3）</small></h3>
+ <table class="hx-files"><thead><tr><th>档案号</th><th>班级</th><th>面谈日期</th><th>原件</th></tr></thead>
+ <tbody>
+ <tr><td>07-14</td><td>月亮班</td><td>2008-06-05</td><td>已归还</td></tr>
+ <tr class="hx-emphasis" data-hx-file="07-19"><td>07-19</td><td>月亮班</td><td>2008-06-12</td><td><button type="button" aria-label="查看 07-19 面谈档案">查看 ${ic('ChevronRight')}</button></td></tr>
+ <tr><td>07-26</td><td>太阳班</td><td>2008-09-03</td><td>已归还</td></tr>
+ </tbody></table></div>`
 }
 function showCheck(i){
  const row=roster[i], target=$id('hxCompare')
@@ -135,7 +144,8 @@ function meeting(){
  return `<article class="hx-agenda">
  <div class="hx-info">${ic('Clock')} 2026 年 5 月 17 日　22:10 – 23:05</div>
  <section id="hxMinutes">${privateUrl&&accessCode===S.workMinutes?report():`<form id="hxAccess" autocomplete="off">
- <h3>${ic('LockKeyhole')} 会议签到表</h3>
+ <h3>${ic('LockKeyhole')} 会议资料</h3>
+ <p class="hx-file-summary">签到表 1 份　·　家庭面谈录音 3 份</p>
  <label for="hxCode">访问码</label><div><input type="text" id="hxCode" placeholder="4 位数字" inputmode="numeric" maxlength="5" required><button class="hx-go">查看</button></div><div role="alert"></div></form>`}</section></article>`
 }
 function recent(inMeeting){
@@ -154,7 +164,7 @@ function recent(inMeeting){
 }
 const calendar='<svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4m8-4v4M3 10h18M8 15h2"/></svg>'
 window.teamPage=path=>{
- if(S.workAccount!=='HH-26184'){forget();return login()}
+ if(!signedInAtHaihe()){forget();return login()}
  // Earlier saved meeting URLs also open the one remaining meeting.
  const inMeeting=['meetings','night','supply','work'].includes(path.split('/')[1])
  return `<main class="hx-app">
@@ -183,8 +193,9 @@ document.addEventListener('submit',e=>{
  }
 })
 document.addEventListener('click',e=>{
- const b=e.target.closest('[data-hx-page],[data-roll],[data-hx-out],[data-hx-zoom],[data-hx-photo]')
- if(!b||current!=='team'||!S.workAccount)return
+ const b=e.target.closest('[data-hx-file],[data-hx-page],[data-roll],[data-hx-out],[data-hx-zoom],[data-hx-photo]')
+ if(!b||current!=='team'||!signedInAtHaihe())return
+ if(b.dataset.hxFile&&meetingUnlocked())return go('hr/records')
  if(b.dataset.hxZoom)return zoom(+b.dataset.personIndex,b.dataset.hxZoom)
  if(b.dataset.hxPhoto)return selectPhoto(b.dataset.hxPhoto)
  if(b.hasAttribute('data-hx-out')){
@@ -200,7 +211,10 @@ document.addEventListener('page-ready',()=>{
 document.addEventListener('game-sync',e=>{
  if(!e.detail.changed.some(k=>k==='workAccount'||k==='workMinutes'))return
  if(!S.workAccount||!S.workMinutes)forget()
- if(current==='team'||route==='sea/register')render()
+ if(route==='hr/records'&&!meetingUnlocked()){
+  history.replaceState(history.state,'','#team/records')
+  navigate()
+ }else if(current==='team'||route==='sea/register'||current==='hr'&&e.detail.changed.includes('workAccount'))render()
 })
 document.addEventListener('game-reset',forget)
 })()
