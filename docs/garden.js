@@ -7,32 +7,34 @@
     <path d="M16 24l2-4 3 4-3 3zM51 24l3-4 2 4-2 3zM36 10v4M34 12h4"/></g></svg>`;
   const action = (to, label) => `<a href="#garden/${to}" class="mt-link">${label}<span aria-hidden="true">→</span></a>`;
   function header(page) {
-    const nav = [['', '探园'], ['admit', '招生'], ['history', '历届']];
+    const nav = [['', '首页'], [null, '园所概况'], [null, '师资队伍'], ['admit', '招生'], ['history', '历届']];
     const current = page==='album' ? 'history' : page;
     return `<header class="mt-header"><div class="mt-wrap">
       <div class="mt-brand">${mingtingSeal()}<span>洄津市明汀幼儿园<small>MINGTING KINDERGARTEN</small></span></div>
-      <nav aria-label="园所导航">${nav.map(([to,title])=>
-        `<a href="#garden${to?'/'+to:''}" ${current===to?'aria-current="page"':''}>${title}</a>`
+      <nav aria-label="园所导航">${nav.map(([to,title])=>to===null
+        ? `<span>${title}</span>`
+        : `<a href="#garden${to?'/'+to:''}" ${current===to?'aria-current="page"':''}>${title}</a>`
       ).join('')}</nav>
     </div></header>`;
   }
   function home() {
     return `<article class="mt-wrap mt-columns">
-      <figure><img src="img/garden.webp" alt="明汀幼儿园主楼和庭院"><figcaption>洄津市老港区　明汀幼儿园</figcaption></figure>
-      <section><h1>探园</h1>
-        <p>明汀的前身是市水产二厂附属幼儿园。1998 年，幼儿园更名为明汀，原来的实验班也有了新名字，叫致远班。</p>
-        <p>2012 年，我们从北堤搬到老港区。新园门口的纸船沿用了老园的图样。每年开学，大班的孩子都会教新来的小朋友折一只纸船。</p>
-        <p>本学期家长开放日为每月第二个周五。欢迎校友携老照片返园，校友理事会的汪海宁、陶润和周沛也将回来和大家见面。</p>
+      <figure><img src="img/garden.webp" alt="明汀幼儿园主楼和庭院"><figcaption>明汀幼儿园（原水产二厂附属幼儿园）</figcaption></figure>
+      <section><div class="mt-kind">2026 年秋季招生</div><h1>致远班家长面谈安排</h1>
+        <p>面谈邀请函已寄出。请爸爸、妈妈按各自预约的时间到园，分别与老师面谈。当天孩子无需到场。</p>
+        <p>请带一件孩子常用的小物品，聊聊孩子平时怎么称呼它。</p>
+        <p>入园后，每学年还将安排一次家长面谈，届时老师会播放孩子在园的录音。</p>
+        <p class="mt-bulletin">校友会　首届毕业四十周年，征集历届毕业照。</p>
       </section>
     </article>`;
   }
   function admit() {
     return `<article class="mt-wrap mt-article">
       <h1>致远班秋季招生简章</h1>
-      <p>2026 年秋季计划招收 36 名幼儿，其中 4 名可获校友基金全额资助。申请家庭请于 4 月 18 日前将申请表、家庭陈述及推荐函寄至园务办公室。</p>
+      <p>2026 年秋季限招一个班。申请家庭请于 4 月 18 日前将申请表、家庭陈述及推荐信寄至园务办公室。申请校友助学金的家庭请随信附上申请材料。</p>
       <h2>家长面谈</h2>
-      <p>通过材料初审的家庭将收到面谈邀请函。面谈安排在 5 月 23 日、24 日，两位主要照护人分时段到园，每人约二十分钟。当天无需携带幼儿。</p>
-      <p>面谈内容包括孩子的生活习惯、家庭陪伴和家园合作。请家长准备一件孩子常用的小物品，和老师聊聊它的来历。</p>
+      <p>通过初审的家庭将获邀参加 5 月 23 日、24 日的面谈。父母分别到园，每人约二十分钟。请携带一件孩子常用的小物品，幼儿无需到场。</p>
+      <p>入园后，园方每年邀请家长到园听取幼儿活动录音，了解孩子的语言发展情况。</p>
       <h2>录取通知</h2>
       <p>园方将于 6 月 15 日前以挂号信寄出录取结果。助学申请结果随信寄送。</p>
     </article>`;
@@ -40,7 +42,7 @@
 
   window.openClassYear = query => {
     const term = String(query ?? '').normalize('NFKC').replace(/\s+/g, '');
-    if (!/^(?:明汀(?:幼儿园)?|二厂附幼)?(?:(?:1986|一九八六)(?:年|届)?|首届|第[一1]届)(?:毕业(?:生|纪念)?照?|照片|合影)?$/.test(term)) return false;
+    if (!/^(?:洄津市?)?(?:明汀(?:幼儿园)?|(?:水产)?二厂(?:附幼|附属幼儿园))?(?:实验班)?(?:(?:1986|一九八六)(?:年|届)?|首届|第[一1]届)(?:毕业(?:生|纪念)?照?|照片|合影)?$/.test(term)) return false;
     S.classYear = '1986';
     save();
     return true;
@@ -50,8 +52,8 @@
     return `<article class="mt-wrap mt-columns">
       <figure><img src="img/factory.webp" alt="北堤旧园门楣上有一只纸船"><figcaption>北堤旧园　水产二厂附属幼儿园</figcaption></figure>
       <section><h1>历届</h1>
-        <p>1983 年秋，水产二厂附属幼儿园开办三年制实验班，招收了 36 名职工子女。</p>
-        <p>历届毕业纪念照由老师和家长提供，经本人同意后公开。感谢各位校友对老照片征集活动的支持。</p>
+        <p>1983 年秋，水产二厂附属幼儿园迎来首批学生。那时的实验班学制为三年。</p>
+        <p>首届毕业纪念照由顾老师捐赠，现已入藏。</p>
         <form id="classSearch" role="search" aria-label="查找毕业纪念照">
           <input id="classYear" name="year" type="search" aria-label="输入毕业年份或届别" placeholder="输入毕业年份或届别" maxlength="24" autocomplete="off" value="${S.classYear==='1986'?'1986':''}">
           <button class="mt-primary" type="submit">查询</button>
@@ -94,8 +96,8 @@
       </figure>
       <section><h1>1986 届毕业纪念照</h1>
         <p>水产二厂附幼实验班　顾老师供图</p>
-        <p>毕业典礼散场后，顾老师请照相馆的师傅到楼上补拍了这张照片。桌上的小船是汪海宁、何清、高泽和林渊四位毕业生留给她的。</p>
-        <p>2026 年 5 月 15 日，洄津新闻客户端发布了四位明汀校友的专访《一张迟到四十年的毕业照》。</p>
+        <dl class="mt-roll"><dt>入园人数</dt><dd>36 人</dd><dt>毕业人数</dt><dd>4 人</dd></dl>
+        <p>洄津新闻 · 明汀校友专访<br>《一张迟到四十年的毕业照》</p>
       </section>
     </article>`;
   }

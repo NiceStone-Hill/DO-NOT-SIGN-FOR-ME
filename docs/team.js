@@ -2,19 +2,9 @@
 (()=>{
 'use strict'
 const roster=[
- ['汪海宁','董事长','董事会办公室','22:11:43','电脑端'],
- ['陶润','总经理','总经理办公室','22:14:06','会议室终端'],
- ['周沛','副总经理','生产管理部','22:18:32','移动端']
-]
-const rooms=[
- ['handover','北堤交接组','焦然：人已经加进来了。','09:07','Users'],
- ['hr','综合管理部','周四下午拍工牌照。','08:41','Building2'],
- ['desk','信息服务台','校招账号的使用范围','08:30','Bell']
-]
-const meetings=[
- ['night','北堤夜班交接会','05/17','22:10','23:05','焦然'],
- ['supply','夏季配送协调会','05/15','14:00','14:35','陶润'],
- ['work','行政例会','05/11','09:30','09:52','薛洋']
+ ['汪海宁','董事长','22:11'],
+ ['陶润','总经理','22:14'],
+ ['周沛','副总经理','22:18']
 ]
 const stamp=()=>`<span class="hx-mark">${hhIcon()}海禾协作</span>`
 function identityFields(){
@@ -48,40 +38,24 @@ function login(){
  </form></section></div>
  <footer>海禾食品　信息管理中心</footer></main>`
 }
-function message(who,time,body,group=''){
- return `<div class="hx-msg"><span class="hx-head hx-${who[0]}">${who.slice(-1)}</span><div><small>${who} ${group}<time>${time}</time></small><div>${body}</div></div></div>`
+function message(who,time,body){
+ return `<div class="hx-msg"><span class="hx-head hx-${who[0]}">${who.slice(-1)}</span><div><small>${who}<time>${time}</time></small><div>${body}</div></div></div>`
 }
-function chats(id){
- if(id==='hr')return `<p class="hx-day">5 月 18 日　星期一</p>`+
- message('薛洋','08:33','新厂区那台打印机修好了，报销单还是去二楼打。前台那个只能印黑白。')+
- message('朱晓','08:38','洋姐，周四人齐吗？我把拍工牌的师傅约到那天了。')+
- message('薛洋','08:41','周四下午拍工牌照。穿深色上衣，夜班的交完班再来。')
- if(id==='desk')return `<p class="hx-day">5 月 18 日　星期一</p><section class="hx-notice"><small>信息管理中心　08:30</small><h2>校招账号的使用范围</h2><p>您好，沈沐清。您的工号 HH-26184 已加入洄津海禾食品股份有限公司。</p><p>报到前可阅读所在交接组的历史消息、会议资料及部门通知。业务审批、考勤和文件外发权限在报到后开通。</p><p>预入职期间如需更正姓名、学号等信息，请联系综合管理部。</p></section>`
- return `<p class="hx-day">5 月 17 日　星期日</p>`+
- message('梁海','22:03',`晚班的车出齐了。B6 等了趟送餐车，我跟门岗对过时间了。<div class="hx-slip"><b>北堤车队　出车记录</b><span>2026-05-17　/　夜班</span><table><thead><tr><th>线路</th><th>计划发车</th><th>实际发车</th></tr></thead><tbody><tr><td>A6</td><td>21:20</td><td>21:19</td></tr><tr><td>B2</td><td>21:35</td><td>21:35</td></tr><tr><td>B6</td><td>21:40</td><td>21:52</td></tr></tbody></table><small>北堤客运站外　调度联</small></div>`,'车队')+
- message('焦然','23:09','北堤夜班交接会的签到表又退回来了，说有三个人的头像跟通讯录对不上。汪董他们也没换过照片啊，明早行政帮忙看一眼。')+
- message('薛洋','23:12','会议资料换码了？我用 2140 打不开。')+
- message('焦然','23:13','没改啊，还是 B6 实际发车的点。今晚车晚了。')+
- `<p class="hx-day">今天</p>`+message('焦然','09:07','人已经加进来了。')+
- `<p class="hx-system">焦然邀请你加入群聊，可查看入群前的消息</p>`
-}
-const description={
- supply:'北堤、老港区两条配送线从六月起提前半小时装车。周三送到各园的样品另装一箱，外箱贴蓝签。社区食堂的鱼蓉粥照原计划走下午那班车。',
- work:'本月住宿清册由后勤统一收取。西翼的老钥匙编号沿用移交台账，钥匙牌字迹模糊的，登记后送总务室换牌。'
-}
-function sessionRow(data,active,group){
- const [id,title,a,b]=data
- return `<button type="button" data-hx-page="${id}" aria-pressed="${id===active}">
- <span class="hx-sicon">${ic(group?data[4]:'FileVideo')}</span><span><b>${title}</b><small>${group?a:a+'　'+b}</small></span>
- ${group?`<time>${b}</time>`:ic('ChevronRight')}</button>`
+function chat(){
+ const slip=`<div class="hx-slip"><b>北堤车队 · 出车记录</b><span>2026-05-17</span>
+ <table><thead><tr><th>线路</th><th>计划发车</th><th>实际发车</th></tr></thead>
+ <tbody><tr><td>B6</td><td>21:40</td><td>21:52</td></tr></tbody></table></div>`
+ return `<div class="hx-log"><p class="hx-day">今天　5 月 18 日</p>
+ ${message('焦然','09:02','昨晚交接会的签到表谁导的？')}
+ ${message('薛洋','09:02','我呀，怎么了')}
+ ${message('焦然','09:03','你发我的截图里，汪董的照片放错了吧？')}
+ ${message('薛洋','09:03','签到的时候系统自己拍的，我没动过啊')}
+ ${message('焦然','09:04','先别往外发。原表换码了？2140 打不开')}
+ ${message('薛洋','09:05','昨晚 B6 晚点了，得用实际发车时间'+slip)}
+ <p class="hx-system">薛洋邀请你加入群聊</p></div>`
 }
 function photo(i,kind){
  return `<div class="hx-portrait hx-${kind}${i===2?' hhTurn':''}" style="background-position:${i*50}% center" role="img" aria-label="${roster[i][0]}的${kind==='staff'?'登记照':'签到表头像'}"></div>`
-}
-function contacts(){
- return `<article class="hx-agenda"><div class="hx-small">组织架构　/　洄津海禾食品股份有限公司</div>
- <h2>公司管理层</h2>${roster.map(([n,role,dep],i)=>`<div class="hx-person">${photo(i,'staff')}<b>${n}</b><div>${dep}<small>${role}</small></div></div>`).join('')}
- <h2>北堤交接组</h2>${[['焦然','后勤管理处','夜班负责人'],['薛洋','综合管理部','招聘专员'],['梁海','后勤管理处','调度员'],['朱晓','综合管理部','行政助理'],['沈沐清','综合管理部','行政管理岗 · 待报到']].map(([n,dep,job])=>`<div class="hx-person"><span class="hx-head hx-${n[0]}">${n.slice(-1)}</span><b>${n}</b><div>${dep}<small>${job}</small></div></div>`).join('')}</article>`
 }
 let privateUrl='',accessCode='',packing
 function forget(){
@@ -119,7 +93,7 @@ async function openMinutes(code){
   accessCode=code
   S.workMinutes=code
   mark('rollcall');save()
-  box.innerHTML=report(0)
+  box.innerHTML=report()
   showCheck(0)
  }catch(e){
   if(!box.isConnected)return
@@ -127,18 +101,16 @@ async function openMinutes(code){
   box.querySelector('input').select()
  }finally{delete box.dataset.busy}
 }
-function report(i){
- return `<div class="hx-report"><div class="hx-count"><h3>签到复核</h3><span>应到 8 人　已通过 5 人　待核 3 人</span></div>
- <div class="hx-switch" role="group" aria-label="待复核人员">${roster.map(([name],j)=>`<button data-roll="${j}" aria-pressed="${i===j}">${name}</button>`).join('')}</div>
- <div id="hxCompare"></div><details open><summary>会议纪要</summary><p>一、4 号间两份晚餐仍记北堤留样组，餐盒次日回收。</p>
- <p>二、江澄（临 2716）的手机、外套暂存西翼值班柜，今晚先不随车带回。</p>
- <p>三、综合管理部明早发录用通知。以前家长来过的，不用再安排面谈。</p><small>记录人　焦然　　05/17 23:07</small></details></div>`
+function report(){
+ return `<div class="hx-report"><h3>签到照片核对</h3>
+ <div class="hx-switch" role="group" aria-label="待核对人员">${roster.map(([name],j)=>`<button data-roll="${j}" aria-pressed="${j===0}">${name}</button>`).join('')}</div>
+ <div id="hxCompare"></div></div>`
 }
 function showCheck(i){
  const row=roster[i], target=$id('hxCompare')
  if(!target||!row||!privateUrl||!S.workAccount||accessCode!==S.workMinutes)return
  document.querySelectorAll('[data-roll]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.roll===i?'true':'false'))
- target.innerHTML=`<p><b>${row[0]}</b>　${row[1]} <span>${row[4]}　${row[3]}</span></p><div class="hx-pair">
+ target.innerHTML=`<p><b>${row[0]}</b>　${row[1]} <span>${row[2]} 签到</span></p><div class="hx-pair">
  ${Object.entries(photoLabels).map(([kind,label])=>`<figure><button type="button" data-hx-zoom="${kind}" data-person-index="${i}" aria-label="放大${label}">${photo(i,kind)}</button><figcaption>${label}</figcaption></figure>`).join('')}</div>`
  target.querySelector('.hx-check').style.backgroundImage='url("'+privateUrl+'")'
 }
@@ -159,29 +131,41 @@ function selectPhoto(kind){
   viewer.querySelector('.hx-'+b.dataset.hxPhoto).hidden=!active
  }
 }
-function meeting(id){
- const [,title,day,start,end,host]=meetings.find(a=>a[0]===id)
- const protectedFile=id==='night'
- return `<article class="hx-agenda"><div class="hx-small">会议记录　/　已结束</div><h2>${title}</h2>
- <div class="hx-info">${ic('Clock')} 2026/${day}　${start} – ${end}　　主持人　${host}</div>
- ${protectedFile?`<section id="hxMinutes">${privateUrl&&accessCode===S.workMinutes?report(0):`<form id="hxAccess" autocomplete="off">
- <h3>${ic('LockKeyhole')} 会议资料</h3><p>签到记录与会议纪要仅对交接组成员开放。</p>
- <label for="hxCode">资料访问码</label><div><input type="text" id="hxCode" placeholder="4 位数字" inputmode="numeric" maxlength="5" required><button class="hx-go">查看资料</button></div><div role="alert"></div></form>`}</section>`:
- `<section class="hx-minutes"><h3>会议纪要</h3><p>${description[id]}</p><small>本次会议未开启签到</small></section>`}</article>`
+function meeting(){
+ return `<article class="hx-agenda">
+ <div class="hx-info">${ic('Clock')} 2026 年 5 月 17 日　22:10 – 23:05</div>
+ <section id="hxMinutes">${privateUrl&&accessCode===S.workMinutes?report():`<form id="hxAccess" autocomplete="off">
+ <h3>${ic('LockKeyhole')} 会议签到表</h3>
+ <label for="hxCode">访问码</label><div><input type="text" id="hxCode" placeholder="4 位数字" inputmode="numeric" maxlength="5" required><button class="hx-go">查看</button></div><div role="alert"></div></form>`}</section></article>`
 }
+function recent(inMeeting){
+ const rows=inMeeting?[
+  ['北堤夜班交接会','昨天','22:10 – 23:05','FileVideo'],
+  ['夏季配送协调会','05/15','14:00 – 14:35','FileVideo'],
+  ['综合管理部周会','05/11','09:30 – 09:52','FileVideo']
+ ]:[
+  ['北堤交接组','09:07','薛洋邀请你加入群聊','Users'],
+  ['综合管理部','08:41','朱晓：周四下午拍工牌照','Building2'],
+  ['后勤服务','08:30','二楼打印机修好了','Bell']
+ ]
+ return `<aside><h2>${inMeeting?'历史会议':'消息'}</h2>
+ ${rows.map(([title,time,preview,icon],i)=>`<div class="hx-row" ${i===0?'aria-current="true"':''}>
+ <span>${ic(icon)}</span><div><b>${title}</b><small>${preview}</small></div><time>${time}</time></div>`).join('')}</aside>`
+}
+const calendar='<svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4m8-4v4M3 10h18M8 15h2"/></svg>'
 window.teamPage=path=>{
  if(S.workAccount!=='HH-26184'){forget();return login()}
- const page=path.split('/')[1]
- const id=page==='contacts'||[...rooms,...meetings].some(r=>r[0]===page)?page:page==='meetings'?'night':'handover'
- const group=rooms.some(a=>a[0]===id),people=id==='contacts'
- const section=people?'contacts':group?'handover':'meetings'
- const label=group?rooms.find(a=>a[0]===id)[1]:people?'通讯录':'会议详情'
+ // Earlier saved meeting URLs also open the one remaining meeting.
+ const inMeeting=['meetings','night','supply','work'].includes(path.split('/')[1])
  return `<main class="hx-app">
  <header>${stamp()}<span>洄津海禾食品股份有限公司</span><b>沈沐清</b><small>HH-26184</small><button data-hx-out>退出登录</button></header>
- <div class="hx-space"><nav>${[['handover','消息','Mail'],['meetings','会议','FileVideo'],['contacts','通讯录','BookUser']].map(([k,title,symbol])=>`<button type="button" data-hx-page="${k}" aria-pressed="${section===k}">${ic(symbol)}${title}</button>`).join('')}</nav>
- ${people?'':`<aside><h2>${group?'消息':'历史会议'}</h2>${(group?rooms:meetings).map(row=>sessionRow(row,id,group)).join('')}</aside>`}
- <section class="hx-main"><header><b>${label}${id==='handover'?' (8)':''}</b><span>${group?'历史消息 · 只读':people?'我的企业':'海禾会议'}</span></header>
- <div class="hx-scroll">${group?`<div class="hx-log">${chats(id)}</div>`:people?contacts():meeting(id)}</div></section></div></main>`
+ <div class="hx-space"><nav aria-label="海禾协作">
+ <button type="button" data-hx-page="handover" aria-pressed="${!inMeeting}">${ic('Users')}消息</button>
+ <button type="button" data-hx-page="meetings" aria-pressed="${inMeeting}">${ic('FileVideo')}会议</button>
+ <span>${ic('BookUser')}通讯录</span><span>${calendar}日历</span><span>${ic('FileText')}云文档</span>
+ </nav>${recent(inMeeting)}
+ <section class="hx-main"><header><b>${inMeeting?'北堤夜班交接会':'北堤交接组 (8)'}</b><span>${inMeeting?'已结束':'历史消息 · 只读'}</span></header>
+ <div class="hx-scroll">${inMeeting?meeting():chat()}</div></section></div></main>`
 }
 document.addEventListener('submit',e=>{
  if(e.target.id==='hxLogin'){
@@ -206,7 +190,7 @@ document.addEventListener('click',e=>{
  if(b.hasAttribute('data-hx-out')){
   forget();delete S.workAccount;delete S.workMinutes;save();go('team')
  }else if(b.dataset.roll!==undefined)showCheck(+b.dataset.roll)
- else go('team/'+b.dataset.hxPage)
+ else if(b.getAttribute('aria-pressed')!=='true')go('team/'+b.dataset.hxPage)
 })
 document.addEventListener('page-ready',()=>{
  if(!$id('hxMinutes')||!S.workAccount)return

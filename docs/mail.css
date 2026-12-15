@@ -52,9 +52,11 @@ button[data-folder]:disabled{cursor:default;opacity:1;text-decoration:none;-webk
 @media(min-width:781px) and (max-height:790px){.mailTerms{padding:5px 0}.offerText p{margin:6px 0}.mailSign{margin-top:6px}.mailMeta{margin-bottom:10px}.attachRow{margin-top:3px}.attachment{padding:6px 9px}}
 button.attachment{text-align:left;font:inherit}
 
-.mailNote{font-size:14px;line-height:1.75;margin:0 0 14px;color:#29394a}
-.offerText .hireID{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;border-top:1px solid #dfe7eb;padding-top:12px;font-size:13px;color:#445867;line-height:1.8}
-.hireID>span{flex:1 1 22em;min-width:0}
-.hireID b{font:600 14px Consolas,monospace;color:#1b4156;letter-spacing:.04em}
-.hireID a.hireRegister{padding:8px 20px;background:#08618b;color:#fff;text-decoration:none;font-size:14px;line-height:1.6;white-space:nowrap}
-.hireID a.hireRegister:hover,.hireID a.hireRegister:focus-visible{background:#064c70}
+.letterBody .hireID{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:6px 0 18px;color:#62758a;font-size:13px;line-height:1.8}
+.hireID b{font:500 13px Consolas,monospace;color:#405a72;letter-spacing:.04em}
+.hireID a.hireRegister{border:1px solid #b9cbdc;color:#215c90;padding:3px 11px;text-decoration:none;white-space:nowrap}
+.hireID a.hireRegister:hover,.hireID a.hireRegister:focus-visible{background:#eef5fb;border-color:#82a9c8}
+.attachRow .attachment:only-child{max-width:460px}
+.proofList>.caseBundle{flex-wrap:wrap;align-items:baseline;gap:6px 16px;justify-content:flex-start}
+.caseBundle summary{font-size:13px;cursor:pointer;color:#426889}
+.caseBundle ul{margin:4px 0;padding-left:18px;color:#536679;font-size:13px;line-height:1.85}

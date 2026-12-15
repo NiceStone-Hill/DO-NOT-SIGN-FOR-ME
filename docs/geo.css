@@ -4,11 +4,9 @@
 .gj-archive button,.gj-archive input,.gj-atlas button,.gj-atlas input{border-radius:0}
 .gj-archive a{color:#0e6497}
 .gj-container{max-width:1136px;padding:0 28px;margin:auto}
-.gj-top{font-size:13px;color:#456077;background:#f6f9fb;border-bottom:1px solid #e2eaf0}
-.gj-top .gj-container,.gj-masthead .gj-container,.gj-nav .gj-container{display:flex;align-items:center}
-.gj-top span{flex:1;padding:5px 0}
+.gj-masthead .gj-container,.gj-nav .gj-container{display:flex;align-items:center}
 .gj-masthead{position:relative;overflow:hidden;background:linear-gradient(116deg,#f7fbfe,#e2f2fb 73%,#eaf5fb)}
-.gj-masthead .gj-container{position:relative;min-height:120px;justify-content:space-between;gap:20px;z-index:1}
+.gj-masthead .gj-container{position:relative;min-height:100px;justify-content:space-between;gap:20px;z-index:1}
 .gj-waves{position:absolute;width:100%;height:100%;inset:0;stroke:#4998bb42;fill:none;stroke-width:.92;pointer-events:none}
 .gj-title{display:flex;gap:16px;align-items:center}
 .gj-logo{width:74px;height:74px}
@@ -16,11 +14,10 @@
 .gj-title small{display:block;font:12px/1.8 Arial,sans-serif;letter-spacing:2.2px;color:#33719b}
 .gj-search{display:flex;width:min(310px,35vw)}
 .gj-search input{width:1px;flex:1;min-width:0;padding:5px 13px;border:1px solid #8fb3c7;background:white;font-size:14px}
-.gj-search button,.gj-archive .gj-action{background:#0b6192;color:white;border:1px solid #0b6192;display:inline-block;padding:5px 20px;font-size:15px;line-height:1.65;min-height:36px;white-space:nowrap}
-.gj-search button:hover,.gj-archive .gj-action:hover{background:#104d71;text-decoration:none}
-.gj-archive .gj-action:disabled{opacity:.55}
+.gj-search button,.gj-action{background:#0b6192;color:white;border:1px solid #0b6192;display:inline-block;padding:5px 20px;font-size:15px;line-height:1.65;min-height:36px;white-space:nowrap}
+.gj-search button:hover,.gj-action:hover{background:#104d71;text-decoration:none}
 .gj-nav{background:#0e6092;color:white;font-size:14px;padding:8px 0;letter-spacing:1px}
-.gj-content{padding-bottom:50px;min-height:calc(100dvh - 345px - var(--trail-h,0px))}
+.gj-content{padding-block:1px 36px;min-height:calc(100dvh - var(--bar-h) - 208px - var(--trail-h,0px))}
 .gj-front{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:start;margin:30px 0}
 .gj-feature{position:relative;display:block}
 .gj-feature img{display:block;width:100%;aspect-ratio:1.76;object-fit:cover}
@@ -45,7 +42,11 @@
 .gj-article>p{margin:16px 0}
 .gj-article>h2{font-size:19px;line-height:1.55;margin:24px 0 13px;color:#134f71;border-left:4px solid #1477a8;padding-left:11px}
 .gj-article a:not(.gj-action){text-decoration:underline;text-underline-offset:4px}
-.gj-band{border:1px solid #cadce6;background:#f3f8fa;font-size:15px;margin:18px 0;padding:10px 16px;color:#384e5c}
+.gj-ceremony{max-width:630px}
+.gj-ceremony figure{margin:0}
+.gj-ceremony img{display:block;width:100%;height:clamp(166px,calc(100dvh - var(--bar-h) - 490px),375px);object-fit:cover;object-position:50% 63%}
+.gj-ceremony .gj-meta,.gj-codes .gj-meta{border:0;padding:0;margin-bottom:16px}
+.gj-codes{max-width:750px}
 #gj-roomout,#gj-found{scroll-margin-bottom:calc(var(--trail-h,0px) + 12px)}
 .gj-plate{margin:30px auto 20px;max-width:650px;text-align:center;color:#526776;font-size:14px}
 .gj-plate img{display:block;width:100%;margin:0 auto 9px}
@@ -56,7 +57,7 @@
 .gj-register>div:last-child{border:0}
 .gj-register>div>span+span{border-left:1px solid #b9937b}
 .gj-register>div:first-child,.gj-ink{color:#943827}
-.gj-strip{display:grid;grid-template-columns:repeat(3,1fr);margin:19px 0 0;gap:1px;background:#93aab6;border:1px solid #a8bcc5}
+.gj-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#93aab6;border:1px solid #a8bcc5}
 .gj-strip button{background:#eef3f3;border:0;padding:18px 0 9px;line-height:1.55;color:#355263}
 .gj-strip button:hover,.gj-digits button:hover{background:#dceff5}
 .gj-strip small{font-size:14px;letter-spacing:1px;word-spacing:3px}
@@ -78,7 +79,8 @@
 .gj-codeform input::placeholder{font-size:15px;letter-spacing:3px}
 .gj-point{border:1px solid #b4cedd;background:#f3f9fc;padding:18px 22px;margin:22px 0}
 .gj-point>strong{color:#124f78;font-size:18px}
-.gj-point p{margin:3px 0 12px}
+.gj-point p{margin:3px 0}
+.gj-point small{color:#536b79}
 .gj-advice{margin:18px 0;color:#8a3f18;background:#faf4e8;padding:10px 16px;font-size:15px}
 .gj-boards{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .gj-floor{background:#f8f7f1;color:#594837;border:1px solid #c9bfac;padding:15px}
@@ -122,6 +124,17 @@
 .gj-at-head button{background:#2266ca;padding:7px 22px;color:white;font-size:14px;border:0}
 .gj-at-head button:hover{background:#114d9b}
 .gj-at-body{flex:1;display:flex;min-height:0}
+.gj-at-body[hidden]{display:none}
+[data-gj-plan]{display:flex;align-items:center;gap:14px;width:100%;background:white;border:0;border-top:1px solid #d8e2ef;padding:13px 0;margin-top:12px;color:#1d589a}
+[data-gj-plan] svg{width:72px;flex:none;color:#54768f}
+[data-gj-plan] span{margin-left:auto;font-size:25px;line-height:1}
+[data-gj-plan]:hover{background:#f1f7fd}
+#gj-floor-panel{padding:0 24px 18px;overflow:auto;background:white;flex:1}
+.gj-planheading,#gj-floor-panel .gj-compare{max-width:920px;margin:auto}
+.gj-planheading{display:flex;align-items:center;gap:18px;padding:20px 0}
+.gj-planheading h1{font-size:20px;margin:0}
+[data-gj-back]{border:0;border-right:1px solid #c2d4e2;color:#1d589a;background:none;padding:6px 18px 6px 0;white-space:nowrap}
+[data-gj-back]:hover{text-decoration:underline}
 .gj-side{width:315px;flex:none;position:relative;z-index:1;box-shadow:2px 0 9px #29445120;background:white;overflow:auto;border-right:1px solid #bfcdd6;padding:22px 0 10px}
 .gj-side h1{font-size:20px;line-height:1.35;margin:0 22px 11px;font-weight:600}
 .gj-sideinfo{margin:5px 22px 15px;color:#526373;font-size:14px}
@@ -137,8 +150,6 @@
 .gj-at-details p{margin:4px 0 8px;font-size:14px;color:#506373}
 .gj-at-details strong{color:#914826}
 .gj-at-details .matched strong{color:#166044}
-.gj-selected .gj-source{border-top:1px dashed #c3d3e1;padding-top:6px;color:#405972;font-size:13px}
-.gj-sidefoot{font-size:12px;margin:24px 22px 0;border-top:1px solid #d8e2ef;padding:12px 0;color:#647686}
 .gj-mapstage{position:relative;overflow:hidden;min-width:0;flex:1;background:#b2dedd;isolation:isolate}
 #gj-world{display:block;touch-action:none;cursor:grab;position:absolute;inset:0;user-select:none}
 #gj-world:active{cursor:grabbing}
@@ -177,7 +188,7 @@
  .gj-side{width:262px}
  .gj-at-sites button{padding:13px 16px}
  .gj-at-details{padding:15px 16px}
- .gj-side h1,.gj-sideinfo,.gj-sidefoot{margin-inline:16px}
+ .gj-side h1,.gj-sideinfo{margin-inline:16px}
  .gj-at-head{gap:11px}
  .gj-front{gap:22px}
  .gj-container{padding-inline:20px}
@@ -192,7 +203,6 @@
 }
 @media(max-width:740px){
  .gj-masthead .gj-container{min-height:86px;flex-direction:column;align-items:flex-start;gap:14px;padding-block:14px}
- .gj-top{font-size:12px}
  .gj-logo{width:51px;height:51px}
  .gj-title{gap:10px}
  .gj-title span{font-size:27px;letter-spacing:2px}
@@ -213,7 +223,6 @@
  .gj-row span:nth-child(2){grid-column:1/-1;grid-row:1}
  .gj-row span:first-child,.gj-row span:last-child{font-size:12px}
  .gj-labels{display:none}
- .gj-band{padding:8px 10px;font-size:14px}
  .gj-codeform{gap:8px}
  .gj-codeform input{width:90px}
  .gj-strip .gj-glyphs{gap:5px}
@@ -228,7 +237,7 @@
  .gj-blocks>*{min-height:41px}
  .gj-blocks .gj-aisle{min-height:24px;font-size:12px}
  .gj-tools{font-size:13px;gap:10px}
- .gj-archive .gj-action{font-size:14px;padding:5px 12px}
+ .gj-action{font-size:14px;padding:5px 12px}
  .gj-plandate{font-size:14px}
  .gj-floor{padding:10px}
  .gj-keynote{margin-top:2px;font-size:12px}
@@ -246,12 +255,17 @@
  .gj-at-sites i{width:19px;height:19px;font-size:12px}
  .gj-at-sites button[aria-pressed=true]{box-shadow:inset 0 -2px #3478d8}
  .gj-at-sites button+button{border-left:1px solid #d8e2ef}
- .gj-sidefoot,.gj-at-city{display:none}
+ .gj-at-city{display:none}
  .gj-at-sites small{display:none}
  .gj-at-details{padding:8px 13px 3px}
  .gj-at-details p{font-size:13px;margin:0}
  .gj-selected strong{font-size:13px}
- .gj-selected .gj-source{margin-top:5px;padding-top:5px}
+ [data-gj-plan]{margin-top:5px;padding:8px 0 0}
+ [data-gj-plan] svg{width:60px}
+ #gj-floor-panel{padding-inline:12px}
+ .gj-planheading{gap:12px;padding:10px 0}
+ .gj-planheading h1{font-size:15px}
+ [data-gj-back]{padding-right:12px;font-size:13px}
  .gj-at-head{padding:10px 12px;gap:10px;min-height:auto}
  .gj-at-head input{padding:5px 9px;font-size:13px}
  .gj-at-head button{padding:5px 10px;font-size:13px}

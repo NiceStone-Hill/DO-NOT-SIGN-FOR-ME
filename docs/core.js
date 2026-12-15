@@ -69,7 +69,7 @@ function notifySync(previous){
  const changed=Object.keys(S).filter(key=>different(previous[key],S[key]))
  if(!changed.length)return
  const flagsChanged=(...keys)=>keys.some(k=>!!previous.flags[k]!==!!S.flags[k])
- const newMail=flagsChanged('water')||changed.some(k=>['deleted','stars','outbox'].includes(k))
+ const newMail=changed.some(k=>['deleted','stars','outbox'].includes(k))
  const newChat=flagsChanged('grad','home','location','alerted','record','replyPress','complete')||
   previous.seen.auntSite!==S.seen.auntSite||previous.seen.auntWork!==S.seen.auntWork||changed.includes('submitted')
  if(newMail&&current==='mail'&&route!=='compose'&&!route.startsWith('mail/doc-'))refreshApp()
@@ -169,7 +169,7 @@ function go(r){
  else location.hash=next
 }
 const sites={
- team:['海禾协作','Users','#2060b8'],chat:['微信','Users','#277757'],mail:['榆川大学邮箱','Mail','#165c9b'],hr:['入职报到','ClipboardList','#3577a7'],sea:['海禾食品','Waves','#047b93'],garden:['明汀幼儿园','Trees','#286452'],paper:['洄津新闻','Newspaper','#ae3031'],notice:['政务公开','Landmark','#af4535'],board:['当晚结','Users','#ad5508'],archive:['声档馆','Ship','#075d88'],atlas:['洄津地图','Map','#227552'],end:['请勿代签','MailOpen','#21262c']
+ team:['海禾协作','Users','#2060b8'],chat:['微信','Users','#277757'],mail:['榆川大学邮箱','Mail','#165c9b'],hr:['海禾员工服务','ClipboardList','#3577a7'],sea:['海禾食品','Waves','#047b93'],garden:['明汀幼儿园','Trees','#286452'],paper:['洄津新闻','Newspaper','#ae3031'],notice:['政务公开','Landmark','#af4535'],board:['当晚结','Users','#ad5508'],archive:['声档馆','Ship','#075d88'],atlas:['洄津地图','Map','#227552'],end:['请勿代签','MailOpen','#21262c']
 }
 function tabOf(p){let id=p.split('/')[0];return p==='paper/notice'?'notice':id in sites?id:'mail'}
 function navigate(){
@@ -180,7 +180,7 @@ function navigate(){
  }
  let next=normalizeRoute(location.hash.slice(1)||initialPage())
  if(!canVisit(next)){
-   next=next==='mail/doc-file'?'mail/doc-guide':'mail/offer'
+   next='mail/offer'
  }
  if(switchDocument(next,true))return
  if(location.hash.slice(1)!==next)history.replaceState(history.state,'','#'+next)
@@ -188,7 +188,7 @@ function navigate(){
  pendingChat=''
  route=next;current=tabOf(route)
  // An attachment is a preview; the mail tab should still reopen its message.
- S.tabs[current]=route.startsWith('mail/doc-')?(route==='mail/doc-file'?'mail/update':'mail/offer'):route
+ S.tabs[current]=route==='mail/doc-key'?'mail/offer':route
  if($id('matches')){$id('matches').hidden=true;$id('lookup').reset()}
  S.last=route;save()
  $id('drawer').close();window.scrollTo(0,0);tabs();render()

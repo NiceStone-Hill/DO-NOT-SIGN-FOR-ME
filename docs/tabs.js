@@ -47,7 +47,7 @@ function refreshTabs(){
   if(el.dataset.app===current)el.setAttribute('aria-current','page')
   else el.removeAttribute('aria-current')
  }
- setTabTarget($id('mailApp'),S.flags.water&&!S.seen.update?'mail/update':S.tabs.mail||'mail/offer')
+ setTabTarget($id('mailApp'),S.tabs.mail||'mail/offer')
  syncChatIcon()
  fitTabs()
 }

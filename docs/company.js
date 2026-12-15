@@ -40,7 +40,7 @@ const announcements=[
  ['2026-05-09','公司公告','关于北堤厂区夜班用工有关情况的说明','5 月 8 日，洄津新闻向我公司询问北堤夜班临时用工及车辆接送情况。经核实，相关业务由外包单位承接。公司已将掌握的用工和车辆登记情况向有关部门反映，并于今日向采访组作出书面回复。'],
  ['2026-04-21','产品信息','鲜鱼蓉粥外箱换版，原有货号不变','应社区助餐点的建议，220 克装鲜鱼蓉粥的箱侧增印了品名和装箱数。首批新箱已于 4 月 18 日出库。新旧包装将同时供应一段时间，内盒、规格和订货编号均未调整。'],
  ['2026-03-26','厂区动态','北堤冷库完成二号月台改造','3 月 25 日上午，第一车去刺鱼柳从新月台装车。改造后，车辆可直接对接库门，货物从库内转到车厢不再经过露天货场。施工期间借用的一号月台恢复原有安排。'],
- ['2026-02-28','业务通知','春季园所供货恢复按周排单','春季学期开学前，团餐事业部已与各园核对送货地址和验收人员。3 月 2 日起恢复按周排单。小罐鱼泥分园装箱，整箱封签，退换货随次日配送车辆带回。'],
+ ['2026-02-28','业务通知','春季园所供货恢复按周排单','春季学期开学前，团餐事业部已与各园核对送货地址和验收人员。3 月 2 日起恢复按周排单。专供鱼泥分园装箱，整箱封签，退换货随次日配送车辆带回。'],
  ['2026-01-16','厂区动态','海禾职工食堂留住老师傅的鲅鱼丸','食堂这周多了道鲅鱼丸汤。做了三十多年鱼丸的梁师傅今年退休，临走前专门抽了个下午，把挑鱼、刮肉和搅馅的手艺教给两个徒弟。老职工说，还是刚出锅的那一碗最像二厂的味道。']
 ]
 function title(zh,en){
@@ -75,9 +75,11 @@ function products(){
  <tbody>${catalogue.map(([sku,name,,size,carton,channel])=>`<tr><td>${sku}</td><td>${name}</td><td>${size}</td><td>${carton}</td><td>${channel}</td></tr>`).join('')}</tbody></table>
  <p class="hhEmpty" role="status" hidden>未找到符合条件的产品。</p>
  <p class="hhCaption">以上为常备规格，产品配料和保质期以实物标签为准。团餐定制品按合同约定供货。</p>
- <h3>园所专供装</h3>
- <p>鳕鱼蔬菜泥另有幼儿园订制装，瓶盖印有蓝色纸船，按园所分别登记批次。蓝船标包装不进入零售渠道。</p>
- <p class="hhCaption">供货备案　北堤区教育局　BD-JY-2026-021</p>
+ <div class="hhLegacy">
+ <div class="hhLid" role="img" aria-label="二厂旧版鳕鱼泥瓶盖，中央印有纸船"><b>北堤水产二厂</b>${mingtingSeal()}<strong>鳕 鱼 泥</strong><small>园 所 专 供</small></div>
+ <div><h3>园所专供装</h3>
+ <p>原蓝船标玻璃罐装鳕鱼泥已于 2012 年停产。现供园所的餐袋装产品按园分别配送，不在零售门店销售。</p>
+ <p class="hhCaption">供货备案　北堤区教育局　BD-JY-2026-021</p></div></div>
  </section>`
 }
 function filterProducts(form){
@@ -188,15 +190,17 @@ function sea(p){
 }
 function keyView(){
  mark('key')
- return `<div class="keyDoc"><div class="hrCode">HH / HQ-2026-0518　　第 02 联</div><h2>周转房钥匙交接单</h2><div class="keySplit"><div class="keyFob" aria-label="印有纸船和水纹的旧钥匙牌"><i></i>${mingtingSeal()}<b>K-17</b></div>
- <table class="hTable"><tbody><tr><th>资产编号</th><td>K-17（西翼）</td></tr><tr><th>上次领用</th><td>江＊　临 <b>2716</b></td></tr><tr><th>登记时间</th><td>2026-05-15　22:14</td></tr><tr><th>当前状态</th><td>本人签领　<span style="color:#a7452c">尚未归还</span></td></tr><tr><th>拟接收人</th><td>沈沐清　／　行政管理岗</td></tr></tbody></table></div>
- <p>备注　西翼门锁尚未更换，沿用原钥匙。</p>
- <div class="hrRemark">本表登记时间以签领单为准。如有异议，请向后勤管理处提供领用人的工号及当日乘车线路。</div></div>`
+ return `<div class="keyDoc"><div class="hrCode">洄津海禾食品股份有限公司　宿舍管理处</div><h2>员工宿舍钥匙登记表</h2>
+ <div class="keyMeta"><span>北堤厂区　西翼</span><span>2026 年 5 月</span></div>
+ <div class="keySplit"><table class="hTable keyRows"><thead><tr><th>钥匙号</th><th>领用人</th><th>领用日期</th><th>归还日期</th></tr></thead><tbody>
+ ${[['K-15','王海燕','04 月 02 日','04 月 18 日'],['K-16','李沛','04 月 13 日','05 月 01 日'],['K-17','江澄','05 月 15 日',''],['K-18','陈泽','05 月 16 日','']].map(row=>`<tr>${row.map(v=>`<td>${v}</td>`).join('')}</tr>`).join('')}</tbody></table>
+ <div class="keyFob" aria-label="印有纸船和水纹的旧钥匙牌"><i></i>${mingtingSeal()}<b>K-17</b></div></div>
+ <div class="keyMeta"><span>经办人　薛洋</span><span>领用人须本人签字，请勿代签。</span></div></div>`
 }
 function slip(type){
  const on=type==='key'
- return `<svg viewBox="0 0 520 188" role="img" aria-label="${on?'五月钥匙签单':'四月领餐回单'} 左侧有半圈污渍，上方一笔压线" class="hhSlip" xmlns="http://www.w3.org/2000/svg"><rect width="520" height="188" fill="${on?'#e9eef0':'#f6f1df'}"/><g fill="#444745" font-family="FangSong,serif"><text x="24" y="30" font-size="15">${on?'后勤保管处　　周转房钥匙签领　　2026.05.15':'北堤服务站　　夜班餐发放记录　　2026.04.06'}</text><path fill="none" stroke="#6b7474" d="M24 47H496V163H24ZM24 89H496M180 47V163M405 47V163"/><text x="49" y="73" font-size="17">临　${on?'3619':'2715'}</text><text x="45" y="133" font-size="21">临　2716</text><text x="424" y="133" font-size="17">${on?'K-17':'壹份'}</text>
- <text x="259" y="74" font-size="24" font-family="KaiTi">${on?'夏　洋':'高　汛'}</text></g>
+ return `<svg viewBox="0 0 520 188" role="img" aria-label="${on?'五月钥匙签单':'四月领餐回单'} 左侧有半圈污渍，上方一笔压线" class="hhSlip" xmlns="http://www.w3.org/2000/svg"><rect width="520" height="188" fill="${on?'#e9eef0':'#f6f1df'}"/><g fill="#444745" font-family="FangSong,serif"><text x="24" y="30" font-size="15">${on?'后勤保管处　　宿舍钥匙签领　　2026.05.15':'北堤服务站　　夜班餐发放记录　　2026.04.06'}</text><path fill="none" stroke="#6b7474" d="M24 47H496V163H24ZM24 89H496M180 47V163M405 47V163"/><text x="49" y="73" font-size="17">临　${on?'3619':'2715'}</text><text x="45" y="133" font-size="21">临　2716</text><text x="424" y="133" font-size="17">${on?'K-17':'壹份'}</text>
+ <text x="259" y="74" font-size="24" font-family="KaiTi">${on?'李　沛':'高　汛'}</text></g>
  <g fill="none" stroke="#a4742a" stroke-width="2.7" opacity=".64"><path d="M203 144A27 27 0 1 1 237 107"/><path d="M203 147A30 30 0 0 1 182 116"/><circle cx="230" cy="146" r="1"/></g>
  <path fill="none" stroke="#313c56" stroke-width="2.2" d="M261 79l20 -1 -2 18 -7 -4M265 81v6h10v-6z"/>
  <text x="248" y="147" font-size="55" letter-spacing="5" font-family="STXingkai,KaiTi,cursive" fill="#223354" transform="rotate(-7 245 141)">江澄</text>
@@ -204,83 +208,84 @@ function slip(type){
 }
 window.mealSlip=()=>slip('meal')
 function check(){
- if(!S.line)return `<div class="hcOriginal">${slip('meal')}</div><p>4 月 6 日　临 2716　江澄　随车供餐</p>
- <h3>后勤管理处　签领记录查询</h3><p>接驳线路</p><div class="hcChoice">${['A1','A6','B2','B6','C3'].map(n=>`<button data-line="${n}">${n} 线</button>`).join('')}</div><p class="hError" id="lineInfo"></p>`
- // Earlier saves only recorded a signature after the sheets had been aligned.
- if(F('signature')&&F('signatureAligned')===undefined)mark('signatureAligned')
- if(!F('signature')){S.flags.signatureAligned=false;mark('signature')}
- const shift=F('signatureAligned')?0:-45
- return `<dl class="hcRegistration" aria-label="用工登记">
- <dt>用工登记</dt><dd>江澄　临 2716</dd><dt>接驳线路</dt><dd>B6 线</dd>
- <dt>招工渠道</dt><dd>当晚结 · 北堤夜班</dd><dt>发布人</dt><dd>潮水退了</dd></dl>
- <p>4 月 6 日　随车供餐记录　／　5 月 15 日　周转房钥匙签领单</p>
- <div class="hcOverlay">${slip('meal')}<div id="shiftDoc" style="transform:translateX(${shift/5.2}%)">${slip('key')}</div></div>
- <div class="hcSlider"><label for="shiftBar">水平位移</label><input type="range" min="-60" max="60" value="${shift}" id="shiftBar"><button data-hh="align">按格线对齐</button></div>
- <div class="hcSlider"><label for="fadeBar">五月签单</label><input type="range" id="fadeBar" min="0" max="100" value="52"><span id="fadeNum">52%</span></div>`
+ const aligned=F('signatureAligned')
+ return `<div class="hcOriginal">
+ <p class="compareInfo"><span>江澄　·　B6 夜班</span><small>原件扫描　2 份</small></p>
+ <div class="compareLegend"><span>04.06　领餐签字</span><span>05.15　宿舍钥匙签字</span></div>
+ <div class="hcOverlay">${slip('meal')}<div id="shiftDoc" style="transform:translateX(${aligned?0:-45/5.2}%)">${slip('key')}</div></div>
+ <div class="hcSlider"><label for="shiftBar">左右移动</label><input type="range" min="-60" max="60" value="${aligned?0:-45}" id="shiftBar"><button data-hh="align">按格线对齐</button></div>
+ <div class="hcSlider"><label for="fadeBar">叠图浓度</label><input type="range" id="fadeBar" min="0" max="100" value="52"><span id="fadeNum">52%</span></div>
+ <div id="sourceSlip" ${aligned?'':'hidden'}><div class="slipSource"><span>原始订单</span><b>当晚结　·　北堤夜班</b><small>4 月 6 日　22:00 至次日 06:00</small></div></div>
+ </div>`
 }
 function file(){
- let f=F('record')
- if(S.card==='19')return `<p class="hrCode">档案 07-19　／　双面扫描　　<button class="linkbtn" data-hh="other">返回表册</button></p>
- <section class="hcOld"><h3>致远班　家庭复评记录</h3>2008 年 6 月 12 日　　幼儿不在场<br>关系人　沈沐清母亲　　问卷附件　最常来玩的孩子：表姐江澄<br>私下称呼　<u>　　　　　　　　</u><hr>播放材料　6 月 10 日（周二）语言活动节选<br>请确认是否为贵子女的声音。　□ 是　 □ 否</section>
- <p>录音附件　家长面谈室 2 号机　2008 年 6 月 12 日</p>
+ const checked=F('record')
+ return `<div class="archiveTop"><span>个人档案　/　沈沐清</span><span>07-19</span></div>
+ <section class="hcOld"><h3>明汀幼儿园　家长面谈记录</h3>
+ 2008 年 6 月 12 日　　月亮班<br>到场人：沈沐清母亲　　幼儿未到场<br>播放材料：6 月 10 日课堂录音<hr>
+ 最常来家里玩的孩子：表姐江澄<br>平时怎么叫她：<u>　　　　　　　　　</u></section>
+ <p>家长面谈室　·　6 月 12 日</p>
  ${tape('pen')}
- ${f?'':'<fieldset class="hcTicks"><legend>复听登记　02:34　童声来源</legend><label><input type="radio" name="penSource" value="class"> 课堂原带</label><label><input type="radio" name="penSource" value="wall"> 墙内拾音</label></fieldset><p class="hError" id="sourceNote" role="status"></p>'}
- <div class="hcFlip"><button class="hcBtn" data-hh="reverse">${f?'背页':'确认登记，查看背页'}</button></div>
- ${f?`<section id="back19" class="hcOld"><p class="hhInk">能看见母亲。下次请把玻璃遮好。</p>2008.06　终评中止。监护人当晚退园。<hr>
- <b>旧档复听　2026 年春</b><br>04.06　临 2716 江澄，系沈沐清表姐。由一楼调至西翼，复听 07-19 号录音。<br>04.06　确认童声有误，拒绝说明沈沐清平时如何称呼自己。试图携带原带离开，暂缓放行。<br>05.12　校招收到沈沐清简历。姓名、出生年月、籍贯均与旧表相符。<br>05.17　临 2716、2719 仍在 4 号间。晚餐两份由值班员送入，门禁暂不恢复。<br>05.17　复听第六次，江澄仍不肯说。通知沈沐清本人到场。<p class="hhInk">她已经二十二了，池里那个开口还是四岁的声音。房间就留原来那间，床别挪，底下好听清。</p></section>
- <div class="hrRemark"><b>致人力资源部</b><br>家庭初访已完成（2007），上次复评中止（2008）。免予重复面试。请通知本人在海禾员工报到系统办理到岗预约。地点为北堤西翼 4 号听音间，现场可见上一位领用人。</div>
- <details class="hrRemark"><summary>随卷附件　致远班历年复听摘要（内部）</summary>
- <p>1986 年 7 月，07 号。母亲两次均认定乙带是儿子的声音。乙已接管身体，沿用原姓名，发银船胸针。典礼当天，甲声仍能从地下池中听见。次年起典礼不接池底线路。</p>
- <p>甲为幼儿原声，乙为池内跟读者。1981 年“归汛”号带回的水样中分离出的洄质，仅添加在蓝船标鱼泥里。幼儿进食后在西翼午睡，池内可听见梦话。家里怎么叫人、睡前有什么习惯，梦里听不到的，面谈时再向父母核实。</p>
- <p>2008 年 6 月，07-19。家长听到第二段时即认出差别。拒绝提供孩子在家对表姐的称呼。</p></details>
-`:''}`
- return `<p>北堤档案室　2007 年入园未结卷<br>经办人限查本人名下材料。</p><table class="hTable"><thead><tr><th>档案号</th><th>入园</th><th>班别</th><th>退园</th><th>水记</th></tr></thead><tbody>${[['14','月亮','06','二'],['19','月亮','06','三'],['26','太阳','09','三']].map(([id,room,mo,n])=>`<tr><td><button data-cardid="${id}" class="linkbtn">07-${id} ›</button></td><td>2007</td><td>${room}班</td><td>2008.${mo}</td><td>${n}</td></tr>`).join('')}</tbody></table>
- <p class="hError" id="fileInfo"></p>`
+ ${checked?'':`<fieldset class="hcTicks"><legend>02:34　孩子的声音录在哪一轨？</legend><label><input type="radio" name="penSource" value="class"> 课堂原带</label><label><input type="radio" name="penSource" value="wall"> 墙内拾音</label></fieldset><p class="hError" id="sourceNote" role="status"></p>`}
+ <div class="hcFlip"><button class="hcBtn" data-hh="reverse">${checked?'背页':'确认，查看背页'}</button></div>
+ ${checked?`<section id="back19" class="hcOld"><div class="hrCode">07-19　背面</div><p class="hhInk">能看见母亲。下次请把玻璃遮好。</p>
+ 2008.06.12　家长当晚办理退园。<hr>
+ <h3>夜班记录　2026 年</h3>
+ <p>4 月 6 日　江澄听完录音，说妹妹从来不这样叫她。问她平时怎么叫，不肯说。离开时在她包里发现了原带。</p>
+ <p>5 月 17 日　江澄仍在西翼 4 号间。晚饭送了两份。问了第六次，还是不肯说。</p>
+ <p class="hhInk">她妹妹都二十二了，池里那个开口还是四岁的声音。叫她本人来一趟。</p></section>
+ <div class="archiveMemo"><b>报到安排　·　沈沐清</b><p>家长已于 2008 年参加面试，本人无需再次面试。</p>到岗预约　5 月 19 日　北堤西翼 4 号间</div>
+ <details class="archiveExtra"><summary>随卷附页　致远班旧记录</summary>
+ <p>1986 年，七号。家长两次都选了乙。乙已接管身体，沿用原姓名。典礼当天，水下仍能听见甲喊妈妈。以后典礼不接池底的线。</p>
+ <p>甲为本人，乙为池内跟读者。归汛号从冰下带回的水样只用于蓝船标鱼泥。孩子吃完午饭在西翼睡下，池里就听得到梦话。</p>
+ <p>家里的叫法最难学。两段放给家长听，等他们纠正，再录一次。</p><small>原卷索引　月亮班　沈沐清　水记：三</small></details>`:''}`
 }
 function hr(p){
- const names={hr:'我的报到','hr/key':'周转房钥匙交接单','hr/check':'随车供餐签领记录','hr/file':'行政岗待移交材料','hr/records':'家庭复评记录','hr/sign':'确认报到'}
+ const names={hr:'我的报到','hr/key':'员工宿舍钥匙登记表','hr/check':'签字记录','hr/records':'家庭面谈记录','hr/sign':'确认报到'}
  let t=names[p]||'领餐回单',html=''
  if(p==='hr/key')html=keyView()
- else if(p==='hr/guide'){
-   t='行政岗待移交材料'
-   html=`<p>北堤档案室　交接清单</p><table class="hTable"><tbody><tr><th>接收人</th><td>沈沐清</td></tr><tr><th>卷宗</th><td>原厂办园　家庭面谈表</td></tr><tr><th>索引</th><td>入园年份、班别、退园月份、水记</td></tr><tr><th>保管单位</th><td>北堤站西翼</td></tr></tbody></table><p>签收前请核对本人原始登记。电子卷宗随交接手续分批开放。</p>`
- }
  else if(p==='hr/check')html=check()
  else if(p==='hr/receipt')html=`<div class="hcOriginal">${slip('meal')}</div><p>4 月 6 日　B6 线　车上领餐回单</p>`
- else if(p==='hr/file'||p==='hr/records')html=file()
+ else if(p==='hr/records')html=file()
  else if(p==='hr/sign')html=F('complete')
  ?`<h3>现场交接预约已取消</h3><p>北堤西翼暂停办理现场交接，5 月 19 日接驳车停运。后续安排另行通知。</p>`
- :`<h3>现场交接预约</h3><p>姓名　沈沐清　　　证件资料　已核验<br>入职岗位　行政管理岗（驻站）<br>报到时间　2026 年 5 月 19 日 08:30<br>报到地点　北堤西翼　专车接送</p><p>原岗位留存物品须两人当面交接。现场可见上一位领用人。</p><div class="hrRemark">接驳车将于次日早 7:40 自北堤客运站发车。</div><p><button class="hcBtn" data-hh="sign">本人确认，前往报到</button></p>`
+ :`<h3>现场交接预约</h3><p>姓名　沈沐清　　　证件资料　已核验<br>入职岗位　行政管理岗（驻站）<br>报到时间　2026 年 5 月 19 日 08:30<br>报到地点　北堤西翼　专车接送</p><p>宿舍钥匙请当面交接，原住户会在场。</p><div class="hrRemark">接驳车将于次日早 7:40 自北堤客运站发车。</div><p><button class="hcBtn" data-hh="sign">本人确认，前往报到</button></p>`
  else html=keyView()
- if(p==='hr/key'||p==='hr/guide'||p==='hr/file')return `<div class="hc"><header class="docHeader"><div>${ic('FileText')} ${t}.pdf<button class="plain mlauto" data-close-preview>关闭预览 ${ic('X')}</button></div></header><main><article class="hcSheet">${html}</article></main></div>`
- return `<div class="hc"><header><div><span>${hhIcon()} 海禾食品</span><span>${p==='hr/check'?'后勤服务平台':'员工报到系统'}</span></div></header><main><div class="hcSheet"><h1>${t}</h1>${html}</div></main><footer>洄津海禾食品股份有限公司　人力资源部</footer></div>`
+ if(p==='hr/key')return `<div class="hc"><header class="docHeader"><div>${ic('FileText')} ${t}.pdf<button class="plain mlauto" data-close-preview>关闭预览 ${ic('X')}</button></div></header><main><article class="hcSheet">${html}</article></main></div>`
+ const section=p==='hr/check'||p==='hr/receipt'?'后勤服务':'员工报到'
+ const categories=section==='后勤服务'?['班车时刻','食堂菜单','签字记录','宿舍报修']:['基本信息',t,'办事指南','常见问题']
+ return `<div class="hc"><header><div><span>${hhIcon()} 海禾食品</span><span>${section}平台</span><small class="hcAccount">${ic('UserRound')} 沈沐清</small></div></header>
+ <main class="hcService"><aside class="hcMenu"><b>${section}</b>${categories.map(item=>`<span ${item===t?'class="here"':''}>${item}</span>`).join('')}</aside>
+ <div class="hcSheet"><h1>${t}</h1>${html}</div></main>
+ <footer>洄津海禾食品股份有限公司　${section==='后勤服务'?'后勤管理处':'人力资源部'}</footer></div>`
 }
 window.companyPage=p=>p.startsWith('sea')?sea(p):hr(p)
 function align(){
  let a=$id('shiftBar'),b=$id('fadeBar');if(!a)return
  $id('shiftDoc').style.transform='translateX('+a.value/5.2+'%)'
  $id('shiftDoc').style.opacity=b.value/100;$id('fadeNum').textContent=b.value+'%'
- if(Math.abs(Number(a.value))<=2)mark('signatureAligned')
+ if(Math.abs(Number(a.value))<=2){
+  $id('shiftDoc').style.transform='translateX(0)'
+  mark('signatureAligned');mark('signature')
+  $id('sourceSlip').hidden=false
+ }
 }
 document.addEventListener('input',e=>{if(['shiftBar','fadeBar'].includes(e.target.id))align()})
 document.addEventListener('click',e=>{
- const b=e.target.closest('[data-hh],[data-person],[data-line],[data-cardid]');if(!b)return
+ const b=e.target.closest('[data-hh],[data-person]');if(!b)return
  const d=b.dataset
  if(d.person){
    const [name,role,job,bio]=identities[d.person]
    popup(name+'　'+role,`<article class="hhProfile">${portrait(d.person)}<p>${job}</p><p>${bio}</p></article>`)
    return
  }
- if(d.line){if(d.line!=='B6')return $id('lineInfo').textContent='该线路暂无临 2716 的签领记录。';S.line='B6';save();render();return}
- if(d.cardid){if(d.cardid!=='19')return $id('fileInfo').textContent=d.cardid==='14'?'水记不符。':'班别与原始记录不符。';S.card='19';save();render();return}
  switch(d.hh){
- case 'other':S.card='';save();render();break
  case 'align':$id('shiftBar').value=0;align();break
  case 'reverse':
  if(!F('record')){
  const source=document.querySelector('[name="penSource"]:checked')?.value
  if(source!=='wall'){
-  $id('sourceNote').textContent=source?'该时段课堂录音无有效人声。':'声源栏不能为空。'
+  $id('sourceNote').textContent=source?'这段课堂录音在 02:34 之前已经结束。':'请选择录音轨道。'
   return
  }
  mark('record');render()

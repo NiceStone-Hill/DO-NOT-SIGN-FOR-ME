@@ -10,6 +10,13 @@
 .rb-brand>a{gap:7px;white-space:nowrap;color:var(--red);font-size:20px;font-weight:900;letter-spacing:-.025em}
 .rb-brand>a:hover,.rb-item:hover{text-decoration:none}
 .rb-brand svg{width:27px;height:27px}
+.rb-channels{display:flex;align-self:stretch;justify-content:space-between;flex:1;max-width:260px;color:#47515b}
+.rb-channels span{display:flex;align-items:center;border-bottom:2px solid transparent}
+.rb-channels [aria-current]{border-color:currentColor;color:var(--red);font-weight:600}
+@media(max-width:760px){
+  .rb-brand{flex-wrap:wrap;padding-top:12px;gap:6px 8px}
+  .rb-channels{order:1;flex-basis:100%;max-width:none;line-height:2.4;font-size:15px}
+}
 .rb-find{width:min(275px,50%);background:#f3f5f6}
 .rb-find input,.rb-find button{border:0;border-radius:0;background:none;height:34px}
 .rb-find input{min-width:0;flex:1;padding:4px 0 4px 10px;font-size:14px}
@@ -44,6 +51,8 @@
   .rb-article .rb-meta{margin-bottom:28px}
   .rb-copy{font-size:18px;line-height:1.95}
   .rb-copy figcaption{font-size:14px}
+  .rb-people figure{float:right;width:43%;margin:.5em 0 .5em 1.4em}
+  .rb-people .rb-copy p:last-child{clear:both}
   .rb-list{padding-block:30px}
   .rb-item{padding:24px 0;gap:32px}
   .rb-item h2{font-size:22px}

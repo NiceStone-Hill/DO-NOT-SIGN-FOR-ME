@@ -6,11 +6,11 @@ function post(name,time,num,body){return `<section class="bbPost"><aside><b>${na
 function work(){
  let found=S.flags.glyph
  return `<div class="bbSubject">[急招] 北堤夜班　听两段声音　散班结 1600</div>
- ${post('潮水退了','2026-04-06 18:21','楼主',`<small class="bbFaint">本帖最后由 潮水退了 于 2026-05-17 17:52 编辑</small><p>十点到早六点。听两段小孩说话，挑一段像真的。散班拿钱。<br>来过的别来，第一次听的才算。优先洄津本地，跟车吃饭。<br>接驳　B6　　计件另算　　派工单写海禾。</p><p>5 月 17 日补。怕有噪音的先听这个。开头那几声过去就好了。</p>${tape('preview')}<small>原附件　B6_0517　00:27　已撤回</small>`)}
+ ${post('潮水退了','2026-04-06 18:21','楼主',`<small class="bbFaint">本帖最后由 潮水退了 于 2026-05-17 17:52 编辑</small><p>晚十点到早六点，听小孩说话，挑一段像真的。限第一次来。<br>海禾食品，B6 班车，管一顿饭。</p><p>5 月 17 日补：试听发错了，已经撤了。</p><small>原附件　B6_0517　00:27　已撤回</small>`)}
  ${post('靠窗有风','2026-05-17 09:03','1 楼','上回给我打电话的是个女的，硬要问我小时候念的哪家幼儿园。我干个日结还查这个？')}
- ${post('鱼香没有肉','2026-05-17 09:26','2 楼',`我存了楼主没剪过的版本。之前有个临时号发了这四行，你们看看。<br>这人打字怪怪的，昨天发的明明还好好的。${glyphInput()}
+ ${post('鱼香没有肉','2026-05-17 09:26','2 楼',`原件我存了。给我传文件那人说密码就在这四行里。<br>他昨天打字还好好的，今天怎么成这样了？${glyphInput()}
  <div class="bbRecover">附件提取码（四个字）<input type="text" maxlength="4" id="bbCells" aria-label="附件提取码" autocomplete="off"><button class="bbAction" data-forum="restore">提取文件</button>　<button class="linkbtn" data-forum="clear">清空</button><p role="status" id="bbAlert"></p></div>
- ${found?`<div id="original"><strong>已恢复　B6_0517　00:27</strong>${tape('night')}<p>我拿耳机听了三遍，后头有个女的在喊开门。</p><p>开头那串声我以前值班天天听，机器自己报的台号。洄津海洋声档馆那张台号表还是我师父编的。</p></div>`:''}`)}
+ ${found?`<div id="original"><strong>已恢复　B6_0517　00:27</strong>${tape('night')}<p>开头那串声我以前值班天天听，机器自己报的台号。洄津海洋声档馆那张台号表还是我师父编的。</p></div>`:''}`)}
  ${post('老五','2026-05-17 12:53','3 楼','别贴私人电话。签字也打个码。有媒体来问过了。')}
  ${post('潮水退了','2026-05-17 17:53','4 楼','二楼删一下。')}
  ${post('潮水退了','2026-05-17 17:54','5 楼','二楼删一下。')}
@@ -53,7 +53,7 @@ window.endPage=p=>{
  if(id==='home'&&!S.flags.complete||id==='job'&&!S.flags.accepted||id==='wait'&&!S.flags.declined||!['home','job','wait'].includes(id))return `<div class="lostEnding"><a href="#mail/offer">返回收件箱</a></div>`
  mark('ending-'+id)
  let name={home:'回家',job:'接班',wait:'已送达'}[id]
- let message=id==='job'?`<p class="endStamp">05 月 19 日　08:31</p><h2>交接完成</h2><p>北堤西翼　4 号听音间<br>钥匙 K-17　已移交沈沐清。<br>退回原领用人　无。</p><hr><p>08:46　给妈妈的语音</p><p>“妈，我到单位了。江澄姐姐来接的我，放心吧。”</p><p>妈妈听了两遍，回了一句。</p><p>“你什么时候开始叫她江澄姐姐了？”</p><br>${tape('end')}`:id==='wait'?`<p class="endStamp">05 月 18 日　11:08　/　姨妈</p><h2>已送达</h2><p>“好，${S.declinedAfterMail?'我让她把稿子先压一压。':'那就先不把录音给她了。'}民警进去了，我在外面等。”</p><p>半个钟头以后，当晚结的夜班帖子消失了。</p><p>你把手机的响铃调到最大，插上充电器。<br>中午到了，手机还是没响。</p>`:`<p class="endStamp">05 月 19 日　06:42　/　姨妈</p><h2>沐沐，找着了。</h2><p>“俩人都出来了。你姐说先别跟外婆讲，等她洗个脸，自己打回去。”</p><hr><p>中午，你赶到医院。江澄坐在床沿，拿脚尖碰了碰你的鞋。</p><p>“这么大了，鞋带还系不好。”</p><p>她弯下腰，给你打了个双结。</p><hr><p>第二天，洄津新闻推送了两人获救的消息。警方证实，工人遭到扣留，签领单系伪造。<br>档案室的赵师傅仍然下落不明。报道里没有提那所幼儿园。</p><button class="epLetter" data-ep="open">${ic('Mail')} 陶记者的回信　/　关于那份申请表　›</button>`
+ let message=id==='job'?`<p class="endStamp">05 月 19 日　08:31</p><h2>交接完成</h2><p>北堤西翼　4 号听音间<br>钥匙 K-17　已移交沈沐清。<br>退回原领用人　无。</p><hr><p>08:46　给妈妈的语音</p><p>“妈，我到单位了。江澄姐姐来接的我，放心吧。”</p><p>妈妈听了两遍，回了一句。</p><p>“你什么时候开始叫她江澄姐姐了？”</p><br>${tape('end')}`:id==='wait'?`<p class="endStamp">05 月 18 日　11:08　/　姨妈</p><h2>已送达</h2><p>“好，${S.declinedAfterMail?'我让她把稿子先压一压。':'那就先不把录音给她了。'}民警进去了，我在外面等。”</p><p>半个钟头以后，当晚结的夜班帖子消失了。</p><p>你把手机的响铃调到最大，插上充电器。<br>中午到了，手机还是没响。</p>`:`<p class="endStamp">05 月 19 日　06:42　/　姨妈</p><h2>沐沐，找着了。</h2><p>“俩人都出来了。你姐说先别跟外婆讲，等她洗个脸，自己打回去。”</p><hr><p>中午，你赶到医院。江澄坐在床沿，拿脚尖碰了碰你的鞋。</p><p>“这么大了，鞋带还系不好。”</p><p>她弯下腰，给你打了个双结。</p><hr><p>第二天，洄津新闻推送了两人获救的消息。警方证实，工人遭到扣留，签领单系伪造。<br>第三名失联者仍未找到。报道里没有提那所幼儿园。</p><button class="epLetter" data-ep="open">${ic('Mail')} 陶记者的回信　/　关于那份申请表　›</button>`
  return `<main class="theEnd end-${id}"><article>${message}<div class="endFooter"><small>请勿代签　／　${name}　　${['home','job','wait'].filter(a=>S.flags['ending-'+a]).length} / 3</small><div><button class="plain" data-u="${navIndex?'back':'home'}">${navIndex?'返回上一页':'返回邮箱'}</button><button class="plain" data-u="settings">存档设置</button></div></div></article></main>`
 }
 })()

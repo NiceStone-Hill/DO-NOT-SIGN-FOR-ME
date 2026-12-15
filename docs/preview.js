@@ -4,8 +4,8 @@
 const targets=[
   '.dm-film','.dm-paper','.dm-slip','.dm-pin',
   '.mt-print','figure img:not(.mt-print img)','.gj-feature img',
-  '.hhWorks','.foodImg','.hhProfile .hhFace','.hx-person .hx-staff',
-  '.keyFob','.hcOriginal .hhSlip','.hcOverlay'
+  '.hhWorks','.foodImg','.hhProfile .hhFace',
+  '.keyFob','.hcOriginal > .hhSlip','.hcOverlay'
 ].join(',')
 const viewer=document.createElement('dialog')
 viewer.id='imagePreview'
