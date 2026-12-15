@@ -49,7 +49,7 @@ function chat(){
  <tbody>${runs.map(([line,plan,actual])=>`<tr${line==='B6'?' class="hx-emphasis"':''}><td>${line}</td><td>${plan}</td><td>${actual}</td></tr>`).join('')}</tbody></table></div>`
  return `<div class="hx-log"><p class="hx-day">今天　5 月 18 日</p>
  ${message('焦然','09:01','昨天那几份家长面谈录音放哪儿了？我这儿少了个 07-19。')}
- ${message('薛洋','09:02','都在昨晚的夜班交接会里，跟签到表放一块儿了。')}
+ ${message('薛洋','09:02','都在昨晚的<b>北堤夜班交接会</b>里，跟签到表放一块儿了。')}
  ${message('焦然','09:03','你发的签到截图里，汪董的照片放错了吧？')}
  ${message('薛洋','09:03','签到的时候系统自己拍的，我没动过啊')}
  ${message('焦然','09:04','先别往外发。我照时刻表输的，怎么会说访问码不对？')}

@@ -23,26 +23,28 @@
       <section><div class="mt-kind">2026 年秋季招生</div><h1>致远班家长面谈安排</h1>
         <p>面谈邀请函已寄出。请爸爸、妈妈按各自预约的时间到园，分别与老师面谈。当天孩子无需到场。</p>
         <p>请带一件孩子常用的小物品，聊聊孩子平时怎么称呼它。</p>
-        <p>入园后，每学年还将安排一次家长面谈，届时老师会播放孩子在园的录音。</p>
-        <p class="mt-bulletin">校友会　首届毕业四十周年，征集历届毕业照。</p>
+        <p>孩子入园后，每年家长面谈时，老师都会放一段孩子在园的录音。这个习惯从二厂附幼第一届实验班就有了。</p>
+        <p class="mt-bulletin">校友会　<b>首届</b>毕业四十周年，老校友带回了一盘当年的录音带。纪念照和专访见“<b>历届</b>”栏目。</p>
       </section>
     </article>`;
   }
   function admit() {
     return `<article class="mt-wrap mt-article">
       <h1>致远班秋季招生简章</h1>
-      <p>2026 年秋季限招一个班。申请家庭请于 4 月 18 日前将申请表、家庭陈述及推荐信寄至园务办公室。申请校友助学金的家庭请随信附上申请材料。</p>
+      <p>2026 年秋季限招一个班。申请家庭请于 4 月 18 日前将申请表、家庭陈述及推荐信寄至园务办公室。申请<b>校友助学金</b>的家庭请随信附上申请材料。</p>
       <h2>家长面谈</h2>
       <p>通过初审的家庭将获邀参加 5 月 23 日、24 日的面谈。父母分别到园，每人约二十分钟。请携带一件孩子常用的小物品，幼儿无需到场。</p>
       <p>入园后，园方每年邀请家长到园听取幼儿活动录音，了解孩子的语言发展情况。</p>
       <h2>录取通知</h2>
       <p>园方将于 6 月 15 日前以挂号信寄出录取结果。助学申请结果随信寄送。</p>
+      <h2>在园膳食</h2>
+      <p>食谱按周公布，伙食费按实际在园天数结算。水产类食材的配送和验收安排，见北堤区教育局《<b>明汀幼儿园春季学期膳食供货单位公示</b>》。</p>
     </article>`;
   }
 
   window.openClassYear = query => {
     const term = String(query ?? '').normalize('NFKC').replace(/\s+/g, '');
-    if (!/^(?:洄津市?)?(?:明汀(?:幼儿园)?|(?:水产)?二厂(?:附幼|附属幼儿园))?(?:实验班)?(?:(?:1986|一九八六)(?:年|届)?|首届|第[一1]届)(?:毕业(?:生|纪念)?照?|照片|合影)?$/.test(term)) return false;
+    if (!/^(?:洄津市?)?(?:明汀(?:幼儿园)?|(?:水产)?二厂(?:附幼|附属幼儿园))?(?:实验班)?(?:(?:1986|一九八六)(?:年|届)?|首届|第[一1]届)(?:实验班)?(?:毕业(?:生|纪念)?照?|照片|合影)?$/.test(term)) return false;
     S.classYear = '1986';
     save();
     return true;
@@ -50,10 +52,10 @@
   const albumEntry = () => S.classYear === '1986' ? action('album','1986 届毕业纪念照') : '';
   function history() {
     return `<article class="mt-wrap mt-columns">
-      <figure><img src="img/factory.webp" alt="北堤旧园门楣上有一只纸船"><figcaption>水产二厂附属幼儿园　北堤旧址<br>选自海禾食品《企业沿革》</figcaption></figure>
+      <figure><img src="img/factory.webp" alt="北堤旧园门楣上有一只纸船"><figcaption>水产二厂附属幼儿园　北堤旧址<br>选自海禾食品《<b>企业沿革</b>》</figcaption></figure>
       <section><h1>历届</h1>
         <p>1983 年秋，水产二厂附属幼儿园迎来首批学生。那时的实验班学制为三年。</p>
-        <p>首届毕业纪念照由顾老师捐赠，现已入藏。</p>
+        <p>顾老师捐赠的<b>首届</b>毕业纪念照已入藏，附本届校友专访。</p>
         <form id="classSearch" role="search" aria-label="查找毕业纪念照">
           <input id="classYear" name="year" type="search" aria-label="输入毕业年份或届别" placeholder="输入毕业年份或届别" maxlength="24" autocomplete="off" value="${S.classYear==='1986'?'1986':''}">
           <button class="mt-primary" type="submit">查询</button>
@@ -97,7 +99,7 @@
       <section><h1>1986 届毕业纪念照</h1>
         <p>水产二厂附幼实验班　顾老师供图</p>
         <dl class="mt-roll"><dt>入园人数</dt><dd>36 人</dd><dt>毕业人数</dt><dd>4 人</dd></dl>
-        <p>洄津新闻 · 明汀校友专访<br>《一张迟到四十年的毕业照》</p>
+        <p>洄津新闻 · <b>明汀校友</b>专访<br>《<b>一张迟到四十年的毕业照</b>》</p>
       </section>
     </article>`;
   }

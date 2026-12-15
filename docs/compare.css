@@ -1,0 +1,58 @@
+.oc{min-height:calc(100dvh - var(--bar-h));background:#f4f5f7;color:#263143;padding-bottom:30px}
+.oc header{border-bottom:1px solid #d6dbe3;background:white}
+.oc header>div{display:flex;align-items:center;gap:10px;max-width:1130px;margin:auto;padding:16px 24px}
+.oc header span{margin-left:auto;font-size:13px;color:#687489}
+.oc h1{font-size:20px;line-height:1.4;margin:0;font-weight:650}
+.oc main{width:min(940px,94%);margin:28px auto 0;background:white;border:1px solid #d5dce5}
+.ocEmpty{padding:76px 16px 92px;text-align:center}
+.ocEmpty h2{font-size:23px;margin:20px 0 6px}
+.ocEmpty p{color:#627083;margin:0 0 28px}
+.oc button{background:white;border:1px solid #c9d1dd;line-height:1.6;padding:6px 16px;font-size:14px}
+.oc button:hover{background:#eff4f9}
+.oc .ocOpen{color:white;background:#1760b6;border-color:#1659aa;font-weight:bold;padding:10px 32px;font-size:16px}
+.oc .ocOpen:hover{background:#0f4e99}
+.ocTop,.ocLabels,#ocControls:not([hidden]),.ocFoot:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:15px 24px}
+.ocTop>div{display:flex}
+.ocTop [aria-pressed]+[aria-pressed]{margin-left:-1px}
+.ocTop [aria-pressed=true]{background:#ecf4ff;color:#155da5;border-color:#3675bb;position:relative;z-index:1}
+.ocStage{background-color:#e2e5eb;background-image:radial-gradient(#c5cad4 .8px,transparent .8px);background-size:10px 10px;border-block:1px solid #d2d9e1;padding:34px 6%;overflow:hidden}
+.ocPaper{position:relative;isolation:isolate;background:white;user-select:none;box-shadow:0 1px 8px #0e254422}
+.ocPaper[data-view=both]{cursor:ew-resize;touch-action:pan-y}
+.ocPaper .hhSlip{border:none;pointer-events:none;display:block;aspect-ratio:520/205}
+.ocFilm{position:absolute;inset:0}
+.ocPaper[data-view=meal] .ocFilm{display:none}
+.ocPaper[data-view=key]>.hhSlip{visibility:hidden}
+.ocPaper[data-view=both] .ocFilm{transform:translateX(var(--move));mix-blend-mode:multiply;color:#e43e4e}
+.ocPaper[data-view=both]>.hhSlip{color:#0085c2}
+.ocPaper[data-view=both] .hhSlip rect{fill:white}
+.ocPaper[data-view=both] .hhSlip :is(text,circle){fill:currentColor}
+.ocPaper[data-view=both] .hhSlip path{stroke:currentColor}
+.ocLabels{font-size:14px;border-bottom:1px solid #e1e6ec}
+.ocLabels span{border-left:4px solid #0085c2;padding-left:8px}
+.ocLabels span+span{border-color:#e43e4e}
+#ocControls{gap:14px;flex-wrap:nowrap}
+#ocPosition{min-width:0;flex:1;height:32px;accent-color:#315a95;margin:0;cursor:ew-resize}
+#ocValue{font-variant-numeric:tabular-nums;text-align:right;min-width:54px}
+.oc .ocFoot{font-size:13px;color:#657083;padding-top:0}
+.oc #ocStatus{color:#285683}
+#ocFiles>p{margin:0 0 12px;color:#4e5d75}
+.ocGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.ocGrid>p{grid-column:1/-1;padding:30px 0;text-align:center;color:#687584}
+.ocGrid label{cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;padding:12px;background:white;border:1px solid #d7dce5;align-items:center}
+.ocGrid label:has(:checked){background:#ebf4ff;border-color:#2b75d0}
+.ocGrid svg{grid-area:1 / 1 / 1 / -1;aspect-ratio:520/205}
+.ocGrid input{width:16px;height:16px;margin:0;accent-color:#1761af}
+.ocGrid span{overflow-wrap:anywhere;line-height:1.45;font-size:13px}
+#ocFiles>div:last-child{display:flex;align-items:center;justify-content:flex-end;gap:12px;margin-top:20px}
+#ocFiles small{margin-right:auto;color:#627083}
+#ocFiles button:disabled{color:#9099a7;border-color:#dce1e7;background:#f0f2f4}
+@media(max-width:640px){
+ .oc header>div{padding:13px 12px;gap:6px}.oc h1{font-size:18px}.oc header span{font-size:12px}
+ .oc main{margin-top:15px}.oc .ocTop,.oc .ocLabels,.oc .ocFoot:not([hidden]),#ocControls:not([hidden]){padding:12px;gap:8px}
+ .oc .ocTop button{padding:6px 8px;font-size:12px}.ocStage{padding:32px 0}
+ .ocLabels span{font-size:12px;padding-left:4px}
+ .ocGrid{gap:7px}.ocGrid label{padding:7px;gap:5px}.ocGrid span{font-size:12px}
+ #ocFiles>div:last-child{gap:6px}#ocFiles .dBtn{padding:5px 10px}
+ .ocEmpty{padding:56px 20px}.ocEmpty h2{font-size:20px}
+ .oc .ocFoot:not([hidden]){padding-top:0;font-size:12px}
+}

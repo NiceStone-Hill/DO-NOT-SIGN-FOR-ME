@@ -4,7 +4,7 @@ const trailSteps=[
  'mail/offer','mail/doc-key','chat/jiang','hr/check','board/work','archive/code','atlas',
  'chat/aunt','garden','garden/album','paper/people','archive/grad','chat/mom','hr/records','compose'
 ]
-const sameScene={'team/records':'hr/records','team/meetings':'hr/records','team/handover':'hr/records','archive/plan':'atlas','garden/admit':'garden','garden/history':'garden'}
+const sameScene={'chat/room':'hr/check','mail/practice':'hr/check','compare':'hr/check','team/records':'hr/records','team/meetings':'hr/records','team/handover':'hr/records','archive/plan':'atlas','garden/admit':'garden','garden/history':'garden'}
 const legacyRoutes={
  'mail/doc-guide':'mail/doc-key','hr/guide':'mail/doc-key','hr/file':'hr/records',
  'mail/doc-file':'hr/records','mail/update':'hr/records',
@@ -17,7 +17,7 @@ const meetingUnlocked=()=>signedInAtHaihe()&&!!S.flags.rollcall&&!!S.workMinutes
 function normalizeRoute(p){
  if(p==='hr/key')return 'mail/doc-key'
  if(Object.hasOwn(legacyRoutes,p))p=legacyRoutes[p]
- return /^(mail|chat|compose|sea|team|hr|paper|board|garden|archive|atlas|end)(\/[\w-]+)?$/.test(p)?p:'mail/offer'
+ return /^(compare|mail|chat|compose|sea|team|hr|paper|board|garden|archive|atlas|end)(\/[\w-]+)?$/.test(p)?p:'mail/offer'
 }
 // Public records can be searched in any order. Exclude obsolete entries from old tabs.
 function canVisit(p){return !!p&&normalizeRoute(p)===p}
@@ -28,6 +28,10 @@ function migrateProgress(){
  S.draft.items=S.draft.items.filter(k=>!['senior','code','rollcall'].includes(k))
  if(S.line==='B6'||S.flags.signature)S.flags.signatureAligned=S.flags.signature=true
  if(S.flags['ending-wait'])S.flags.declined=true
+ if(S.flags.signature&&!S.flags.slips){
+   S.flags.slips=true
+   S.seen.slips=true
+ }
  if(S.tabs.mail&&normalizeRoute(S.tabs.mail).startsWith('chat/'))S.tabs.mail='mail/offer'
  if(S.tabs.chat)S.tabs.chat=normalizeRoute(S.tabs.chat)
  for(const id of ['room','thesis']){
@@ -61,12 +65,13 @@ function migrateProgress(){
 }
 function updateTrail(){
  const i=trailSteps.indexOf(sameScene[route]||route)
- const visible=!!S.showPages&&i>=0&&(route!=='chat/mom'||S.flags.grad)
+ const visible=!!S.showPages&&i>=0&&(route!=='chat/mom'||S.flags.grad)&&(!['chat/room','mail/practice'].includes(route)||S.flags.slips)
  document.body.classList.toggle('with-folio',visible)
  $id('trail').textContent=visible?String(i+1).padStart(2,'0')+' / '+trailSteps.length:''
  syncChatIcon()
 }
 function chatUnread(id){
+ if(id==='room')return S.flags.slips&&!S.seen.slips
  if(id==='mom')return S.flags.grad&&!S.flags.home
  if(id==='aunt')return S.flags.location&&!S.flags.alerted&&!S.seen.auntSite||S.flags.record&&!S.seen.auntWork
  return false
@@ -74,13 +79,14 @@ function chatUnread(id){
 function syncChatIcon(){
  const msg=$id('msgApp')
  if(!msg)return
- const latest=chatUnread('aunt')?'aunt':chatUnread('mom')?'mom':''
+ const latest=chatUnread('aunt')?'aunt':chatUnread('mom')?'mom':chatUnread('room')?'room':''
  msg.classList.toggle('pending',!!latest)
  setTabTarget(msg,latest?'chat/'+latest:S.tabs.chat||'chat')
 }
 document.addEventListener('clue-change',e=>{
  updateTrail()
  let message=''
+ if(e.detail==='slips'&&chatUnread('room'))message='何小雨　你还记得咱院发的那封实习手册的通报吗'
  if(e.detail==='grad'&&chatUnread('mom'))message='妈妈　沐沐，找着你俩那盘老录像了'
  if(e.detail==='location'&&chatUnread('aunt'))message='姨妈　车队那位师傅回电话了'
  if(e.detail==='record'&&chatUnread('aunt'))message='姨妈　沐沐，你方便说话吗？'

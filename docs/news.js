@@ -10,7 +10,7 @@ function work(){
  ${post('靠窗有风','2026-05-17 09:03','1 楼','上回给我打电话的是个女的，硬要问我小时候念的哪家幼儿园。我干个日结还查这个？')}
  ${post('鱼香没有肉','2026-05-17 09:26','2 楼',`原件我存了。给我传文件那人说密码就在这四行里。<br>他昨天打字还好好的，今天怎么成这样了？${glyphInput()}
  <div class="bbRecover">附件提取码（四个字）<input type="text" maxlength="4" id="bbCells" aria-label="附件提取码" autocomplete="off"><button class="bbAction" data-forum="restore">提取文件</button>　<button class="linkbtn" data-forum="clear">清空</button><p role="status" id="bbAlert"></p></div>
- ${found?`<div id="original"><strong>已恢复　B6_0517　00:27</strong>${tape('night')}<p>开头那串声我以前值班天天听，机器自己报的台号。洄津海洋声档馆那张台号表还是我师父编的。</p></div>`:''}`)}
+ ${found?`<div id="original"><strong>已恢复　B6_0517　00:27</strong>${tape('night')}<p>开头那串声我以前值班天天听，机器自己报的台号。洄津海洋声档馆那张<b>台号表</b>还是我师父编的。</p></div>`:''}`)}
  ${post('老五','2026-05-17 12:53','3 楼','别贴私人电话。签字也打个码。有媒体来问过了。')}
  ${post('潮水退了','2026-05-17 17:53','4 楼','二楼删一下。')}
  ${post('潮水退了','2026-05-17 17:54','5 楼','二楼删一下。')}

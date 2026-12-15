@@ -54,10 +54,10 @@ function ship(){
  return catalogArticle(0,'海洋调查船录音',`
  <p>驾驶台和冰下的声音由同一台录音机同步录下。</p>
  ${tape('ship')}
- <figure class="gj-plate"><img src="img/ship.webp" alt="归汛号冰缘联测照片"><figcaption>“归汛”号科考船在冰缘采样，1981 年春</figcaption></figure>
+ <figure class="gj-plate"><img src="img/ship.webp" alt="归汛号冰缘联测照片"><figcaption><b>“归汛”号科考船</b>在冰缘采样，1981 年春</figcaption></figure>
  <h2>船医日记节选</h2>
  <blockquote class="gj-hand">四月二十七日　晴<br>又梦见冰封了海面。我往海床里钻，一直等，等了三百万年。<br>早饭时，轮机长在桌布上画了条裂缝。跟我梦里那条一模一样。<br>我没跟他说过。</blockquote>
- <p class="gj-footnote" id="gj-ship-record">样品交接单记载，返港当日，冰下水样移交北堤站西翼试验室，存入地下水池。<br>同船口述　罗燕《船员名册里的“水记”》</p>`);
+ <p class="gj-footnote" id="gj-ship-record">样品交接单记载，返港当日，冰下水样移交北堤站西翼试验室，存入地下水池。<br>同船口述　<b>罗燕</b>《船员名册里的“<b>水记</b>”》</p>`);
 }
 function graduation(){
  mark('grad');
@@ -89,7 +89,7 @@ const say = s => [...s].map(v=>v==='-'?'长':'短').join(' ');
 function lookupSuccess() {
  return `<div class="gj-point"><strong>302 台　北堤东端旧水听站</strong>
  <p>北窗外两棵杨树，正东为红灯桩。</p>
- <small>地名来源　洄津地图 · 北堤站区</small></div>`;
+ <small>地名来源　洄津地图《<b>北堤站区地图</b>》</small></div>`;
 }
 function code() {
  return `<article class="gj-article gj-codes">

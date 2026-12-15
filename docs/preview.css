@@ -55,8 +55,6 @@ html:has(#imagePreview[open]){overflow:hidden}
 #imagePreview .dm-slip small{font-size:22px}
 #imagePreview .dm-slip svg{margin-top:10px}
 #imagePreview .pv-content>.hhSlip{width:840px}
-#imagePreview .hcOverlay{width:840px;margin:0}
-#imagePreview .hcOverlay .pv-layer{position:absolute;inset:0;opacity:.52}
 #imagePreview .mt-back{width:800px;font:32px/1.55 'STKaiti','KaiTi','Kaiti SC',serif}
 #imagePreview .hhFace,#imagePreview .hx-staff{width:512px}
 #imagePreview .foodImg{width:590px}

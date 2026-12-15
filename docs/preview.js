@@ -5,7 +5,7 @@ const targets=[
   '.dm-film','.dm-paper','.dm-slip','.dm-pin',
   '.mt-print','figure img:not(.mt-print img)','.gj-feature img',
   '.hhWorks','.foodImg','.hhProfile .hhFace',
-  '.keyFob','.hcOriginal > .hhSlip','.hcOverlay'
+  '.keyFob','.hcOriginal > .hhSlip','.hcCopies .hhSlip'
 ].join(',')
 const viewer=document.createElement('dialog')
 viewer.id='imagePreview'
@@ -67,8 +67,7 @@ function label(node){
   if(item.matches('.mt-back'))return '毕业纪念照背面'
   if(item.matches('.dm-film'))return '家庭录像　2008.06.13'
   if(item.matches('.dm-pin'))return '北堤东端旧水听站'
-  if(item.matches('.hcOverlay'))return '签领单对照'
-  if(item.matches('.hhSlip'))return '四月领餐回单'
+  if(item.matches('.hhSlip'))return item.getAttribute('aria-label').split('，')[0]
   return item.alt||item.querySelector('h3')?.textContent||item.getAttribute('aria-label')||item.querySelector('small')?.textContent||'图片预览'
 }
 function preview(node){
@@ -79,9 +78,8 @@ function preview(node){
   copy.removeAttribute('tabindex')
   copy.removeAttribute('aria-haspopup')
   copy.removeAttribute('role')
-  // Keep the overlaid sheets aligned and avoid duplicate SVG or page ids.
+  // Avoid duplicate SVG or page ids in the preview.
   for(const el of copy.querySelectorAll('[id]')){
-    if(el.id==='shiftDoc')el.classList.add('pv-layer')
     el.id='pv-'+el.id
   }
   for(const el of copy.querySelectorAll('[fill^="url(#"]'))el.setAttribute('fill',el.getAttribute('fill').replace('url(#','url(#pv-'))

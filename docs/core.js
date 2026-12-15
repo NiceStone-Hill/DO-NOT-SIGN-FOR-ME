@@ -70,11 +70,12 @@ function notifySync(previous){
  if(!changed.length)return
  const flagsChanged=(...keys)=>keys.some(k=>!!previous.flags[k]!==!!S.flags[k])
  const newMail=changed.some(k=>['deleted','stars','outbox'].includes(k))
- const newChat=flagsChanged('grad','home','location','alerted','record','replyPress','complete')||
-  previous.seen.auntSite!==S.seen.auntSite||previous.seen.auntWork!==S.seen.auntWork||changed.includes('submitted')
+ const newChat=flagsChanged('slips','grad','home','location','alerted','record','replyPress','complete')||
+  previous.seen.slips!==S.seen.slips||previous.seen.auntSite!==S.seen.auntSite||previous.seen.auntWork!==S.seen.auntWork||changed.includes('submitted')
  if(newMail&&current==='mail'&&route!=='compose'&&!route.startsWith('mail/doc-'))refreshApp()
  if(newChat&&current==='chat'){
-  const updateThread=route==='chat/mom'&&flagsChanged('grad')||
+  const updateThread=route==='chat/room'&&flagsChanged('slips')||
+    route==='chat/mom'&&flagsChanged('grad')||
     route==='chat/aunt'&&(flagsChanged('location','alerted','record','replyPress','complete')||changed.includes('submitted'))
   if(updateThread&&!document.hidden)refreshApp()
   else{
@@ -169,7 +170,7 @@ function go(r){
  else location.hash=next
 }
 const sites={
- team:['海禾协作','Users','#2060b8'],chat:['微信','Users','#277757'],mail:['榆川大学邮箱','Mail','#165c9b'],hr:['海禾员工服务','ClipboardList','#3577a7'],sea:['海禾食品','Waves','#047b93'],garden:['明汀幼儿园','Trees','#286452'],paper:['洄津新闻','Newspaper','#ae3031'],notice:['政务公开','Landmark','#af4535'],board:['当晚结','Users','#ad5508'],archive:['声档馆','Ship','#075d88'],atlas:['洄津地图','Map','#227552'],end:['请勿代签','MailOpen','#21262c']
+ compare:['叠图对比','Copy','#5744a3'],team:['海禾协作','Users','#2060b8'],chat:['微信','Users','#277757'],mail:['榆川大学邮箱','Mail','#165c9b'],hr:['海禾员工服务','ClipboardList','#3577a7'],sea:['海禾食品','Waves','#047b93'],garden:['明汀幼儿园','Trees','#286452'],paper:['洄津新闻','Newspaper','#ae3031'],notice:['政务公开','Landmark','#af4535'],board:['当晚结','Users','#ad5508'],archive:['声档馆','Ship','#075d88'],atlas:['洄津地图','Map','#227552'],end:['请勿代签','MailOpen','#21262c']
 }
 function tabOf(p){let id=p.split('/')[0];return p==='paper/notice'?'notice':id in sites?id:'mail'}
 function navigate(){
@@ -200,7 +201,7 @@ function render(){
  sc.querySelectorAll('audio,video').forEach(a=>a.pause())
  const needsLogin=current==='hr'&&!signedInAtHaihe()
  const service=needsLogin?'team':current
- const page={team:window.teamPage,chat:window.chatPage,mail:window.mailPage,hr:window.companyPage,sea:window.companyPage,garden:window.gardenPage,paper:window.newsPage,notice:window.newsPage,board:window.newsPage,archive:window.geoPage,atlas:window.geoPage,end:window.endPage}[service]
+ const page={compare:window.comparePage,team:window.teamPage,chat:window.chatPage,mail:window.mailPage,hr:window.companyPage,sea:window.companyPage,garden:window.gardenPage,paper:window.newsPage,notice:window.newsPage,board:window.newsPage,archive:window.geoPage,atlas:window.geoPage,end:window.endPage}[service]
  document.title=sites[current][0]+(current==='mail'?' - 沈沐清':'')
  sc.className='site-'+service;sc.innerHTML=page? page(route) : '<p>正在载入文档…</p>'
  if(document.querySelector('.mailList'))document.querySelector('.mailList').scrollTop=S.inboxScroll||0

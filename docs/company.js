@@ -119,7 +119,7 @@ function historyPage(){
  return `<article class="hhArticle"><figure class="hhPhoto">
  <img src="img/factory.webp" width="1672" height="941" alt="水产二厂附属幼儿园，门楣上的园徽是一只浮在波纹上的纸船">
  <figcaption>1983 年秋，北堤旧站西翼的水产二厂附属幼儿园<br>洄津市明汀幼儿园供图</figcaption></figure>
- <h2>1981 年　筹建北堤试验组</h2><p>“归汛”号科考船返港后，三名随船技术人员留在北堤，与市水产公司共同筹建鱼糜加工试验组。试验室设在旧水听站西翼。</p>
+ <h2>1981 年　筹建北堤试验组</h2><p><b>“归汛”号科考船</b>返港后，三名随船技术人员留在北堤，与市水产公司共同筹建鱼糜加工试验组。试验室设在旧水听站西翼。</p>
  <h2>1983 年　水产二厂投产</h2><p>小罐头车间试制出第一批儿童鱼泥，罐盖印着蓝色纸船。九月，二厂附属幼儿园开园。车间每天午前把鱼泥送到西翼，最初只供园里 36 个孩子。</p>
  <h2>1991 年　第一座冷库投用</h2><p>二厂在临港大道建起第一座冷库。过去靠碎冰和木箱短途运送的鱼货，从这一年起开始分级冷冻，发往内陆市场。</p>
  <h2>1998 年　改制更名</h2><p>企业正式启用“海禾”品牌，与原厂办园续签定点供餐协议。专用玻璃罐上依旧印着那只小纸船。</p>
@@ -194,37 +194,40 @@ function keyView(){
  return `<div class="keyDoc"><div class="hrCode">洄津海禾食品股份有限公司　宿舍管理处</div><h2>员工宿舍钥匙登记表</h2>
  <div class="keyMeta"><span>北堤厂区　西翼</span><span>2026 年 5 月</span></div>
  <div class="keySplit"><table class="hTable keyRows"><thead><tr><th>钥匙号</th><th>领用人</th><th>领用日期</th><th>归还日期</th></tr></thead><tbody>
- ${[['K-15','王海燕','04 月 02 日','04 月 18 日'],['K-16','李沛','04 月 13 日','05 月 01 日'],['K-17','江澄','05 月 15 日',''],['K-18','陈泽','05 月 16 日','']].map(row=>`<tr${row[0]==='K-17'?' class="hcMatch"':''}>${row.map(v=>`<td>${v}</td>`).join('')}</tr>`).join('')}</tbody></table>
+ ${[['K-15','王海燕','04 月 02 日','04 月 18 日'],['K-16','李沛','04 月 13 日','05 月 01 日'],['K-17','江澄','05 月 15 日',''],['K-18','陈泽','05 月 16 日','']].map(row=>`<tr${row[0]==='K-17'?' class="hcMatch"':''}>${row.map(v=>`<td>${v==='江澄'?'<b>江澄</b>':v}</td>`).join('')}</tr>`).join('')}</tbody></table>
  <div class="keyFob" aria-label="印有纸船和水纹的旧钥匙牌"><i></i>${mingtingSeal()}<b>K-17</b></div></div>
  <div class="keyMeta"><span>经办人　薛洋</span><span>领用人须本人签字，请勿代签。</span></div></div>`
 }
-function slip(type){
+// The two scans have different margins. Their printed rules share a coordinate grid.
+const scanInset=12
+function slip(type,cropped=false){
  const on=type==='key'
- return `<svg viewBox="0 0 520 188" role="img" aria-label="${on?'五月钥匙签单':'四月领餐回单'} 左侧有半圈污渍，上方一笔压线" class="hhSlip" xmlns="http://www.w3.org/2000/svg"><rect width="520" height="188" fill="${on?'#e9eef0':'#f6f1df'}"/><g fill="#444745" font-family="FangSong,serif"><text x="24" y="30" font-size="15">${on?'后勤保管处　　宿舍钥匙签领　　2026.05.15':'北堤服务站　　夜班餐发放记录　　2026.04.06'}</text><path fill="none" stroke="#6b7474" d="M24 47H496V163H24ZM24 89H496M180 47V163M405 47V163"/><text x="49" y="73" font-size="17">临　${on?'3619':'2715'}</text><text x="45" y="133" font-size="21">临　2716</text><text x="424" y="133" font-size="17">${on?'K-17':'壹份'}</text>
+ return `<svg viewBox="0 0 520 ${cropped?171:205}" role="img" aria-label="${on?'K-17 钥匙签领单':'B6 领餐回单'}，江澄签名左侧有半圈污渍，上方一笔压线" class="hhSlip" xmlns="http://www.w3.org/2000/svg"><rect width="520" height="205" fill="${on?'#e9eef0':'#f6f1df'}"/><g transform="translate(${on?-scanInset:scanInset} 0)"><g fill="#444745" font-family="FangSong,serif"><text x="24" y="30" font-size="15">${on?'后勤保管处　　宿舍钥匙签领　　2026.05.15':'北堤服务站　　夜班餐发放记录　　2026.04.06'}</text><path fill="none" stroke="#6b7474" d="M24 47H496V163H24ZM24 89H496M180 47V163M405 47V163"/><text x="49" y="73" font-size="17">临　${on?'3619':'2715'}</text><text x="45" y="133" font-size="21">临　2716</text><text x="424" y="133" font-size="17">${on?'K-17':'壹份'}</text>
  <text x="259" y="74" font-size="24" font-family="KaiTi">${on?'李　沛':'高　汛'}</text></g>
  <g fill="none" stroke="#a4742a" stroke-width="2.7" opacity=".64"><path d="M203 144A27 27 0 1 1 237 107"/><path d="M203 147A30 30 0 0 1 182 116"/><circle cx="230" cy="146" r="1"/></g>
  <path fill="none" stroke="#313c56" stroke-width="2.2" d="M261 79l20 -1 -2 18 -7 -4M265 81v6h10v-6z"/>
  <text x="248" y="147" font-size="55" letter-spacing="5" font-family="STXingkai,KaiTi,cursive" fill="#223354" transform="rotate(-7 245 141)">江澄</text>
- <path d="M28 102v20M18 112h20M481 102v20M471 112h20" stroke="${on?'#b73325':'#155692'}" fill="none" stroke-width="2"/></svg>`
+ ${cropped?'':`<text x="${on?360:25}" y="189" font-family="SimSun,serif" font-size="16" fill="#434747">${on?'经办人　薛洋':'接单平台　<tspan font-weight="700">当晚结</tspan>'}</text>`}</g></svg>`
 }
-window.mealSlip=()=>slip('meal')
+window.mealSlip=()=>slip('meal',true)
+window.receiptScans={render:slip,offset:2*scanInset}
 function check(){
- const aligned=F('signatureAligned')
- return `<div class="hcOriginal">
- <p class="compareInfo"><span>江澄　·　B6 夜班</span><small>原件扫描　2 份</small></p>
- <div class="compareLegend"><span>04.06　领餐签字</span><span>05.15　宿舍钥匙签字</span></div>
- <div class="hcOverlay">${slip('meal')}<div id="shiftDoc" style="transform:translateX(${aligned?0:-45/5.2}%)">${slip('key')}</div></div>
- <div class="hcSlider"><label for="shiftBar">左右移动</label><input type="range" min="-60" max="60" value="${aligned?0:-45}" id="shiftBar"><button data-hh="align">按格线对齐</button></div>
- <div class="hcSlider"><label for="fadeBar">叠图浓度</label><input type="range" id="fadeBar" min="0" max="100" value="52"><span id="fadeNum">52%</span></div>
- <div id="sourceSlip" ${aligned?'':'hidden'}>
+ mark('slips')
+ return `<div class="hcRecords">
+ <div class="hcRow"><p><b>江澄</b>　临 2716 <span>北堤厂区</span></p>
+ <button class="hcBtn" data-hh="save-scans">${F('slipSaved')?ic('Check')+' 原件已保存':ic('Download')+' 保存原件（2）'}</button></div>
+ <div class="hcCopies">
+ <div><p>04-06　B6 领餐回单</p>${slip('meal')}</div>
+ <div><p>05-15　K-17 钥匙签领单</p>${slip('key')}</div>
+ </div>
  <table class="hTable slipSource">
- <caption>原始订单　<small>4 月 6 日　22:00 至次日 06:00</small></caption>
- <thead><tr><th>工号</th><th>姓名</th><th>来源 · 班次</th></tr></thead>
+ <caption>派工明细　<small>北堤夜班　04-06 22:00 至次日 06:00</small></caption>
+ <thead><tr><th>临时工号</th><th>姓名</th><th>派工来源</th></tr></thead>
  <tbody>
- <tr><td>临 2715</td><td>高汛</td><td>车间调班　·　北堤夜班</td></tr>
- <tr class="hcMatch"><td>临 2716</td><td>江澄</td><td>当晚结　·　北堤夜班</td></tr>
- <tr><td>临 2717</td><td>陈泽</td><td>厂内补班　·　北堤夜班</td></tr>
- </tbody></table></div>
+ <tr><td>临 2715</td><td>高汛</td><td>车间调班</td></tr>
+ <tr class="hcMatch"><td>临 2716</td><td>江澄</td><td><b>当晚结</b> 短工平台</td></tr>
+ <tr><td>临 2717</td><td>陈泽</td><td>厂内补班</td></tr>
+ </tbody></table>
  </div>`
 }
 function file(){
@@ -235,19 +238,19 @@ function file(){
  最常来家里玩的孩子：表姐江澄<br>平时怎么叫她：<u>　　　　　　　　　</u></section>
  <p>家长面谈室　·　6 月 12 日</p>
  ${tape('pen')}
- ${checked?'':`<fieldset class="hcTicks"><legend>02:34　孩子的声音录在哪一轨？</legend><label><input type="radio" name="penSource" value="class"> 课堂原带</label><label><input type="radio" name="penSource" value="wall"> 墙内拾音</label></fieldset><p class="hError" id="sourceNote" role="status"></p>`}
- <div class="hcFlip"><button class="hcBtn" data-hh="reverse">${checked?'背页':'确认，查看背页'}</button></div>
+ ${checked?'':`<fieldset class="hcTicks"><legend>录音索引</legend><div class="hcCue">02:34　童声　／　来源轨道</div><label><input type="radio" name="penSource" value="class"> 课堂原带</label><label><input type="radio" name="penSource" value="wall"> 墙内拾音</label></fieldset><p class="hError" id="sourceNote" role="status"></p>`}
+ <div class="hcFlip"><button class="hcBtn" data-hh="reverse">${checked?'档案背页':'查看关联记录'}</button></div>
  ${checked?`<section id="back19" class="hcOld"><div class="hrCode">07-19　背面</div><p class="hhInk">能看见母亲。下次请把玻璃遮好。</p>
  2008.06.12　家长当晚办理退园。<hr>
  <h3>夜班记录　2026 年</h3>
  <p>4 月 6 日　江澄听完录音，说妹妹从来不这样叫她。问她平时怎么叫，不肯说。离开时在她包里发现了原带。</p>
  <p>5 月 17 日　江澄仍在西翼 4 号间。晚饭送了两份。问了第六次，还是不肯说。</p>
  <p class="hhInk">她妹妹都二十二了，池里那个开口还是四岁的声音。叫她本人来一趟。</p></section>
- <div class="archiveMemo"><b>报到安排　·　沈沐清</b><p>家长已于 2008 年参加面试，本人无需再次面试。</p>到岗预约　5 月 19 日　北堤西翼 4 号间</div>
+ <div class="archiveMemo"><b>报到安排　·　沈沐清</b><p>家长已于 2008 年参加面试，本人无需再次面试。</p><b>到岗预约</b>　5 月 19 日　北堤西翼 4 号间</div>
  <details class="archiveExtra"><summary>随卷附页　致远班旧记录</summary>
  <p>1986 年，七号。家长两次都选了乙。乙已接管身体，沿用原姓名。典礼当天，水下仍能听见甲喊妈妈。以后典礼不接池底的线。</p>
- <p>甲为本人，乙为池内跟读者。归汛号从冰下带回的水样只用于蓝船标鱼泥。孩子吃完午饭在西翼睡下，池里就听得到梦话。</p>
- <p>家里的叫法最难学。两段放给家长听，等他们纠正，再录一次。</p><small>原卷索引　月亮班　沈沐清　水记：三</small></details>`:''}`
+ <p>甲为本人，乙为池内跟读者。<b>归汛号</b>从冰下带回的水样只用于蓝船标鱼泥。孩子吃完午饭在西翼睡下，池里就听得到梦话。</p>
+ <p>家里的叫法最难学。两段放给家长听，等他们纠正，再录一次。</p><small>原卷索引　月亮班　沈沐清　<b>水记</b>：三</small></details>`:''}`
 }
 function hr(p){
  const names={hr:'我的报到','hr/key':'员工宿舍钥匙登记表','hr/check':'签字记录','hr/records':'家庭面谈记录','hr/sign':'确认报到'}
@@ -269,17 +272,6 @@ function hr(p){
  <footer>洄津海禾食品股份有限公司　${section==='后勤服务'?'后勤管理处':'人力资源部'}</footer></div>`
 }
 window.companyPage=p=>p.startsWith('sea')?sea(p):hr(p)
-function align(){
- let a=$id('shiftBar'),b=$id('fadeBar');if(!a)return
- $id('shiftDoc').style.transform='translateX('+a.value/5.2+'%)'
- $id('shiftDoc').style.opacity=b.value/100;$id('fadeNum').textContent=b.value+'%'
- if(Math.abs(Number(a.value))<=2){
-  $id('shiftDoc').style.transform='translateX(0)'
-  mark('signatureAligned');mark('signature')
-  $id('sourceSlip').hidden=false
- }
-}
-document.addEventListener('input',e=>{if(['shiftBar','fadeBar'].includes(e.target.id))align()})
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-hh],[data-person]');if(!b)return
  const d=b.dataset
@@ -289,12 +281,17 @@ document.addEventListener('click',e=>{
    return
  }
  switch(d.hh){
- case 'align':$id('shiftBar').value=0;align();break
+ case 'save-scans':
+ if(!signedInAtHaihe()||route!=='hr/check')return
+ mark('slipSaved')
+ b.innerHTML=ic('Check')+' 原件已保存'
+ toast('已保存 2 张图片至「下载」')
+ break
  case 'reverse':
  if(!F('record')){
  const source=document.querySelector('[name="penSource"]:checked')?.value
  if(source!=='wall'){
-  $id('sourceNote').textContent=source?'这段课堂录音在 02:34 之前已经结束。':'请选择录音轨道。'
+  $id('sourceNote').textContent=source?'课堂原带在 02:34 前已结束，该时段暂无记录。':'请选择录音轨道。'
   return
  }
  mark('record');render()
