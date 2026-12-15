@@ -26,7 +26,7 @@ window.hhRegistration=()=>{
  </section>`
 }
 function login(){
- const service=({'hr/check':'后勤服务　/　签字记录','hr/receipt':'后勤服务　/　领餐回单','hr/sign':'员工报到　/　预约登记','team/records':'海禾协作　/　北堤交接组','team/meetings':'海禾协作　/　会议资料'})[route]||'校园招聘　/　预入职人员'
+ const service=({'hr/check':'后勤服务　/　签字记录','hr/receipt':'后勤服务　/　领餐回单','hr/sign':'员工报到　/　预约登记','team/records':'海禾协作　/　北堤交接组','team/meetings':'海禾协作　/　会议资料','team/batches':'海禾协作　/　会议附件'})[route]||'校园招聘　/　预入职人员'
  return `<main class="hx-login">
  <header>${stamp()}<span>洄津海禾食品股份有限公司</span></header>
  <div class="hx-center"><section class="hx-box">
@@ -96,12 +96,34 @@ async function openMinutes(code){
   S.workMinutes=code
   mark('rollcall');save()
   box.innerHTML=report()
-  showCheck(0)
+  setupReport()
  }catch(e){
   if(!box.isConnected)return
   box.querySelector('[role=alert]').textContent=e.name==='OperationError'?'访问码不正确。':'会议资料载入失败，请重试。'
   box.querySelector('input').select()
  }finally{delete box.dataset.busy}
+}
+function batchSheet(){
+ const rows=[
+  ['鳕鱼蔬菜泥','明汀幼儿园 · 蓝船标袋装','YN260513-1','GX-04'],
+  ['鳕鱼蔬菜泥','零售 · 80 克装','YN260513-2',''],
+  ['海禾深海鱼油','委托加工 · 60 粒装','HY260514-1','GX-04'],
+  ['海禾深海鱼油家庭装','委托加工 · 90 粒装','HY260514-2',''],
+  ['长者鲜鱼蓉粥','社区助餐点 · 220 克装','YZ260516-1','GX-04']
+ ]
+ return `<details id="hxLots" class="hx-lots" ${route==='team/batches'?'open':''}>
+ <summary><b>配料复核单</b><small>品控部　2026-05-17</small></summary>
+ <table aria-label="配料复核单"><thead><tr><th>品名及规格</th><th>成品批号</th><th>追加配料</th></tr></thead>
+ <tbody>${rows.map(([name,spec,lot,code])=>`<tr><td>${name}<small>${spec}</small></td><td>${lot}</td><td>${code?`<b>${code}</b>`:'—'}</td></tr>`).join('')}</tbody></table>
+ <p>原料登记　<b>GX-04</b>　深海提取物<br>批号 W260512　北堤站西翼试验室</p>
+ <p class="hx-batch-note">周沛　22:36<br>鱼油那笔别记两遍。咱们的出库单和代工厂的签收单是同一批料。</p></details>`
+}
+function setupReport(){
+ showCheck(0)
+ const sheet=$id('hxLots')
+ const reveal=()=>{if(sheet.open)sheet.scrollIntoView({block:'nearest'})}
+ sheet.addEventListener('toggle',reveal)
+ reveal()
 }
 function report(){
  return `<div class="hx-report"><h3>签到照片核对</h3>
@@ -113,7 +135,8 @@ function report(){
  <tr><td>07-14</td><td>月亮班</td><td>2008-06-05</td><td>已归还</td></tr>
  <tr class="hx-emphasis" data-hx-file="07-19"><td>07-19</td><td>月亮班</td><td>2008-06-12</td><td><button type="button" aria-label="查看 07-19 面谈档案">查看 ${ic('ChevronRight')}</button></td></tr>
  <tr><td>07-26</td><td>太阳班</td><td>2008-09-03</td><td>已归还</td></tr>
- </tbody></table></div>`
+ </tbody></table>
+ ${batchSheet()}</div>`
 }
 function showCheck(i){
  const row=roster[i], target=$id('hxCompare')
@@ -145,7 +168,7 @@ function meeting(){
  <div class="hx-info">${ic('Clock')} 2026 年 5 月 17 日　22:10 – 23:05</div>
  <section id="hxMinutes">${privateUrl&&accessCode===S.workMinutes?report():`<form id="hxAccess" autocomplete="off">
  <h3>${ic('LockKeyhole')} 会议资料</h3>
- <p class="hx-file-summary">签到表 1 份　·　家庭面谈录音 3 份</p>
+ <p class="hx-file-summary">签到表 1 份　·　家庭面谈录音 3 份　·　配料复核单 1 份</p>
  <label for="hxCode">访问码</label><div><input type="text" id="hxCode" placeholder="4 位数字" inputmode="numeric" maxlength="5" required><button class="hx-go">查看</button></div><div role="alert"></div></form>`}</section></article>`
 }
 function recent(inMeeting){
@@ -166,7 +189,7 @@ const calendar='<svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="no
 window.teamPage=path=>{
  if(!signedInAtHaihe()){forget();return login()}
  // Earlier saved meeting URLs also open the one remaining meeting.
- const inMeeting=['meetings','night','supply','work'].includes(path.split('/')[1])
+ const inMeeting=['meetings','night','supply','work','batches'].includes(path.split('/')[1])
  return `<main class="hx-app">
  <header>${stamp()}<span>洄津海禾食品股份有限公司</span><b>沈沐清</b><small>HH-26184</small><button data-hx-out>退出登录</button></header>
  <div class="hx-space"><nav aria-label="海禾协作">
@@ -205,7 +228,7 @@ document.addEventListener('click',e=>{
 })
 document.addEventListener('page-ready',()=>{
  if(!$id('hxMinutes')||!S.workAccount)return
- if(privateUrl&&accessCode===S.workMinutes)showCheck(0)
+ if(privateUrl&&accessCode===S.workMinutes)setupReport()
  else if(S.workMinutes)openMinutes(S.workMinutes)
 })
 document.addEventListener('game-sync',e=>{

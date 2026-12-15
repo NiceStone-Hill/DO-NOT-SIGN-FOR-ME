@@ -4,7 +4,7 @@ const trailSteps=[
  'mail/offer','mail/doc-key','chat/jiang','hr/check','board/work','archive/code','atlas',
  'chat/aunt','garden','garden/album','paper/people','archive/grad','chat/mom','hr/records','compose'
 ]
-const sameScene={'chat/room':'hr/check','mail/practice':'hr/check','compare':'hr/check','team/records':'hr/records','team/meetings':'hr/records','team/handover':'hr/records','archive/plan':'atlas','garden/admit':'garden','garden/history':'garden'}
+const sameScene={'chat/room':'hr/check','mail/practice':'hr/check','compare':'hr/check','team/records':'hr/records','team/meetings':'hr/records','team/batches':'hr/records','team/handover':'hr/records','archive/plan':'atlas','garden/admit':'garden','garden/history':'garden'}
 const legacyRoutes={
  'mail/doc-guide':'mail/doc-key','hr/guide':'mail/doc-key','hr/file':'hr/records',
  'mail/doc-file':'hr/records','mail/update':'hr/records',

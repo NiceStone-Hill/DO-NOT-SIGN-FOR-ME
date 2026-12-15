@@ -146,3 +146,20 @@
  .hx-slip{display:flow-root}
  .hx-slip span{white-space:nowrap}
 }
+.hx-lots{border-top:1px solid var(--hx-bdr);border-bottom:1px solid var(--hx-bdr);margin:0 0 12px;scroll-margin-block:10px}
+.hx-lots summary{cursor:pointer;padding:12px 0;color:#274768}
+.hx-lots summary:hover{color:var(--hx-blue)}
+.hx-lots small{display:block;color:var(--hx-fade);font-size:12px}
+.hx-lots summary small{display:inline;margin-left:16px}
+.hx-lots table{border-collapse:collapse;width:100%;text-align:left;font-size:14px;font-variant-numeric:tabular-nums}
+.hx-lots :is(th,td){padding:7px 12px;border:1px solid var(--hx-bdr)}
+.hx-lots th{background:#f6f8fb;font-weight:400;color:var(--hx-fade)}
+.hx-lots :is(th,td):not(:first-child){white-space:nowrap}
+.hx-lots td:last-child{text-align:center}
+.hx-lots p{font-size:13px;margin:12px 0;line-height:1.8}
+.hx-lots .hx-batch-note{border-left:2px solid #b7c6d9;padding-left:12px;color:#506079}
+@media(max-width:600px){
+ .hx-lots table,.hx-lots p{font-size:12px}
+ .hx-lots :is(th,td){padding:6px 4px}
+ .hx-lots summary small{margin-left:10px}
+}
