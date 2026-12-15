@@ -10,9 +10,9 @@ const nav = [
  ['archive','馆藏目录'],['archive/code','台号查询'],['archive/ship','船舶声档'],['archive/grad','水听站记录'],['archive/water','航海民俗'],['archive/plan','房产图纸']
 ];
 const files = [
- ['GX-81/016','archive/ship','“归汛”号冰缘联测 · 返航录音（摘录）','1981.04.27','归汛号返航录音　极地　船医　林大夫　林医生　冰下水听器　漂冰　回航记录'],
+ ['GX-81/016','archive/ship','“归汛”号冰缘联测 · 返航录音（摘录）','1981.04.27','归汛号返航录音　归汛号科考船　科考船归汛号　冰川　海洋调查船　科考船返航录音　极地　船医　林大夫　林医生　冰下水听器　漂冰　回航记录'],
  ['BD-86/007','archive/grad','二厂附幼首届毕业典礼','1986.07.10','北堤　明汀幼儿园毕业典礼录音　明汀毕业典礼　1986年毕业典礼　1986届毕业典礼原带　二厂附属幼儿园　汪海宁　水听站　礼堂'],
- ['SH-91/024','archive/water','罗燕口述 · 船员名册里的“水记”','1991.11.03','事务长罗燕　罗燕水记　习俗　船员名册　名字　偏旁　航海民俗'],
+ ['SH-91/024','archive/water','罗燕口述 · 船员名册里的“水记”','1991.11.03','事务长罗燕　罗燕水记　归汛号水记　归汛号船员名册　船上的水记　习俗　船员名册　名字　偏旁　航海民俗'],
  ['JB-12/017','archive/plan','北堤站西翼房屋移交图与改建图','2012.08.19','钥匙　K-17　幼儿园　东堤西翼楼　改建　竣工　园舍移交图　房屋图纸　平面图'],
  ['KF-26/002','archive/code','旧水听站台号表','2026.05.09','摩斯密码　数字电码表　台号查询　长短音　摩尔斯电码　编号　原带　录音机台号表　北堤站']
 ];
@@ -54,10 +54,10 @@ function ship(){
  return catalogArticle(0,'海洋调查船录音',`
  <p>驾驶台和冰下的声音由同一台录音机同步录下。</p>
  ${tape('ship')}
- <figure class="gj-plate"><img src="img/ship.webp" alt="归汛号冰缘联测照片"><figcaption>“归汛”号在冰缘采样，1981 年春</figcaption></figure>
- <h2>随船医生的日记节选</h2>
+ <figure class="gj-plate"><img src="img/ship.webp" alt="归汛号冰缘联测照片"><figcaption>“归汛”号科考船在冰缘采样，1981 年春</figcaption></figure>
+ <h2>船医日记节选</h2>
  <blockquote class="gj-hand">四月二十七日　晴<br>又梦见冰封了海面。我往海床里钻，一直等，等了三百万年。<br>早饭时，轮机长在桌布上画了条裂缝。跟我梦里那条一模一样。<br>我没跟他说过。</blockquote>
- <p class="gj-footnote" id="gj-ship-record">当日，船上带回的水样送入北堤站西翼地下水池。<br>同船口述　罗燕《船员名册里的“水记”》</p>`);
+ <p class="gj-footnote" id="gj-ship-record">样品交接单记载，返港当日，冰下水样移交北堤站西翼试验室，存入地下水池。<br>同船口述　罗燕《船员名册里的“水记”》</p>`);
 }
 function graduation(){
  mark('grad');
@@ -79,7 +79,9 @@ function water(){
  <div class="gj-register"><div><span>姓名</span><span>职务</span><span>水记</span></div>
  <div><span>罗<span class="gj-ink">燕</span></span><span>事务长</span><span>一</span></div>
  <div><span class="gj-ink">汤　洲</span><span>轮机长</span><span>二</span></div>
- <div><span class="gj-ink">洪清波</span><span>水手</span><span>三</span></div></div>`);
+ <div><span class="gj-ink">洪清波</span><span>水手</span><span>三</span></div></div>
+ <p>“后来我送外孙女去二厂附幼。老师在她名字后头点了三个点，我一眼就认出来了。”</p>
+ <p>“我问老师，孩子又不上船，记这个干什么？”</p>`);
 }
 const morse=['-----','.----','..---','...--','....-','.....','-....','--...','---..','----.'];
 const strip = s => `<span class="gj-glyphs" aria-hidden="true">${[...s].map(v=>`<i class="${v==='-'?'long':'short'}"></i>`).join('')}</span>`;

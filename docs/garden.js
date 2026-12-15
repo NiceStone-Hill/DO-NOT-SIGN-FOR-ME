@@ -50,7 +50,7 @@
   const albumEntry = () => S.classYear === '1986' ? action('album','1986 届毕业纪念照') : '';
   function history() {
     return `<article class="mt-wrap mt-columns">
-      <figure><img src="img/factory.webp" alt="北堤旧园门楣上有一只纸船"><figcaption>北堤旧园　水产二厂附属幼儿园</figcaption></figure>
+      <figure><img src="img/factory.webp" alt="北堤旧园门楣上有一只纸船"><figcaption>水产二厂附属幼儿园　北堤旧址<br>选自海禾食品《企业沿革》</figcaption></figure>
       <section><h1>历届</h1>
         <p>1983 年秋，水产二厂附属幼儿园迎来首批学生。那时的实验班学制为三年。</p>
         <p>首届毕业纪念照由顾老师捐赠，现已入藏。</p>
